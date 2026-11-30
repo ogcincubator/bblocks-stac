@@ -7,8 +7,8 @@
 @prefix ml-aoi: <https://w3id.org/ogc/stac/ml-aoi/> .
 @prefix mlm: <https://w3id.org/ogc/stac/mlm/> .
 @prefix ns1: <https://w3id.org/ogc/stac/mlm/serialization/member/> .
-@prefix ns2: <https://w3id.org/ogc/stac/mlm/serialization/member/%> .
-@prefix ns3: <http://www.iana.org/assignments/> .
+@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns3: <https://w3id.org/ogc/stac/mlm/serialization/member/%> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -19,9 +19,9 @@
 [] a geojson:Feature,
         serialization:Item,
         serialization:Object ;
-    rdfs:seeAlso _:N7c55f6c680b84610a3c92263cdd36a31,
-        _:Nc901aa6806ab48ab9f38915cbe4f5550,
-        _:Ne46e1433f0374caf897b98017a1fde7b ;
+    rdfs:seeAlso _:N23849c281d14469ba683d24fdf46f615,
+        _:N685dadd148694f25b011d156b7db0678,
+        _:Nb70c7fc4fdda4346bb247f44a63c825d ;
     geojson:bbox ( -7.882190080512502 37.13739173208318 27.911651652899923 58.21798141355221 ) ;
     geojson:geometry [ a geojson:Polygon,
                 serialization:Object ;
@@ -45,39 +45,39 @@
             dct:title "Pytorch weights checkpoint" ;
             stac:hasAssetroles "mlm:model",
                 "mlm:weights" ;
-            eo:bands _:N0ed1e3df04084bc69324504edb48c143,
-                _:N3acb554e2a2547e2b6cdd0a78febc015,
-                _:N9084b836f4b0431f980eeb7051fbdddb,
-                _:Nab063a5602214db78241e5139e0cdab5 ;
+            eo:bands _:N4a12cc101f414843a1fc133fc0f2beee,
+                _:N81e4437cd433444d8d4464f1163f8627,
+                _:Nc6ce35ae62e14367be9b8a029744fe68,
+                _:Nd5c21ddc7462411b97faf06426917aef ;
             mlm:artifact_type "torch.save" ;
-            serialization:field [ serialization:key "type" ;
+            serialization:field [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns1:href ],
+                [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ],
                 [ serialization:key "mlm:artifact_type" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:artifact_type ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
                 [ serialization:key "$comment" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns2:24comment ],
-                [ serialization:items ( _:N3acb554e2a2547e2b6cdd0a78febc015 _:Nab063a5602214db78241e5139e0cdab5 _:N9084b836f4b0431f980eeb7051fbdddb _:N0ed1e3df04084bc69324504edb48c143 ) ;
+                    serialization:predicate ns3:24comment ],
+                [ serialization:items ( _:N4a12cc101f414843a1fc133fc0f2beee _:Nc6ce35ae62e14367be9b8a029744fe68 _:N81e4437cd433444d8d4464f1163f8627 _:Nd5c21ddc7462411b97faf06426917aef ) ;
                     serialization:key "eo:bands" ;
                     serialization:kind "set" ;
                     serialization:predicate eo:bands ],
                 [ serialization:items ( "mlm:model" "mlm:weights" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ] ;
+                    serialization:predicate stac:hasAssetroles ] ;
             serialization:mapKey "weights" ;
-            ns2:24comment "Following 'eo:bands' is required to fulfil schema validation of 'eo' extension." ;
+            ns3:24comment "Following 'eo:bands' is required to fulfil schema validation of 'eo' extension." ;
             ns1:href "https://example.com/model-rgb-ndvi.pth" ] ;
     stac:hasExtension "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
         "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
@@ -85,42 +85,42 @@
         "https://stac-extensions.github.io/ml-aoi/v0.2.0/schema.json",
         "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" ;
     stac:version "1.0.0" ;
-    serialization:field [ serialization:items ( _:Ne46e1433f0374caf897b98017a1fde7b _:Nc901aa6806ab48ab9f38915cbe4f5550 _:N7c55f6c680b84610a3c92263cdd36a31 ) ;
-            serialization:key "links" ;
-            serialization:kind "set" ;
-            serialization:predicate rdfs:seeAlso ],
-        [ serialization:key "properties" ;
+    serialization:field [ serialization:key "properties" ;
             serialization:kind "value" ;
             serialization:predicate ns1:properties ],
-        [ serialization:key "id" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:id ],
         [ serialization:key "stac_version" ;
             serialization:kind "value" ;
             serialization:predicate stac:version ],
-        [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/eo/v1.1.0/schema.json" "https://stac-extensions.github.io/classification/v2.0.0/schema.json" "https://stac-extensions.github.io/file/v1.0.0/schema.json" "https://stac-extensions.github.io/ml-aoi/v0.2.0/schema.json" ) ;
-            serialization:key "stac_extensions" ;
+        [ serialization:items ( _:N685dadd148694f25b011d156b7db0678 _:N23849c281d14469ba683d24fdf46f615 _:Nb70c7fc4fdda4346bb247f44a63c825d ) ;
+            serialization:key "links" ;
             serialization:kind "set" ;
-            serialization:predicate stac:hasExtension ],
-        [ serialization:key "type" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:type ],
-        [ serialization:key "assets" ;
-            serialization:kind "map" ;
-            serialization:predicate stac:hasAsset ],
+            serialization:predicate rdfs:seeAlso ],
         [ serialization:key "collection" ;
             serialization:kind "value" ;
             serialization:predicate ns1:collection ],
+        [ serialization:key "$comment" ;
+            serialization:kind "value" ;
+            serialization:predicate ns3:24comment ],
         [ serialization:key "geometry" ;
             serialization:kind "value" ;
             serialization:predicate geojson:geometry ],
+        [ serialization:key "type" ;
+            serialization:kind "value" ;
+            serialization:predicate ns1:type ],
         [ serialization:key "bbox" ;
             serialization:kind "array" ;
             serialization:predicate geojson:bbox ],
-        [ serialization:key "$comment" ;
+        [ serialization:key "id" ;
             serialization:kind "value" ;
-            serialization:predicate ns2:24comment ] ;
-    ns2:24comment "Demonstrate the use of MLM and EO for bands description, with EO bands directly in the Model Asset." ;
+            serialization:predicate ns1:id ],
+        [ serialization:key "assets" ;
+            serialization:kind "map" ;
+            serialization:predicate stac:hasAsset ],
+        [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/eo/v1.1.0/schema.json" "https://stac-extensions.github.io/classification/v2.0.0/schema.json" "https://stac-extensions.github.io/file/v1.0.0/schema.json" "https://stac-extensions.github.io/ml-aoi/v0.2.0/schema.json" ) ;
+            serialization:key "stac_extensions" ;
+            serialization:kind "set" ;
+            serialization:predicate stac:hasExtension ] ;
+    ns3:24comment "Demonstrate the use of MLM and EO for bands description, with EO bands directly in the Model Asset." ;
     ns1:collection "ml-model-examples" ;
     ns1:id "resnet-18_sentinel-2_all_moco_classification" ;
     ns1:properties [ a serialization:Object ;
@@ -160,12 +160,12 @@
                                     serialization:field [ serialization:key "format" ;
                                             serialization:kind "value" ;
                                             serialization:predicate mlm:reference_format ],
-                                        [ serialization:key "name" ;
-                                            serialization:kind "value" ;
-                                            serialization:predicate mlm:reference_name ],
                                         [ serialization:key "expression" ;
                                             serialization:kind "json" ;
-                                            serialization:predicate mlm:reference_expression ] ] ) ;
+                                            serialization:predicate mlm:reference_expression ],
+                                        [ serialization:key "name" ;
+                                            serialization:kind "value" ;
+                                            serialization:predicate mlm:reference_name ] ] ) ;
                         mlm:input_structure [ a mlm:InputStructure,
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
@@ -194,369 +194,369 @@
             mlm:name "Resnet-18 Sentinel-2 ALL MOCO" ;
             mlm:output ( [ a mlm:ModelOutput,
                             serialization:Object ;
-                        classification:classes _:N42d54e94e2744561aadfbd7ed2434b14,
-                            _:Nd5c82840877746d190e215291793eab1 ;
+                        classification:classes _:N3d832414f57e4d08b18dc96bddb1b5e7,
+                            _:N4481ac0c277244998327a8ee916028dd ;
                         mlm:io_name "classification" ;
                         mlm:result [ a mlm:ResultStructure,
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
                                 mlm:dim_order ( "batch" "class" ) ;
-                                serialization:field [ serialization:key "shape" ;
+                                serialization:field [ serialization:key "data_type" ;
+                                        serialization:kind "value" ;
+                                        serialization:predicate mlm:data_type ],
+                                    [ serialization:key "shape" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:shape ],
                                     [ serialization:key "dim_order" ;
                                         serialization:kind "array" ;
-                                        serialization:predicate mlm:dim_order ],
-                                    [ serialization:key "data_type" ;
-                                        serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ] ;
+                                        serialization:predicate mlm:dim_order ] ;
                                 mlm:shape ( -1 2 ) ] ;
-                        serialization:field [ serialization:key "result" ;
+                        serialization:field [ serialization:key "tasks" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:tasks ],
+                            [ serialization:key "result" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:result ],
-                            [ serialization:key "name" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_name ],
-                            [ serialization:items ( _:N42d54e94e2744561aadfbd7ed2434b14 _:Nd5c82840877746d190e215291793eab1 ) ;
+                            [ serialization:items ( _:N3d832414f57e4d08b18dc96bddb1b5e7 _:N4481ac0c277244998327a8ee916028dd ) ;
                                 serialization:key "classification:classes" ;
                                 serialization:kind "set" ;
                                 serialization:predicate classification:classes ],
                             [ serialization:key "post_processing_function" ;
                                 serialization:kind "null" ;
                                 serialization:predicate mlm:post_processing_function ],
-                            [ serialization:key "tasks" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:tasks ] ;
+                            [ serialization:key "name" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:io_name ] ;
                         mlm:tasks ( mlm:segmentation mlm:semantic-segmentation ) ] ) ;
             mlm:pretrained_source "EuroSat Sentinel-2" ;
-            serialization:field [ serialization:key "mlm:accelerator" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator ],
-                [ serialization:key "mlm:total_parameters" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:total_parameters ],
-                [ serialization:key "datetime" ;
-                    serialization:kind "null" ;
-                    serialization:predicate dct:date ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
-                [ serialization:key "file:size" ;
-                    serialization:kind "value" ;
-                    serialization:predicate file:size ],
-                [ serialization:key "mlm:accelerator_summary" ;
+            serialization:field [ serialization:key "mlm:accelerator_summary" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:accelerator_summary ],
-                [ serialization:key "mlm:accelerator_constrained" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator_constrained ],
-                [ serialization:key "end_datetime" ;
-                    serialization:kind "value" ;
-                    serialization:predicate stac:end_datetime ],
-                [ serialization:key "mlm:output" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:output ],
-                [ serialization:key "mlm:architecture" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:architecture ],
-                [ serialization:key "mlm:input" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:input ],
-                [ serialization:key "mlm:memory_size" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:memory_size ],
-                [ serialization:key "mlm:batch_size_suggestion" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:batch_size_suggestion ],
-                [ serialization:key "mlm:framework_version" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:framework_version ],
-                [ serialization:key "mlm:name" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:name ],
-                [ serialization:key "mlm:pretrained_source" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:pretrained_source ],
                 [ serialization:key "mlm:framework" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:framework ],
+                [ serialization:key "start_datetime" ;
+                    serialization:kind "value" ;
+                    serialization:predicate stac:start_datetime ],
+                [ serialization:key "mlm:framework_version" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:framework_version ],
+                [ serialization:key "mlm:pretrained_source" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:pretrained_source ],
+                [ serialization:key "mlm:name" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:name ],
+                [ serialization:key "mlm:input" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:input ],
+                [ serialization:key "datetime" ;
+                    serialization:kind "null" ;
+                    serialization:predicate dct:date ],
+                [ serialization:key "mlm:output" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:output ],
+                [ serialization:key "mlm:batch_size_suggestion" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:batch_size_suggestion ],
                 [ serialization:key "mlm:tasks" ;
                     serialization:kind "array" ;
                     serialization:predicate mlm:tasks ],
-                [ serialization:key "start_datetime" ;
+                [ serialization:key "mlm:memory_size" ;
                     serialization:kind "value" ;
-                    serialization:predicate stac:start_datetime ] ;
+                    serialization:predicate mlm:memory_size ],
+                [ serialization:key "end_datetime" ;
+                    serialization:kind "value" ;
+                    serialization:predicate stac:end_datetime ],
+                [ serialization:key "mlm:total_parameters" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:total_parameters ],
+                [ serialization:key "mlm:architecture" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:architecture ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "mlm:accelerator_constrained" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:accelerator_constrained ],
+                [ serialization:key "mlm:accelerator" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:accelerator ],
+                [ serialization:key "file:size" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:size ] ;
             mlm:tasks ( mlm:classification ) ;
             mlm:total_parameters 11700000 ] ;
     ns1:type "Feature" .
 
-_:N091cb9e8831941d6a6c6ba1a3223f40c serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N0f5b5fdc459642098caac02c7a2cc3f9 serialization:key "color_hint" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:color_hint .
-
-_:N124ae5e3cbf44a6a9fd50fa083d6409c serialization:key "common_name" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:common_name .
-
-_:N15ad0ea5ee354ecea45747cb33f9339c serialization:key "common_name" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:common_name .
-
-_:N174632fdf54740e0b123953d4c02e33a serialization:key "color_hint" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:color_hint .
-
-_:N1d582978560443f0bcfa5e08f5039941 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:description .
-
-_:N1dd233e9866842b28c6371c533a7dfc8 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns3:relation .
-
-_:N1f69c25217d04283968a11225e5eb446 serialization:key "nodata" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:nodata .
-
-_:N2111c22bc9e949c2bb767a2461de5e01 serialization:key "full_width_half_max" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:full_width_half_max .
-
-_:N237259254a424938b847be39838b6e83 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N359c5b1b70be4d5da99631dffd6b45ba serialization:key "description" ;
+_:N0e859cfaaa4f4ffaac8bdfda96f13f9a serialization:key "description" ;
     serialization:kind "value" ;
     serialization:predicate dct:description .
 
-_:N35d6a0f9153e440eae27082c6fce8405 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N453072ee904247f6939591e61de36bc8 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N47da31df918241aaafe1f51c0ed5d001 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:description .
-
-_:N4b3f626923234421b17ff14d07913983 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N57c0307216dc438d961d69173797f483 serialization:key "nodata" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:nodata .
-
-_:N5a0607f8e6924ea49da708b705d77528 serialization:key "full_width_half_max" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:full_width_half_max .
-
-_:N5af182b8ab3b49f581c478debec54096 serialization:key "full_width_half_max" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:full_width_half_max .
-
-_:N5d855717cf0a4af5a09bb5c7b69e040f serialization:key "center_wavelength" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:center_wavelength .
-
-_:N6e0eff2f554f4025a0b789cb57a14469 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns3:relation .
-
-_:N706735802eca4ec0b442c4f898512f85 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N75f971dbd2144c0abff028bc37e72d19 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:name .
-
-_:N7940ef5bb02f40169949ea0d449be014 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns3:relation .
-
-_:N7abe1de9a4ec42779e62d431ed856344 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N81fbae97d6964ec29e78ee6a6a809344 serialization:key "value" ;
+_:N0ef578a8e1c74c0d8ab15755beba8e23 serialization:key "value" ;
     serialization:kind "value" ;
     serialization:predicate classification:value .
 
-_:N836cca6957ed49c297cb59beb7f76ba5 serialization:key "name" ;
+_:N10371dad0170407f9e78dec49d2da419 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N23aa1906a5a64a50ad4c38e5862e7182 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
+
+_:N26a58459a2004c69aa5f266d9c345200 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
+
+_:N2d4cd1dacfc24f808a4d758fa4f9e58a serialization:key "value" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:value .
+
+_:N2f6e63d88648478a8339b91cd422e92f serialization:key "full_width_half_max" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:full_width_half_max .
+
+_:N2fbaf3558ff546949b7f37b11e6211ef serialization:key "center_wavelength" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:center_wavelength .
+
+_:N2fbce030e4c747d39b286ab77acfc1d5 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:description .
+
+_:N3115dd52a7e147b5b2e1f537832d0b54 serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:N881864d934fc451d84fb1c38635e0147 serialization:key "title" ;
+_:N3a6131814bd74eaba68cd526e67f3637 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:name .
+
+_:N3c455c1a9dfb4793810889794aa91e00 serialization:key "color_hint" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:color_hint .
+
+_:N3ce623ce1fb840d5965652be7b373913 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N3f2a9467384c4150a545de2c28a45289 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N4975362be7f7451d865b072ca3a61fd4 serialization:key "full_width_half_max" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:full_width_half_max .
+
+_:N49861b31ce544b2d954017745ad9c14b serialization:key "title" ;
     serialization:kind "value" ;
     serialization:predicate classification:title .
 
-_:N8980880b7c3e4928ac59fbb48b1806f8 serialization:key "center_wavelength" ;
+_:N5898e79e51b646098070e7f36617cafa serialization:key "name" ;
     serialization:kind "value" ;
-    serialization:predicate ns1:center_wavelength .
+    serialization:predicate cf:name .
 
-_:N8c9a2f1b975245a99a2534f8ccc69c4b serialization:key "center_wavelength" ;
+_:N60c3472a87ca40418cba0eda7a4d6289 serialization:key "name" ;
     serialization:kind "value" ;
-    serialization:predicate ns1:center_wavelength .
+    serialization:predicate cf:name .
 
-_:N8cda5599a31d412992ee186faf1c2734 serialization:key "ml-aoi:split" ;
+_:N6bbc59ced34540ff89aff78e0e49c310 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate cf:name .
+
+_:N77926df543bf4bc18ed0a66ab6367b12 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:title .
+
+_:N7c8baae344de4ab5af7b557ad84a5659 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:N7d447a429d3e4d1ea02c394bbafbf4a4 serialization:key "full_width_half_max" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:full_width_half_max .
+
+_:N7ff230c7a8e248c48980fd9d040c8a04 serialization:key "common_name" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:common_name .
+
+_:N84d6bb4d06d847438e21ea5fcb367edd serialization:key "full_width_half_max" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:full_width_half_max .
+
+_:N85134960f00d4eac9a67a2c7c8d0ae76 serialization:key "ml-aoi:split" ;
     serialization:kind "value" ;
     serialization:predicate ml-aoi:split .
 
-_:N8ed48c1f7edb491f822c6685aee7cb36 serialization:key "name" ;
+_:N8df88e49b92a49da9d9bcf12cb48d90e serialization:key "nodata" ;
     serialization:kind "value" ;
-    serialization:predicate cf:name .
+    serialization:predicate classification:nodata .
 
-_:N9c6adf040e51488690c2ba30df3217a2 serialization:key "href" ;
+_:N8f01bb7fbd4b47b3a50fb030d1c7cd82 serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
+    serialization:predicate ns2:relation .
 
-_:Na0f0bdd3c3244715ab8435f235ced80f serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:Na20a0f6b155242f58cefef375d940b70 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Na475eae7102c40a39b185faef46b290a serialization:key "value" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:value .
-
-_:Na4dc7d5c0e534e308bcc392f6894a162 serialization:key "common_name" ;
+_:Na4846f88c5bd42d9918ffb80d42880b8 serialization:key "common_name" ;
     serialization:kind "value" ;
     serialization:predicate ns1:common_name .
 
-_:Nba6d0d24a9bc42a2ac154d9a63b4a4b1 serialization:key "center_wavelength" ;
+_:Nac213936dd9046caa4dc735aea93afa6 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:Naef2a86bef944fe5bcdf0d12390244a6 serialization:key "common_name" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:common_name .
+
+_:Nb18ccbef41ee4d6998c4b6c0dda96b18 serialization:key "color_hint" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:color_hint .
+
+_:Nb20776aa3871479d987137e05d15abc1 serialization:key "nodata" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:nodata .
+
+_:Nb95d5caa72504121b5acfb3768143863 serialization:key "center_wavelength" ;
     serialization:kind "value" ;
     serialization:predicate ns1:center_wavelength .
 
-_:Ne915822dcce9419fb53a43a409d23ea9 serialization:key "description" ;
+_:Nb9a0e67f8e1f4258bb000a3e16d94530 serialization:key "description" ;
     serialization:kind "value" ;
     serialization:predicate dct:description .
 
-_:Nf3d0f66435434961af0364e7952ecd04 serialization:key "name" ;
+_:Nc8a836104f7c4584aeef0b2346162c8a serialization:key "description" ;
     serialization:kind "value" ;
-    serialization:predicate classification:name .
+    serialization:predicate dct:description .
 
-_:Nf3eda1f2a25e49e5809bf00512c52e9b serialization:key "full_width_half_max" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:full_width_half_max .
-
-_:Nfcb159cc849d433982f479f41f9f5543 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:title .
-
-_:Nfd0dcb12df694404bf7e8e4f6e082223 serialization:key "common_name" ;
+_:Nca544db85942410dbb8ec0f6db849a7d serialization:key "common_name" ;
     serialization:kind "value" ;
     serialization:predicate ns1:common_name .
 
-_:N0ed1e3df04084bc69324504edb48c143 a serialization:Object ;
-    dct:description "NIR 1 (band 8)" ;
-    cf:name "B08" ;
-    serialization:field _:N5a0607f8e6924ea49da708b705d77528,
-        _:N836cca6957ed49c297cb59beb7f76ba5,
-        _:N8c9a2f1b975245a99a2534f8ccc69c4b,
-        _:Ne915822dcce9419fb53a43a409d23ea9,
-        _:Nfd0dcb12df694404bf7e8e4f6e082223 ;
-    ns1:center_wavelength 0.842 ;
-    ns1:common_name "nir" ;
-    ns1:full_width_half_max 0.145 .
+_:Nd204484474bd4373baac041e51dc4f3d serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
 
-_:N3acb554e2a2547e2b6cdd0a78febc015 a serialization:Object ;
-    dct:description "Blue (band 2)" ;
-    cf:name "B02" ;
-    serialization:field _:N124ae5e3cbf44a6a9fd50fa083d6409c,
-        _:N453072ee904247f6939591e61de36bc8,
-        _:N5af182b8ab3b49f581c478debec54096,
-        _:N706735802eca4ec0b442c4f898512f85,
-        _:Nba6d0d24a9bc42a2ac154d9a63b4a4b1 ;
-    ns1:center_wavelength 0.49 ;
-    ns1:common_name "blue" ;
-    ns1:full_width_half_max 0.098 .
+_:Ne1ad895c708146febfac773ee2d6d307 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:description .
 
-_:N42d54e94e2744561aadfbd7ed2434b14 a serialization:Object ;
+_:Ne3c32015ccd5454295966acbb4aa768c serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:Nf711dbea6eae495d89cd2d876968bb65 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:name .
+
+_:Nf868ab6957f14e0dbfcde9f17b67a7af serialization:key "center_wavelength" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:center_wavelength .
+
+_:Nfb372c24c81d4adb941156f67a8085e9 serialization:key "center_wavelength" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:center_wavelength .
+
+_:N23849c281d14469ba683d24fdf46f615 a serialization:Object ;
+    dct:type "application/geo+json" ;
+    ns2:relation "self" ;
+    oa:hasTarget "./item_bands_expression.json" ;
+    serialization:field _:N8f01bb7fbd4b47b3a50fb030d1c7cd82,
+        _:Nac213936dd9046caa4dc735aea93afa6,
+        _:Ne3c32015ccd5454295966acbb4aa768c .
+
+_:N3d832414f57e4d08b18dc96bddb1b5e7 a serialization:Object ;
     classification:color_hint "00FF00" ;
     classification:description "Pixels were vegetation is detected." ;
     classification:name "vegetation" ;
     classification:nodata false ;
     classification:title "Vegetation" ;
     classification:value 1 ;
-    serialization:field _:N174632fdf54740e0b123953d4c02e33a,
-        _:N47da31df918241aaafe1f51c0ed5d001,
-        _:N57c0307216dc438d961d69173797f483,
-        _:N75f971dbd2144c0abff028bc37e72d19,
-        _:N81fbae97d6964ec29e78ee6a6a809344,
-        _:N881864d934fc451d84fb1c38635e0147 .
+    serialization:field _:N2d4cd1dacfc24f808a4d758fa4f9e58a,
+        _:N2fbce030e4c747d39b286ab77acfc1d5,
+        _:N77926df543bf4bc18ed0a66ab6367b12,
+        _:Nb18ccbef41ee4d6998c4b6c0dda96b18,
+        _:Nb20776aa3871479d987137e05d15abc1,
+        _:Nf711dbea6eae495d89cd2d876968bb65 .
 
-_:N7c55f6c680b84610a3c92263cdd36a31 a serialization:Object ;
-    dct:type "application/json" ;
-    ns3:relation "derived_from" ;
-    oa:hasTarget "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a" ;
-    ml-aoi:split "train" ;
-    serialization:field _:N1dd233e9866842b28c6371c533a7dfc8,
-        _:N7abe1de9a4ec42779e62d431ed856344,
-        _:N8cda5599a31d412992ee186faf1c2734,
-        _:Na20a0f6b155242f58cefef375d940b70 .
-
-_:N9084b836f4b0431f980eeb7051fbdddb a serialization:Object ;
-    dct:description "Red (band 4)" ;
-    cf:name "B04" ;
-    serialization:field _:N2111c22bc9e949c2bb767a2461de5e01,
-        _:N5d855717cf0a4af5a09bb5c7b69e040f,
-        _:N8ed48c1f7edb491f822c6685aee7cb36,
-        _:Na0f0bdd3c3244715ab8435f235ced80f,
-        _:Na4dc7d5c0e534e308bcc392f6894a162 ;
-    ns1:center_wavelength 0.665 ;
-    ns1:common_name "red" ;
-    ns1:full_width_half_max 0.038 .
-
-_:Nab063a5602214db78241e5139e0cdab5 a serialization:Object ;
-    dct:description "Green (band 3)" ;
-    cf:name "B03" ;
-    serialization:field _:N15ad0ea5ee354ecea45747cb33f9339c,
-        _:N359c5b1b70be4d5da99631dffd6b45ba,
-        _:N4b3f626923234421b17ff14d07913983,
-        _:N8980880b7c3e4928ac59fbb48b1806f8,
-        _:Nf3eda1f2a25e49e5809bf00512c52e9b ;
-    ns1:center_wavelength 0.56 ;
-    ns1:common_name "green" ;
-    ns1:full_width_half_max 0.045 .
-
-_:Nc901aa6806ab48ab9f38915cbe4f5550 a serialization:Object ;
-    dct:type "application/geo+json" ;
-    ns3:relation "self" ;
-    oa:hasTarget "./item_bands_expression.json" ;
-    serialization:field _:N091cb9e8831941d6a6c6ba1a3223f40c,
-        _:N237259254a424938b847be39838b6e83,
-        _:N7940ef5bb02f40169949ea0d449be014 .
-
-_:Nd5c82840877746d190e215291793eab1 a serialization:Object ;
+_:N4481ac0c277244998327a8ee916028dd a serialization:Object ;
     classification:color_hint "000000" ;
     classification:description "Anything that is not classified as vegetation." ;
     classification:name "background" ;
     classification:nodata false ;
     classification:title "Non-Vegetation" ;
     classification:value 0 ;
-    serialization:field _:N0f5b5fdc459642098caac02c7a2cc3f9,
-        _:N1d582978560443f0bcfa5e08f5039941,
-        _:N1f69c25217d04283968a11225e5eb446,
-        _:Na475eae7102c40a39b185faef46b290a,
-        _:Nf3d0f66435434961af0364e7952ecd04,
-        _:Nfcb159cc849d433982f479f41f9f5543 .
+    serialization:field _:N0ef578a8e1c74c0d8ab15755beba8e23,
+        _:N3a6131814bd74eaba68cd526e67f3637,
+        _:N3c455c1a9dfb4793810889794aa91e00,
+        _:N49861b31ce544b2d954017745ad9c14b,
+        _:N8df88e49b92a49da9d9bcf12cb48d90e,
+        _:Ne1ad895c708146febfac773ee2d6d307 .
 
-_:Ne46e1433f0374caf897b98017a1fde7b a serialization:Object ;
+_:N4a12cc101f414843a1fc133fc0f2beee a serialization:Object ;
+    dct:description "Blue (band 2)" ;
+    cf:name "B02" ;
+    serialization:field _:N2f6e63d88648478a8339b91cd422e92f,
+        _:N3115dd52a7e147b5b2e1f537832d0b54,
+        _:Naef2a86bef944fe5bcdf0d12390244a6,
+        _:Nb9a0e67f8e1f4258bb000a3e16d94530,
+        _:Nf868ab6957f14e0dbfcde9f17b67a7af ;
+    ns1:center_wavelength 0.49 ;
+    ns1:common_name "blue" ;
+    ns1:full_width_half_max 0.098 .
+
+_:N685dadd148694f25b011d156b7db0678 a serialization:Object ;
     dct:type "application/json" ;
-    ns3:relation "collection" ;
+    ns2:relation "collection" ;
     oa:hasTarget "./collection.json" ;
-    serialization:field _:N35d6a0f9153e440eae27082c6fce8405,
-        _:N6e0eff2f554f4025a0b789cb57a14469,
-        _:N9c6adf040e51488690c2ba30df3217a2 .
+    serialization:field _:N10371dad0170407f9e78dec49d2da419,
+        _:N23aa1906a5a64a50ad4c38e5862e7182,
+        _:N3ce623ce1fb840d5965652be7b373913 .
+
+_:N81e4437cd433444d8d4464f1163f8627 a serialization:Object ;
+    dct:description "Red (band 4)" ;
+    cf:name "B04" ;
+    serialization:field _:N6bbc59ced34540ff89aff78e0e49c310,
+        _:N7c8baae344de4ab5af7b557ad84a5659,
+        _:N84d6bb4d06d847438e21ea5fcb367edd,
+        _:Nca544db85942410dbb8ec0f6db849a7d,
+        _:Nfb372c24c81d4adb941156f67a8085e9 ;
+    ns1:center_wavelength 0.665 ;
+    ns1:common_name "red" ;
+    ns1:full_width_half_max 0.038 .
+
+_:Nb70c7fc4fdda4346bb247f44a63c825d a serialization:Object ;
+    dct:type "application/json" ;
+    ns2:relation "derived_from" ;
+    oa:hasTarget "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a" ;
+    ml-aoi:split "train" ;
+    serialization:field _:N26a58459a2004c69aa5f266d9c345200,
+        _:N3f2a9467384c4150a545de2c28a45289,
+        _:N85134960f00d4eac9a67a2c7c8d0ae76,
+        _:Nd204484474bd4373baac041e51dc4f3d .
+
+_:Nc6ce35ae62e14367be9b8a029744fe68 a serialization:Object ;
+    dct:description "Green (band 3)" ;
+    cf:name "B03" ;
+    serialization:field _:N0e859cfaaa4f4ffaac8bdfda96f13f9a,
+        _:N2fbaf3558ff546949b7f37b11e6211ef,
+        _:N4975362be7f7451d865b072ca3a61fd4,
+        _:N60c3472a87ca40418cba0eda7a4d6289,
+        _:N7ff230c7a8e248c48980fd9d040c8a04 ;
+    ns1:center_wavelength 0.56 ;
+    ns1:common_name "green" ;
+    ns1:full_width_half_max 0.045 .
+
+_:Nd5c21ddc7462411b97faf06426917aef a serialization:Object ;
+    dct:description "NIR 1 (band 8)" ;
+    cf:name "B08" ;
+    serialization:field _:N5898e79e51b646098070e7f36617cafa,
+        _:N7d447a429d3e4d1ea02c394bbafbf4a4,
+        _:Na4846f88c5bd42d9918ffb80d42880b8,
+        _:Nb95d5caa72504121b5acfb3768143863,
+        _:Nc8a836104f7c4584aeef0b2346162c8a ;
+    ns1:center_wavelength 0.842 ;
+    ns1:common_name "nir" ;
+    ns1:full_width_half_max 0.145 .
 

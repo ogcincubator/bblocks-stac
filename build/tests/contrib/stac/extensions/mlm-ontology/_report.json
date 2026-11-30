@@ -2,7 +2,7 @@
   "title": "Validation report for ogc.contrib.stac.extensions.mlm-ontology - STAC Machine Learning Model Extension Ontology",
   "bblockName": "STAC Machine Learning Model Extension Ontology",
   "bblockId": "ogc.contrib.stac.extensions.mlm-ontology",
-  "generated": "2026-11-30T16:28:54.743446+00:00",
+  "generated": "2026-11-30T16:42:12.460904+00:00",
   "result": true,
   "items": [
     {
@@ -42,7 +42,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/extensions/mlm-ontology/ontology.ttl\n - /github/workspace/_sources/extensions/mlm-ontology/skos.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/extensions/mlm-ontology/skos.ttl\n - /github/workspace/_sources/extensions/mlm-ontology/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -54,67 +54,59 @@
             {
               "shaclFile": "_sources/extensions/mlm-ontology/shapes.shacl",
               "focusNodes": {
+                "_:n4ba470303c844c78b98d60f29ec35b85b78": {
+                  "nodes": []
+                },
+                "mlm:ResultStructureShape": {
+                  "nodes": [
+                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure",
+                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result"
+                  ]
+                },
+                "mlm:VariableDimensionResolutionShape": {
+                  "nodes": []
+                },
+                "_:n4ba470303c844c78b98d60f29ec35b85b77": {
+                  "nodes": []
+                },
                 "mlm:ModelAssetShape": {
                   "nodes": []
                 },
-                "mlm:ValueScalingShape": {
+                "mlm:ResultStructureShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:n87c4d3972dc349368998f36fcca60a43b77": {
+                "mlm:VariableReferenceResolutionShape": {
                   "nodes": []
                 },
-                "_:n87c4d3972dc349368998f36fcca60a43b60": {
-                  "nodes": []
+                "mlm:TensorStructureOrderShape": {
+                  "nodes": [
+                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure",
+                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result"
+                  ]
                 },
                 "mlm:ModelInputShape": {
                   "nodes": [
                     "ex:resnet18-eurosat/mlm:input/rdf:first"
                   ]
                 },
-                "mlm:TensorStructureOrderShape": {
-                  "nodes": [
-                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result",
-                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure"
-                  ]
-                },
-                "mlm:VariableDimensionResolutionShape": {
+                "mlm:ValueScalingShape": {
                   "nodes": []
                 },
-                "_:n87c4d3972dc349368998f36fcca60a43b78": {
+                "mlm:BandVariableReferenceShape": {
                   "nodes": []
                 },
-                "mlm:ResultStructureShape": {
-                  "nodes": [
-                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result",
-                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure"
-                  ]
-                },
-                "mlm:InputStructureShape/sh:property/sh:or/rdf:first": {
+                "_:n4ba470303c844c78b98d60f29ec35b85b59": {
                   "nodes": []
-                },
-                "mlm:InputStructureShape": {
-                  "nodes": [
-                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result",
-                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure"
-                  ]
                 },
                 "mlm:AcceleratorShape": {
                   "nodes": [
                     "ex:resnet18-eurosat"
                   ]
                 },
-                "mlm:VariableReferenceResolutionShape": {
+                "_:n4ba470303c844c78b98d60f29ec35b85b60": {
                   "nodes": []
                 },
-                "mlm:BandVariableReferenceShape": {
-                  "nodes": []
-                },
-                "mlm:ModelRootShape": {
-                  "nodes": [
-                    "ex:resnet18-eurosat"
-                  ]
-                },
-                "mlm:ValueScalingOrderShape": {
+                "mlm:InputStructureShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "mlm:StackedReferenceOrderShape": {
@@ -123,20 +115,28 @@
                     "ex:resnet18-eurosat/mlm:input/rdf:first"
                   ]
                 },
-                "_:n87c4d3972dc349368998f36fcca60a43b59": {
+                "mlm:ValueScalingOrderShape": {
                   "nodes": []
+                },
+                "mlm:InputStructureShape": {
+                  "nodes": [
+                    "ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure",
+                    "ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result"
+                  ]
+                },
+                "mlm:ModelRootShape": {
+                  "nodes": [
+                    "ex:resnet18-eurosat"
+                  ]
                 },
                 "mlm:ModelOutputShape": {
                   "nodes": [
                     "ex:resnet18-eurosat/mlm:output/rdf:first"
                   ]
-                },
-                "mlm:ResultStructureShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/mlm-ontology/shapes.shacl:\n - Shape mlm:ModelAssetShape: *none*\n - Shape mlm:ValueScalingShape: *none*\n - Shape _:n87c4d3972dc349368998f36fcca60a43b77: *none*\n - Shape _:n87c4d3972dc349368998f36fcca60a43b60: *none*\n - Shape mlm:ModelInputShape: ex:resnet18-eurosat/mlm:input/rdf:first\n - Shape mlm:TensorStructureOrderShape: ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result,ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure\n - Shape mlm:VariableDimensionResolutionShape: *none*\n - Shape _:n87c4d3972dc349368998f36fcca60a43b78: *none*\n - Shape mlm:ResultStructureShape: ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result,ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure\n - Shape mlm:InputStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:InputStructureShape: ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result,ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure\n - Shape mlm:AcceleratorShape: ex:resnet18-eurosat\n - Shape mlm:VariableReferenceResolutionShape: *none*\n - Shape mlm:BandVariableReferenceShape: *none*\n - Shape mlm:ModelRootShape: ex:resnet18-eurosat\n - Shape mlm:ValueScalingOrderShape: *none*\n - Shape mlm:StackedReferenceOrderShape: ex:resnet18-eurosat/mlm:output/rdf:first,ex:resnet18-eurosat/mlm:input/rdf:first\n - Shape _:n87c4d3972dc349368998f36fcca60a43b59: *none*\n - Shape mlm:ModelOutputShape: ex:resnet18-eurosat/mlm:output/rdf:first\n - Shape mlm:ResultStructureShape/sh:property/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/extensions/mlm-ontology/shapes.shacl:\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b78: *none*\n - Shape mlm:ResultStructureShape: ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure,ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result\n - Shape mlm:VariableDimensionResolutionShape: *none*\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b77: *none*\n - Shape mlm:ModelAssetShape: *none*\n - Shape mlm:ResultStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:VariableReferenceResolutionShape: *none*\n - Shape mlm:TensorStructureOrderShape: ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure,ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result\n - Shape mlm:ModelInputShape: ex:resnet18-eurosat/mlm:input/rdf:first\n - Shape mlm:ValueScalingShape: *none*\n - Shape mlm:BandVariableReferenceShape: *none*\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b59: *none*\n - Shape mlm:AcceleratorShape: ex:resnet18-eurosat\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b60: *none*\n - Shape mlm:InputStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:StackedReferenceOrderShape: ex:resnet18-eurosat/mlm:output/rdf:first,ex:resnet18-eurosat/mlm:input/rdf:first\n - Shape mlm:ValueScalingOrderShape: *none*\n - Shape mlm:InputStructureShape: ex:resnet18-eurosat/mlm:input/rdf:first/mlm:input_structure,ex:resnet18-eurosat/mlm:output/rdf:first/mlm:result\n - Shape mlm:ModelRootShape: ex:resnet18-eurosat\n - Shape mlm:ModelOutputShape: ex:resnet18-eurosat/mlm:output/rdf:first\n"
             }
           ]
         }
@@ -179,7 +179,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/extensions/mlm-ontology/ontology.ttl\n - /github/workspace/_sources/extensions/mlm-ontology/skos.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/extensions/mlm-ontology/skos.ttl\n - /github/workspace/_sources/extensions/mlm-ontology/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -191,34 +191,7 @@
             {
               "shaclFile": "_sources/extensions/mlm-ontology/shapes.shacl",
               "focusNodes": {
-                "mlm:ModelAssetShape": {
-                  "nodes": []
-                },
-                "mlm:ValueScalingShape": {
-                  "nodes": [
-                    "ex:input1/mlm:value_scaling/rdf:first"
-                  ]
-                },
-                "_:n87c4d3972dc349368998f36fcca60a43b77": {
-                  "nodes": []
-                },
-                "_:n87c4d3972dc349368998f36fcca60a43b60": {
-                  "nodes": []
-                },
-                "mlm:ModelInputShape": {
-                  "nodes": [
-                    "ex:input1"
-                  ]
-                },
-                "mlm:TensorStructureOrderShape": {
-                  "nodes": [
-                    "ex:input1/mlm:input_structure"
-                  ]
-                },
-                "mlm:VariableDimensionResolutionShape": {
-                  "nodes": []
-                },
-                "_:n87c4d3972dc349368998f36fcca60a43b78": {
+                "_:n4ba470303c844c78b98d60f29ec35b85b78": {
                   "nodes": []
                 },
                 "mlm:ResultStructureShape": {
@@ -226,48 +199,75 @@
                     "ex:input1/mlm:input_structure"
                   ]
                 },
-                "mlm:InputStructureShape/sh:property/sh:or/rdf:first": {
+                "mlm:VariableDimensionResolutionShape": {
                   "nodes": []
                 },
-                "mlm:InputStructureShape": {
-                  "nodes": [
-                    "ex:input1/mlm:input_structure"
-                  ]
+                "_:n4ba470303c844c78b98d60f29ec35b85b77": {
+                  "nodes": []
                 },
-                "mlm:AcceleratorShape": {
+                "mlm:ModelAssetShape": {
+                  "nodes": []
+                },
+                "mlm:ResultStructureShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "mlm:VariableReferenceResolutionShape": {
                   "nodes": []
                 },
-                "mlm:BandVariableReferenceShape": {
-                  "nodes": []
+                "mlm:TensorStructureOrderShape": {
+                  "nodes": [
+                    "ex:input1/mlm:input_structure"
+                  ]
                 },
-                "mlm:ModelRootShape": {
-                  "nodes": []
-                },
-                "mlm:ValueScalingOrderShape": {
+                "mlm:ModelInputShape": {
                   "nodes": [
                     "ex:input1"
                   ]
+                },
+                "mlm:ValueScalingShape": {
+                  "nodes": [
+                    "ex:input1/mlm:value_scaling/rdf:first"
+                  ]
+                },
+                "mlm:BandVariableReferenceShape": {
+                  "nodes": []
+                },
+                "_:n4ba470303c844c78b98d60f29ec35b85b59": {
+                  "nodes": []
+                },
+                "mlm:AcceleratorShape": {
+                  "nodes": []
+                },
+                "_:n4ba470303c844c78b98d60f29ec35b85b60": {
+                  "nodes": []
+                },
+                "mlm:InputStructureShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
                 },
                 "mlm:StackedReferenceOrderShape": {
                   "nodes": [
                     "ex:input1"
                   ]
                 },
-                "_:n87c4d3972dc349368998f36fcca60a43b59": {
+                "mlm:ValueScalingOrderShape": {
+                  "nodes": [
+                    "ex:input1"
+                  ]
+                },
+                "mlm:InputStructureShape": {
+                  "nodes": [
+                    "ex:input1/mlm:input_structure"
+                  ]
+                },
+                "mlm:ModelRootShape": {
                   "nodes": []
                 },
                 "mlm:ModelOutputShape": {
                   "nodes": []
-                },
-                "mlm:ResultStructureShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/mlm-ontology/shapes.shacl:\n - Shape mlm:ModelAssetShape: *none*\n - Shape mlm:ValueScalingShape: ex:input1/mlm:value_scaling/rdf:first\n - Shape _:n87c4d3972dc349368998f36fcca60a43b77: *none*\n - Shape _:n87c4d3972dc349368998f36fcca60a43b60: *none*\n - Shape mlm:ModelInputShape: ex:input1\n - Shape mlm:TensorStructureOrderShape: ex:input1/mlm:input_structure\n - Shape mlm:VariableDimensionResolutionShape: *none*\n - Shape _:n87c4d3972dc349368998f36fcca60a43b78: *none*\n - Shape mlm:ResultStructureShape: ex:input1/mlm:input_structure\n - Shape mlm:InputStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:InputStructureShape: ex:input1/mlm:input_structure\n - Shape mlm:AcceleratorShape: *none*\n - Shape mlm:VariableReferenceResolutionShape: *none*\n - Shape mlm:BandVariableReferenceShape: *none*\n - Shape mlm:ModelRootShape: *none*\n - Shape mlm:ValueScalingOrderShape: ex:input1\n - Shape mlm:StackedReferenceOrderShape: ex:input1\n - Shape _:n87c4d3972dc349368998f36fcca60a43b59: *none*\n - Shape mlm:ModelOutputShape: *none*\n - Shape mlm:ResultStructureShape/sh:property/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/extensions/mlm-ontology/shapes.shacl:\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b78: *none*\n - Shape mlm:ResultStructureShape: ex:input1/mlm:input_structure\n - Shape mlm:VariableDimensionResolutionShape: *none*\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b77: *none*\n - Shape mlm:ModelAssetShape: *none*\n - Shape mlm:ResultStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:VariableReferenceResolutionShape: *none*\n - Shape mlm:TensorStructureOrderShape: ex:input1/mlm:input_structure\n - Shape mlm:ModelInputShape: ex:input1\n - Shape mlm:ValueScalingShape: ex:input1/mlm:value_scaling/rdf:first\n - Shape mlm:BandVariableReferenceShape: *none*\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b59: *none*\n - Shape mlm:AcceleratorShape: *none*\n - Shape _:n4ba470303c844c78b98d60f29ec35b85b60: *none*\n - Shape mlm:InputStructureShape/sh:property/sh:or/rdf:first: *none*\n - Shape mlm:StackedReferenceOrderShape: ex:input1\n - Shape mlm:ValueScalingOrderShape: ex:input1\n - Shape mlm:InputStructureShape: ex:input1/mlm:input_structure\n - Shape mlm:ModelRootShape: *none*\n - Shape mlm:ModelOutputShape: *none*\n"
             }
           ]
         }

@@ -2,7 +2,7 @@
   "title": "Validation report for ogc.contrib.stac.extensions.osc-ontology - STAC Open Science Extension Ontology",
   "bblockName": "STAC Open Science Extension Ontology",
   "bblockId": "ogc.contrib.stac.extensions.osc-ontology",
-  "generated": "2026-11-30T16:28:54.796912+00:00",
+  "generated": "2026-11-30T16:42:12.517858+00:00",
   "result": true,
   "items": [
     {
@@ -54,8 +54,10 @@
             {
               "shaclFile": "_sources/extensions/osc-ontology/shapes.shacl",
               "focusNodes": {
-                "osc:WorkflowsShape": {
-                  "nodes": []
+                "osc:StatusShape": {
+                  "nodes": [
+                    "ex:product-collection"
+                  ]
                 },
                 "osc:ExperimentShape": {
                   "nodes": [
@@ -67,17 +69,7 @@
                     "ex:product-collection"
                   ]
                 },
-                "osc:MissionsShape": {
-                  "nodes": [
-                    "ex:product-collection"
-                  ]
-                },
-                "osc:StatusShape": {
-                  "nodes": [
-                    "ex:product-collection"
-                  ]
-                },
-                "osc:RegionShape": {
+                "osc:ProjectShape": {
                   "nodes": [
                     "ex:product-collection"
                   ]
@@ -87,14 +79,22 @@
                     "ex:product-collection"
                   ]
                 },
-                "osc:ProjectShape": {
+                "osc:RegionShape": {
+                  "nodes": [
+                    "ex:product-collection"
+                  ]
+                },
+                "osc:WorkflowsShape": {
+                  "nodes": []
+                },
+                "osc:MissionsShape": {
                   "nodes": [
                     "ex:product-collection"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/osc-ontology/shapes.shacl:\n - Shape osc:WorkflowsShape: *none*\n - Shape osc:ExperimentShape: ex:product-collection\n - Shape osc:TypeShape: ex:product-collection\n - Shape osc:MissionsShape: ex:product-collection\n - Shape osc:StatusShape: ex:product-collection\n - Shape osc:RegionShape: ex:product-collection\n - Shape osc:VariablesShape: ex:product-collection\n - Shape osc:ProjectShape: ex:product-collection\n"
+              "message": "Focus nodes for _sources/extensions/osc-ontology/shapes.shacl:\n - Shape osc:StatusShape: ex:product-collection\n - Shape osc:ExperimentShape: ex:product-collection\n - Shape osc:TypeShape: ex:product-collection\n - Shape osc:ProjectShape: ex:product-collection\n - Shape osc:VariablesShape: ex:product-collection\n - Shape osc:RegionShape: ex:product-collection\n - Shape osc:WorkflowsShape: *none*\n - Shape osc:MissionsShape: ex:product-collection\n"
             }
           ]
         }
@@ -149,7 +149,7 @@
             {
               "shaclFile": "_sources/extensions/osc-ontology/shapes.shacl",
               "focusNodes": {
-                "osc:WorkflowsShape": {
+                "osc:StatusShape": {
                   "nodes": [
                     "ex:project-collection"
                   ]
@@ -162,28 +162,28 @@
                     "ex:project-collection"
                   ]
                 },
-                "osc:MissionsShape": {
+                "osc:ProjectShape": {
                   "nodes": []
                 },
-                "osc:StatusShape": {
-                  "nodes": [
-                    "ex:project-collection"
-                  ]
+                "osc:VariablesShape": {
+                  "nodes": []
                 },
                 "osc:RegionShape": {
                   "nodes": [
                     "ex:project-collection"
                   ]
                 },
-                "osc:VariablesShape": {
-                  "nodes": []
+                "osc:WorkflowsShape": {
+                  "nodes": [
+                    "ex:project-collection"
+                  ]
                 },
-                "osc:ProjectShape": {
+                "osc:MissionsShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/osc-ontology/shapes.shacl:\n - Shape osc:WorkflowsShape: ex:project-collection\n - Shape osc:ExperimentShape: *none*\n - Shape osc:TypeShape: ex:project-collection\n - Shape osc:MissionsShape: *none*\n - Shape osc:StatusShape: ex:project-collection\n - Shape osc:RegionShape: ex:project-collection\n - Shape osc:VariablesShape: *none*\n - Shape osc:ProjectShape: *none*\n"
+              "message": "Focus nodes for _sources/extensions/osc-ontology/shapes.shacl:\n - Shape osc:StatusShape: ex:project-collection\n - Shape osc:ExperimentShape: *none*\n - Shape osc:TypeShape: ex:project-collection\n - Shape osc:ProjectShape: *none*\n - Shape osc:VariablesShape: *none*\n - Shape osc:RegionShape: ex:project-collection\n - Shape osc:WorkflowsShape: ex:project-collection\n - Shape osc:MissionsShape: *none*\n"
             }
           ]
         }

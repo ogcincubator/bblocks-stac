@@ -712,11 +712,11 @@ EO data is considered to be data that represents a snapshot of the Earth for a s
     dcterms:modified "2020-12-12T01:48:13.725Z" ;
     rdfs:seeAlso [ rdfs:label "Simple Example Collection" ;
             dcterms:type "application/json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/root> ;
+            ns2:relation <http://www.iana.org/assignments/relation/parent> ;
             oa:hasTarget <https://example.com/stac/eo/example-2/collection.json> ],
         [ rdfs:label "Simple Example Collection" ;
             dcterms:type "application/json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/parent> ;
+            ns2:relation <http://www.iana.org/assignments/relation/root> ;
             oa:hasTarget <https://example.com/stac/eo/example-2/collection.json> ],
         [ rdfs:label "Simple Example Collection" ;
             dcterms:type "application/json" ;
@@ -760,11 +760,6 @@ EO data is considered to be data that represents a snapshot of the Earth for a s
             eo:common_name eo:red ;
             eo:full_width_half_max 9e-02 ;
             eo:solar_illumination 1.51206e+03 ],
-        [ ns1:name "band2" ;
-            eo:center_wavelength 5.6e-01 ;
-            eo:common_name eo:green ;
-            eo:full_width_half_max 8e-02 ;
-            eo:solar_illumination 1.82324e+03 ],
         [ ns1:name "band1" ;
             eo:center_wavelength 4.7e-01 ;
             eo:common_name eo:blue ;
@@ -774,7 +769,12 @@ EO data is considered to be data that represents a snapshot of the Earth for a s
             eo:center_wavelength 8e-01 ;
             eo:common_name eo:nir ;
             eo:full_width_half_max 1.52e-01 ;
-            eo:solar_illumination 1.04163e+03 ] ;
+            eo:solar_illumination 1.04163e+03 ],
+        [ ns1:name "band2" ;
+            eo:center_wavelength 5.6e-01 ;
+            eo:common_name eo:green ;
+            eo:full_width_half_max 8e-02 ;
+            eo:solar_illumination 1.82324e+03 ] ;
     stac:hasAssetroles "data"^^xsd:string ;
     eo:cloud_cover 1.2e+00 .
 
