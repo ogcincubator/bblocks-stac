@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Themes Extension",
+  "description": "STAC Themes for STAC Items and STAC Collections.",
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "$ref": "https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/collection/schema.json"
+        },
+        {
+          "$ref": "https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/item/schema.json"
+        }
+      ]
+    },
+    {
+      "$ref": "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+    },
+    {
+      "properties": {
+        "themes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/v1/schemas/theme/schema.json"
+          },
+          "x-jsonld-id": "https://w3id.org/ogc/stac/themes/schemes",
+          "x-jsonld-container": "@set"
+        }
+      }
+    }
+  ],
+  "x-jsonld-extra-terms": {
+    "concepts": {
+      "x-jsonld-id": "https://w3id.org/ogc/stac/themes/concepts",
+      "x-jsonld-container": "@set",
+      "x-jsonld-context": {
+        "id": "https://w3id.org/ogc/stac/themes/id",
+        "title": "https://w3id.org/ogc/stac/themes/name",
+        "description": "https://w3id.org/ogc/stac/themes/description",
+        "url": "@id"
+      }
+    },
+    "scheme": "https://w3id.org/ogc/stac/themes/scheme"
+  },
+  "x-jsonld-prefixes": {
+    "thns": "https://w3id.org/ogc/stac/themes/"
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.contrib.stac.extensions.themes",
+    "register": "https://ogcincubator.github.io/bblocks-stac/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-09-11"
+  }
+}

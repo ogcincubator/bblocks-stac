@@ -1,0 +1,192 @@
+Validation report for ogc.contrib.stac.extensions.mlm - STAC Machine Learning Model
+Generated 2026-11-30T16:29:56.673704+00:00
+=== Files ===
+Using https://github.com/stac-extensions/mlm/raw/refs/heads/main/examples/item_eo_bands_summarized.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_7_1.jsonld created
+Output Turtle example_7_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'description' is a required property
+
+Failed validating 'required' in schema[0]['items']:
+    {'$comment': 'Object for storing classes',
+     'type': 'object',
+     'required': ['value', 'description'],
+     'properties': {'value': {'type': 'integer'},
+                    'description': {'type': 'string'},
+                    'name': {'type': 'string'},
+                    'color_hint': {'type': 'string',
+                                   'pattern': '^([0-9A-Fa-f]{6})$'}}}
+
+On instance[0]:
+    {'value': 0,
+     'name': 'Annual_Crop',
+     'nodata': False,
+     'title': 'Annual Crop'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/core-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/eo-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/eo/../eo-ontology/skos.ttl
+ - /github/workspace/_sources/extensions/raster/../raster-ontology/skos.ttl
+ - /github/workspace/_sources/extensions/raster-ontology/skos.ttl
+ - /github/workspace/_sources/extensions/raster-ontology/ontology.ttl
+ - https://www.w3.org/ns/prov-o
+ - /github/workspace/_sources/extensions/classification-ontology/ontology.ttl
+ - /github/workspace/_sources/components/assets-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/eo-ontology/skos.ttl
+ - /github/workspace/_sources/extensions/classification/../classification-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/processing-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/mlm-ontology/skos.ttl
+ - /github/workspace/_sources/extensions/mlm-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+ - /github/workspace/_sources/extensions/mlm/../mlm-ontology/skos.ttl
+Validation result for _sources/components/assets-ontology/shapes.shacl: no results
+Focus nodes for _sources/components/assets-ontology/shapes.shacl:
+ - Shape assets:RolesShape: *none*
+
+Validation result for _sources/core-ontology/shapes.shacl: no results
+Focus nodes for _sources/core-ontology/shapes.shacl:
+ - Shape stac:ItemShape: *none*
+ - Shape stac:CollectionShape: *none*
+ - Shape stac:LinkShape: *none*
+ - Shape stac:CatalogShape: *none*
+ - Shape stac:AssetShape: *none*
+
+Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+
+Validation result for _sources/extensions/classification-ontology/shapes.shacl: no results
+Focus nodes for _sources/extensions/classification-ontology/shapes.shacl:
+ - Shape classification:ClassesUsageShape: *none*
+ - Shape classification:ClassShape: *none*
+ - Shape classification:BitfieldsUsageShape: *none*
+ - Shape classification:BitFieldShape: *none*
+
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
+ - Shape rec:testAllVarsInTemplate: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+
+Validation result for _sources/extensions/eo-ontology/shapes.shacl: no results
+Focus nodes for _sources/extensions/eo-ontology/shapes.shacl:
+ - Shape eo:SnowCoverShape: *none*
+ - Shape eo:CenterWavelengthShape: *none*
+ - Shape eo:FullWidthHalfMaxShape: *none*
+ - Shape eo:SolarIlluminationShape: *none*
+ - Shape eo:CommonNameShape: *none*
+ - Shape eo:CloudCoverShape: *none*
+
+Validation result for _sources/extensions/mlm-ontology/shapes.shacl: no results
+Focus nodes for _sources/extensions/mlm-ontology/shapes.shacl:
+ - Shape mlm:ModelAssetShape: <https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco/resolve/main/resnet18_sentinel2_all_moco-59bfdff9.pth>
+ - Shape mlm:ValueScalingShape: _:Nd219fa4dd8dd4c91808d8b030533adc2,_:N1ddd393e7624422a87f7508937841919,_:N1f796051345645cd9199f0980c8ca868,_:Nab21b3472a5d41639bc95368d6353afb,_:Ncbf27c86303a402a8f327943a88b2a6f,_:N78ee11f8097c45bf97749fa9d4712093,_:Ncc7ff3346ea047098cadc77996fcbe01,_:N977cad43691c479ab31cd3f6658cdee7,_:N0e8cc50dbcc84c878fbebd238bb75542,_:N85376f7b96b74fd0b50c4c15892ce1be,_:Na5ca4ca62537483d89b50fdf085e481c,_:N01f6d5a27c3743ef98af13549b65738b,_:N87db85000ce1416293476fdb83c8bae0
+ - Shape mlm:ModelInputShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first
+ - Shape mlm:TensorStructureOrderShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:output/rdf:first/mlm:result,<https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first/mlm:input_structure
+ - Shape _:ne9437e7bab19445791110cedf67f5f45b59: *none*
+ - Shape _:ne9437e7bab19445791110cedf67f5f45b77: *none*
+ - Shape mlm:VariableDimensionResolutionShape: *none*
+ - Shape mlm:ResultStructureShape/sh:property/sh:or/rdf:first: *none*
+ - Shape mlm:ResultStructureShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:output/rdf:first/mlm:result,<https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first/mlm:input_structure
+ - Shape mlm:InputStructureShape/sh:property/sh:or/rdf:first: *none*
+ - Shape mlm:InputStructureShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:output/rdf:first/mlm:result,<https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first/mlm:input_structure
+ - Shape mlm:AcceleratorShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>
+ - Shape _:ne9437e7bab19445791110cedf67f5f45b78: *none*
+ - Shape mlm:VariableReferenceResolutionShape: *none*
+ - Shape mlm:BandVariableReferenceShape: *none*
+ - Shape _:ne9437e7bab19445791110cedf67f5f45b60: *none*
+ - Shape mlm:ModelRootShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>
+ - Shape mlm:ValueScalingOrderShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first
+ - Shape mlm:StackedReferenceOrderShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:output/rdf:first,<https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:input/rdf:first
+ - Shape mlm:ModelOutputShape: <https://example.com/stac/mlm/example-7/resnet-18_sentinel-2_all_moco_classification>/mlm:output/rdf:first
+
+Validation result for _sources/extensions/processing-ontology/shapes.shacl: no results
+Focus nodes for _sources/extensions/processing-ontology/shapes.shacl:
+ - Shape processing:DatetimeShape: *none*
+ - Shape processing:FacilityShape: *none*
+ - Shape processing:LineageShape: *none*
+ - Shape processing:ExpressionShape: *none*
+ - Shape processing:VersionShape: *none*
+ - Shape processing:SoftwareShape: *none*
+ - Shape processing:LevelShape: *none*
+
+Validation result for _sources/extensions/raster-ontology/shapes.shacl: no results
+Focus nodes for _sources/extensions/raster-ontology/shapes.shacl:
+ - Shape raster:SpatialResolutionShape: *none*
+ - Shape raster:BitsPerSampleShape: *none*
+ - Shape raster:SamplingShape: *none*
+ - Shape raster:HistogramShape: *none*
+ - Shape raster:HistogramUsageShape: *none*
+ - Shape raster:OffsetShape: *none*
+ - Shape raster:ScaleShape: *none*
+
+=== End SHACL ===
+

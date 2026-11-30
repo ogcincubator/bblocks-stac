@@ -1,0 +1,398 @@
+@prefix mlm:        <https://w3id.org/ogc/stac/mlm/> .
+@prefix stac:       <https://w3id.org/ogc/stac/core/> .
+@prefix eo:         <https://w3id.org/ogc/stac/eo/> .
+@prefix raster:     <https://w3id.org/ogc/stac/raster/> .
+@prefix cube:       <https://w3id.org/ogc/stac/datacube/> .
+@prefix processing: <https://w3id.org/ogc/stac/processing/> .
+@prefix classification: <https://w3id.org/ogc/stac/classification/> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# OWL component — top-level mlm:* properties and the ModelInput /
+# ModelOutput / InputStructure / ResultStructure / ValueScaling classes
+#
+# mlm:tasks, mlm:framework, mlm:accelerator and ModelInput's resize_type
+# take values from the SKOS schemes defined in skos.ttl.
+#
+# ModelOutput reuses classification:classes from the STAC Classification
+# extension (already an MLM dependency) rather than redefining it — MLM
+# only reuses that term, it does not own it.
+#################################################################
+
+mlm:name a owl:DatatypeProperty ;
+    rdfs:label "model name" ;
+    dct:description "REQUIRED. A name for the model, distinct from simply naming the model architecture." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:architecture a owl:DatatypeProperty ;
+    rdfs:label "model architecture" ;
+    dct:description "REQUIRED. A generic, well-established architecture name for the model, typically a common name from the literature (e.g. ResNet, VGG, Vision Transformer)." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:tasks a owl:ObjectProperty ;
+    rdfs:label "model tasks" ;
+    dct:description "REQUIRED. The machine learning task type(s) the model supports." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection mlm:ModelOutput) ] ;
+    rdfs:range rdf:List ;
+    rdfs:comment "An RDF list of concepts drawn from mlm:TaskScheme (see skos.ttl)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:framework a owl:DatatypeProperty ;
+    rdfs:label "model framework" ;
+    dct:description "The ML library/framework used to train (and typically to run) the model." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Range is a plain string, not skos:Concept: the extension explicitly allows any framework name as free text, so the JSON-LD context cannot safely convert the value to a term IRI (an unrecognized name would otherwise expand to a bogus relative IRI instead of staying a literal). Recommended values are documented in mlm:FrameworkScheme (see skos.ttl) and correspond to this string by skos:notation, but are not enforced or auto-linked." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:framework_version a owl:DatatypeProperty ;
+    rdfs:label "framework version" ;
+    dct:description "The framework's version, matching its own versioning scheme." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:memory_size a owl:DatatypeProperty ;
+    rdfs:label "memory size" ;
+    dct:description "Memory size (in bytes) required to load the model with the specified accelerator." ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:total_parameters a owl:DatatypeProperty ;
+    rdfs:label "total parameters" ;
+    dct:description "Total number of model parameters (weights)." ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:pretrained a owl:DatatypeProperty ;
+    rdfs:label "is pretrained" ;
+    dct:description "Whether the model was pretrained. If trained from scratch, mlm:pretrained_source should be explicitly null." ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:pretrained_source a owl:DatatypeProperty ;
+    rdfs:label "pretrained source" ;
+    dct:description "The source of the pre-training dataset, or an explicit null if trained from scratch." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:batch_size_suggestion a owl:DatatypeProperty ;
+    rdfs:label "suggested batch size" ;
+    dct:description "A recommended batch size to employ the model with the specified accelerator." ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:accelerator a owl:ObjectProperty ;
+    rdfs:label "accelerator" ;
+    dct:description "The hardware accelerator the model targets. A null value means no specific accelerator is required." ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "Values are drawn from mlm:AcceleratorScheme (see skos.ttl); the JSON value null (no accelerator required) has no corresponding skos:Concept and is simply the absence of this property in RDF." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:accelerator_constrained a owl:DatatypeProperty ;
+    rdfs:label "accelerator constrained" ;
+    dct:description "Whether the model requires the specified accelerator to run (true), or can fall back to other hardware (false, the default)." ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:accelerator_summary a owl:DatatypeProperty ;
+    rdfs:label "accelerator summary" ;
+    dct:description "A free-text description of the accelerator requirements/recommendations." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:accelerator_count a owl:DatatypeProperty ;
+    rdfs:label "accelerator count" ;
+    dct:description "The minimum number of accelerator instances required to run the model." ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:hyperparameters a owl:DatatypeProperty ;
+    rdfs:label "hyperparameters" ;
+    dct:description "Additional hyperparameters relevant for the model." ;
+    rdfs:range rdf:JSON ;
+    rdfs:comment "Carried as an opaque JSON object (key/value map) in the JSON-LD mapping (@json); individual entries are not uplifted to separate triples." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:artifact_type a owl:DatatypeProperty ;
+    rdfs:label "artifact type" ;
+    dct:description "Specifies the framework-specific type of the model artifact, typically related to a model serialization method (e.g. torch.save, tf.keras.Model.save)." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:compile_method a owl:DatatypeProperty ;
+    rdfs:label "compile method" ;
+    dct:description "Specifies the method used to compile the model, if any (e.g. aot, jit)." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:entrypoint a owl:DatatypeProperty ;
+    rdfs:label "entrypoint" ;
+    dct:description "The entrypoint script or function where the model can be invoked for inference on input data." ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+#################################################################
+# ModelInput / ModelOutput
+#################################################################
+
+mlm:ModelInput a owl:Class ;
+    rdfs:label "MLM model input" ;
+    dct:description "Describes one input a model accepts: its identity, structure, band/variable sources, and any value scaling or resizing applied before inference." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:BandVariableReference a owl:Class ;
+    rdfs:label "MLM band or variable reference" ;
+    dct:description "A named band or Datacube variable used by a model input or output, optionally derived through an expression." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:reference_name a owl:DatatypeProperty ;
+    rdfs:label "referenced band or variable name" ;
+    dct:description "The name identifying the referenced band or Datacube variable." ;
+    rdfs:domain mlm:BandVariableReference ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:reference_format a owl:DatatypeProperty ;
+    rdfs:label "reference expression format" ;
+    dct:description "The format used to interpret the optional expression that derives the referenced band or variable." ;
+    rdfs:domain mlm:BandVariableReference ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:reference_expression a owl:DatatypeProperty ;
+    rdfs:label "reference expression" ;
+    dct:description "An optional expression used to derive the referenced band or variable." ;
+    rdfs:domain mlm:BandVariableReference ;
+    rdfs:range rdf:JSON ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:datacube_variable_name a owl:DatatypeProperty ;
+    rdfs:label "Datacube variable map key" ;
+    dct:description "The key of a Datacube cube:variables map entry, preserved during JSON-LD uplift so MLM variable references can be resolved." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection stac:Asset) ] ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso cube:variables ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:datacube_dimension_name a owl:DatatypeProperty ;
+    rdfs:label "Datacube dimension map key" ;
+    dct:description "The key of a Datacube cube:dimensions map entry, preserved during JSON-LD uplift so variable dimension references can be resolved." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection stac:Asset) ] ;
+    rdfs:range xsd:string ;
+    rdfs:seeAlso cube:dimensions ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:io_name a owl:DatatypeProperty ;
+    rdfs:label "input/output name" ;
+    dct:description "REQUIRED. Name of the ModelInput or ModelOutput." ;
+    rdfs:domain [ owl:unionOf (mlm:ModelInput mlm:ModelOutput) ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The JSON key is 'name' on ModelInput and ModelOutput; this distinct RDF predicate avoids conflating it with the top-level model name." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:io_description a owl:DatatypeProperty ;
+    rdfs:label "input/output description" ;
+    dct:description "An explanation of the ModelInput or ModelOutput." ;
+    rdfs:domain [ owl:unionOf (mlm:ModelInput mlm:ModelOutput) ] ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:input a owl:ObjectProperty ;
+    rdfs:label "model inputs" ;
+    dct:description "REQUIRED. The model's input(s)." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range rdf:List ;
+    rdfs:comment "An ordered RDF list whose members are mlm:ModelInput resources. ORDER MATTERS: list order is preserved and can correspond to the positional arguments of the model inference call signature." ;
+    rdfs:seeAlso <https://github.com/stac-extensions/mlm#model-input-object> ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:ModelOutput a owl:Class ;
+    rdfs:label "MLM model output" ;
+    dct:description "Describes one output a model produces: its identity, associated task(s), and result structure." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:output a owl:ObjectProperty ;
+    rdfs:label "model outputs" ;
+    dct:description "REQUIRED. The model's output(s)." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range rdf:List ;
+    rdfs:comment "An ordered RDF list whose members are mlm:ModelOutput resources. ORDER MATTERS: list order is preserved and can correspond to the positional results returned by the model inference call." ;
+    rdfs:seeAlso <https://github.com/stac-extensions/mlm#model-output-object> ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:bands a owl:Property ;
+    rdfs:label "input/output bands" ;
+    dct:description "References to bands (from EO, Raster or STAC common metadata) consumed or produced by this input/output." ;
+    rdfs:domain [ owl:unionOf (mlm:ModelInput mlm:ModelOutput) ] ;
+    rdfs:range rdf:List ;
+    rdfs:seeAlso <https://github.com/radiantearth/stac-spec/blob/v1.1.0/commons/common-metadata.md#bands>,
+        <https://github.com/stac-extensions/raster#raster-band-object>, eo:common_name,
+        raster:spatial_resolution ;
+    rdfs:comment "Each value is a name/reference into the corresponding STAC Asset band metadata. The referenced band may use STAC common metadata, EO properties such as eo:common_name, and Raster properties such as raster:spatial_resolution. This is a reference relationship, not an equivalent-property assertion. ORDER MATTERS: the list position is the index along the \"bands\" axis of mlm:dim_order, so reordering the list changes which band feeds which tensor channel. A non-empty list requires a \"bands\" entry in mlm:dim_order and, unless a processing function changes the stacked size, its length must equal the corresponding mlm:shape size (when not -1). Processing expressions may also refer to these bands positionally." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:variables a owl:Property ;
+    rdfs:label "input/output variables" ;
+    dct:description "References to variables (from the Datacube extension) consumed or produced by this input/output." ;
+    rdfs:domain [ owl:unionOf (mlm:ModelInput mlm:ModelOutput) ] ;
+    rdfs:range rdf:List ;
+    rdfs:seeAlso <https://github.com/stac-extensions/datacube#data-variables>, cube:variables ;
+    rdfs:comment "Each value is a key in the STAC Datacube cube:variables map on the relevant Item, Collection, or Asset. The referenced variable can in turn refer to cube:dimensions. ORDER MATTERS: the list position is the index along the \"variables\" axis of mlm:dim_order, so reordering the list changes which variable feeds which tensor slice. A non-empty list requires a \"variables\" entry in mlm:dim_order and, unless a processing function changes the stacked size, its length must equal the corresponding mlm:shape size (when not -1)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:value_scaling a owl:ObjectProperty ;
+    rdfs:label "value scaling" ;
+    dct:description "The transformation(s) applied to raw values before they are used as model input." ;
+    rdfs:domain mlm:ModelInput ;
+    rdfs:range rdf:List ;
+    rdfs:comment "An ordered RDF list of mlm:ValueScaling resources, optionally including explicit null entries. ORDER MATTERS: the list contains either a single entry broadcast to every stacked element, or exactly one entry per element of the stacked bands/variables/channel axis, where entry i applies to element i of that axis (and therefore to item i of mlm:bands or mlm:variables)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:model_asset a owl:ObjectProperty ;
+    rdfs:label "MLM model asset" ;
+    dct:description "The STAC Asset carrying the model artifact, identified in JSON by the mlm:model role." ;
+    rdfs:domain [ owl:unionOf (stac:Item stac:Collection) ] ;
+    rdfs:range stac:Asset ;
+    rdfs:seeAlso <https://github.com/stac-extensions/mlm#model-asset> ;
+    rdfs:comment "The JSON Schema constrains this asset to have the mlm:model role and mlm:artifact_type; mlm:entrypoint may additionally require the code role." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:resize_type a owl:ObjectProperty ;
+    rdfs:label "resize type" ;
+    dct:description "The spatial resizing method applied to the input, if the required shape differs from the source data." ;
+    rdfs:domain mlm:ModelInput ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "Values are drawn from mlm:ResizeTypeScheme (see skos.ttl)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:pre_processing_function a owl:DatatypeProperty ;
+    rdfs:subPropertyOf processing:expression ;
+    rdfs:label "pre-processing function" ;
+    dct:description "A processing expression that reshapes/transforms raw data into this ModelInput's expected form." ;
+    rdfs:domain mlm:ModelInput ;
+    rdfs:range rdf:JSON ;
+    rdfs:comment "Shares the Expression Object shape used by processing:expression (STAC Processing extension); declared as a subproperty to record that semantic reuse. ORDER MATTERS: when the JSON value is an array of expressions, they are applied sequentially in array order, each result feeding the next one." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:post_processing_function a owl:DatatypeProperty ;
+    rdfs:subPropertyOf processing:expression ;
+    rdfs:label "post-processing function" ;
+    dct:description "A processing expression applied to the model's raw output to produce this ModelOutput's result." ;
+    rdfs:domain mlm:ModelOutput ;
+    rdfs:range rdf:JSON ;
+    rdfs:comment "Shares the Expression Object shape used by processing:expression (STAC Processing extension); declared as a subproperty to record that semantic reuse. ORDER MATTERS: when the JSON value is an array of expressions, they are applied sequentially in array order, each result feeding the next one." ;
+    rdfs:isDefinedBy mlm: .
+
+#################################################################
+# InputStructure / ResultStructure
+#################################################################
+
+mlm:InputStructure a owl:Class ;
+    rdfs:label "MLM input structure" ;
+    dct:description "The tensor shape, dimension ordering and data type a ModelInput expects." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:input_structure a owl:ObjectProperty ;
+    rdfs:label "input structure" ;
+    dct:description "REQUIRED. The InputStructure describing this ModelInput's tensor shape." ;
+    rdfs:domain mlm:ModelInput ;
+    rdfs:range mlm:InputStructure ;
+    rdfs:comment "The JSON key is 'input' on ModelInput; this distinct RDF predicate avoids conflating it with the top-level mlm:input relation." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:ResultStructure a owl:Class ;
+    rdfs:label "MLM result structure" ;
+    dct:description "The tensor shape, dimension ordering and data type a ModelOutput produces." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:result a owl:ObjectProperty ;
+    rdfs:label "result structure" ;
+    dct:description "REQUIRED. The ResultStructure describing this ModelOutput's tensor shape." ;
+    rdfs:domain mlm:ModelOutput ;
+    rdfs:range mlm:ResultStructure ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:shape a owl:ObjectProperty ;
+    rdfs:label "tensor shape" ;
+    dct:description "REQUIRED. The dimension sizes of the tensor (-1 indicates a variable/unknown size for that dimension)." ;
+    rdfs:domain [ owl:unionOf (mlm:InputStructure mlm:ResultStructure) ] ;
+    rdfs:range rdf:List ;
+    rdfs:comment "ORDER MATTERS: ordered numeric list members correspond one-to-one, by position, with mlm:dim_order members, so both lists must have the same length. Each size is greater than 0, or -1 for a variable size." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:dim_order a owl:ObjectProperty ;
+    rdfs:label "dimension order" ;
+    dct:description "REQUIRED. The label of each dimension in mlm:shape, in order." ;
+    rdfs:comment "Common values include batch, channel, bands, variables, time, height, width, depth, token, class, score, confidence, embedding. ORDER MATTERS: entry i names the tensor axis whose size is entry i of mlm:shape, and the sequence defines the memory layout expected by the framework (e.g. channels-first versus channels-last). The names \"bands\" and \"variables\" are reserved: each must be present if and only if the corresponding mlm:bands or mlm:variables list is non-empty, and the order of that list supplies the order along that axis. Names must be unique. The extension does not close this list, so no SKOS scheme is minted for it." ;
+    rdfs:domain [ owl:unionOf (mlm:InputStructure mlm:ResultStructure) ] ;
+    rdfs:range rdf:List ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:data_type a owl:DatatypeProperty ;
+    rdfs:label "data type" ;
+    dct:description "The tensor's data type, using NumPy/raster data type names (e.g. uint8, int16, float32)." ;
+    rdfs:domain [ owl:unionOf (mlm:InputStructure mlm:ResultStructure) ] ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy mlm: .
+
+#################################################################
+# ValueScaling
+#################################################################
+
+mlm:ValueScaling a owl:Class ;
+    rdfs:label "MLM value scaling" ;
+    dct:description "One value-transformation step applied to a ModelInput's raw values. Which of minimum/maximum/mean/stddev/value applies depends on mlm:scaling_type (min-max and clip use minimum+maximum; z-score uses mean+stddev; clip-min uses minimum; clip-max uses maximum; offset and scale use value; processing reuses a Processing extension expression instead)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:scaling_type a owl:ObjectProperty ;
+    rdfs:label "value scaling type" ;
+    dct:description "REQUIRED. The transformation method this ValueScaling step applies." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The JSON key is 'type' inside a value-scaling object. Values are drawn from mlm:ValueScalingTypeScheme (see skos.ttl)." ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:minimum a owl:DatatypeProperty ;
+    rdfs:label "scaling minimum" ;
+    dct:description "The minimum value used by min-max, clip or clip-min scaling." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:maximum a owl:DatatypeProperty ;
+    rdfs:label "scaling maximum" ;
+    dct:description "The maximum value used by min-max, clip or clip-max scaling." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:mean a owl:DatatypeProperty ;
+    rdfs:label "scaling mean" ;
+    dct:description "The mean value used by z-score scaling." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:stddev a owl:DatatypeProperty ;
+    rdfs:label "scaling standard deviation" ;
+    dct:description "The standard deviation used by z-score scaling." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy mlm: .
+
+mlm:scaling_value a owl:DatatypeProperty ;
+    rdfs:label "scaling value" ;
+    dct:description "The single value added (offset) or multiplied (scale) into the raw value." ;
+    rdfs:domain mlm:ValueScaling ;
+    rdfs:range xsd:double ;
+    rdfs:comment "The JSON key is 'value' inside a value-scaling object." ;
+    rdfs:isDefinedBy mlm: .

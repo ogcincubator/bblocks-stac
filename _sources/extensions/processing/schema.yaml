@@ -1,0 +1,11 @@
+"$schema": https://json-schema.org/draft/2020-12/schema
+title: "Processing extension"
+description: "Indicates from which processing chain data originates and how the data itself has been produced."
+allOf:
+  - anyOf:
+    - $ref: bblocks://ogc.contrib.stac.collection
+    - $ref: bblocks://ogc.contrib.stac.item
+  - $ref: https://stac-extensions.github.io/processing/v1.2.0/schema.json
+  - properties:
+      "processing:software":
+        "type": "object"
