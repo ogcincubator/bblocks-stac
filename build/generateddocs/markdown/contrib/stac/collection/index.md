@@ -527,13 +527,13 @@ For more details on Sentinel-2 radiometric resoltuon, [see this page](https://ea
         "radiance",
         "sentinel" ;
     dcterms:title "Sentinel-2 MSI: MultiSpectral Instrument, Level-1C" ;
-    rdfs:seeAlso [ rdfs:label "Example Catalog" ;
+    rdfs:seeAlso [ rdfs:label "Legal notice on the use of Copernicus Sentinel Data and Service Information" ;
+            ns1:relation <http://www.iana.org/assignments/relation/license> ;
+            oa:hasTarget <https://scihub.copernicus.eu/twiki/pub/SciHubWebPortal/TermsConditions/Sentinel_Data_Terms_and_Conditions.pdf> ],
+        [ rdfs:label "Example Catalog" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/root> ;
             oa:hasTarget <https://example.com/stac/catalog.json> ],
-        [ rdfs:label "Legal notice on the use of Copernicus Sentinel Data and Service Information" ;
-            ns1:relation <http://www.iana.org/assignments/relation/license> ;
-            oa:hasTarget <https://scihub.copernicus.eu/twiki/pub/SciHubWebPortal/TermsConditions/Sentinel_Data_Terms_and_Conditions.pdf> ],
         [ rdfs:label "Example Catalog" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/parent> ;
@@ -833,9 +833,9 @@ Ref to STAC example using version (1.0.0)
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ns1: <fair:> .
-@prefix ns2: <sci:> .
-@prefix ns3: <http://www.iana.org/assignments/> .
-@prefix ns4: <osc:> .
+@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns3: <osc:> .
+@prefix ns4: <sci:> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
@@ -868,52 +868,52 @@ Forecast rasters (+1h … +6h) produced by the Polarwarp workflow using NEXTSIM 
     dcterms:extent [ ] ;
     dcterms:license "various" ;
     dcterms:title "Polarwarp" ;
-    rdfs:seeAlso [ rdfs:label "Theme: Cryosphere" ;
-            dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://example.com/themes/cryosphere/catalog.json> ],
-        [ rdfs:label "Project: Cerulean Information Factory" ;
-            dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://example.com/projects/cerulean-information-factory/collection.json> ],
-        [ ns3:relation <http://www.iana.org/assignments/relation/item> ;
+    rdfs:seeAlso [ ns2:relation <http://www.iana.org/assignments/relation/item> ;
             oa:hasTarget <https://example.com/stac/example1/item.json> ],
-        [ ns3:relation <http://www.iana.org/assignments/relation/via> ;
-            oa:hasTarget <https://github.com/gtif-cerulean/polarwarp> ],
-        [ rdfs:label "Version History (DataCite JSON)" ;
-            dcterms:type "application/vnd.datacite.datacite+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/version-history> ;
-            oa:hasTarget <https://api.datacite.org//dois/application/vnd.datacite.datacite+json/10.83395/zfk4-9k53> ],
         [ rdfs:label "Open Science Catalogue" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/root> ;
+            ns2:relation <http://www.iana.org/assignments/relation/root> ;
             oa:hasTarget <https://example.com/catalog.json> ],
-        [ rdfs:label "Experiment: Polarwarp" ;
+        [ rdfs:label "Project: Cerulean Information Factory" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://example.com/experiments/polarwarp/record.json> ],
+            ns2:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <https://example.com/projects/cerulean-information-factory/collection.json> ],
         [ rdfs:label "Version 1" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/has-version> ;
+            ns2:relation <http://www.iana.org/assignments/relation/has-version> ;
             oa:hasTarget <https://example.com/stac/example1/collection_v1.json> ],
+        [ rdfs:label "Experiment: Polarwarp" ;
+            dcterms:type "application/json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <https://example.com/experiments/polarwarp/record.json> ],
+        [ rdfs:label "Theme: Cryosphere" ;
+            dcterms:type "application/json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <https://example.com/themes/cryosphere/catalog.json> ],
         [ rdfs:label "Latest version" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/latest-version> ;
+            ns2:relation <http://www.iana.org/assignments/relation/latest-version> ;
             oa:hasTarget <https://example.com/stac/example1/collection_v1.json> ],
         [ rdfs:label "Products" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/parent> ;
-            oa:hasTarget <https://example.com/stac/catalog.json> ] ;
+            ns2:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <https://example.com/stac/catalog.json> ],
+        [ rdfs:label "Version History (DataCite JSON)" ;
+            dcterms:type "application/vnd.datacite.datacite+json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/version-history> ;
+            oa:hasTarget <https://api.datacite.org//dois/application/vnd.datacite.datacite+json/10.83395/zfk4-9k53> ],
+        [ ns2:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://github.com/gtif-cerulean/polarwarp> ] ;
     stac:hasExtension "https://stac-extensions.github.io/osc/v1.0.0/schema.json",
         "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
         "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
         "https://stac-extensions.github.io/version/v1.2.0/schema.json" ;
     stac:version "1.0.0" ;
-    ns4:project "cerulean-information-factory" ;
-    ns4:status "completed" ;
-    ns4:type "product" ;
-    ns2:doi "10.83395/zfk4-9k53" ;
-    ns2:publications [ ] .
+    ns3:project "cerulean-information-factory" ;
+    ns3:status "completed" ;
+    ns3:type "product" ;
+    ns4:doi "10.83395/zfk4-9k53" ;
+    ns4:publications [ ] .
 
 
 ```
@@ -927,7 +927,7 @@ description: This object represents Collections in a SpatioTemporal Asset Catalo
   (adapted from official specs)
 allOf:
 - $ref: '#/definitions/collection'
-- $ref: https://raw.githubusercontent.com/radiantearth/stac-spec/master/item-spec/json-schema/common.json
+- $ref: https://schemas.stacspec.org/v1.1.0/item-spec/json-schema/common.json
 - $ref: https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets/schema.yaml
 definitions:
   collection:
@@ -1040,7 +1040,7 @@ definitions:
                 type: array
                 items:
                   type: string
-          - $ref: https://raw.githubusercontent.com/radiantearth/stac-spec/master/item-spec/json-schema/common.json
+          - $ref: https://schemas.stacspec.org/v1.1.0/item-spec/json-schema/common.json
       links:
         type: array
         items:
@@ -1103,7 +1103,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.contrib.stac.collection
   register: https://ogcincubator.github.io/bblocks-stac/build/register.json
   version: 1.1.0
-  dateOfLastChange: '2026-09-11'
+  dateOfLastChange: '2026-11-26'
 
 ```
 

@@ -7,17 +7,10 @@
 <file:///github/workspace/examples> a stac:Catalog ;
     dct:description "This catalog is a simple demonstration of an example catalog that is used to organize a hierarchy of collections and their items." ;
     dct:title "Example Catalog" ;
-    rdfs:seeAlso [ rdfs:label "Item that does not have a collection (not recommended, but allowed by the spec)" ;
-            dct:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <file:///github/workspace/collectionless-item.json> ],
-        [ rdfs:label "Collection Demonstrating STAC Extensions" ;
+    rdfs:seeAlso [ rdfs:label "Collection Demonstrating STAC Extensions" ;
             dct:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
             oa:hasTarget <file:///github/workspace/extensions-collection/collection.json> ],
-        [ dct:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/root> ;
-            oa:hasTarget <file:///github/workspace/catalog.json> ],
         [ dct:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/self> ;
             oa:hasTarget <https://raw.githubusercontent.com/radiantearth/stac-spec/v1.1.0/examples/catalog.json> ],
@@ -28,6 +21,13 @@
         [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
             dct:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
-            oa:hasTarget <file:///github/workspace/collection-only/collection-with-schemas.json> ] ;
+            oa:hasTarget <file:///github/workspace/collection-only/collection-with-schemas.json> ],
+        [ dct:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <file:///github/workspace/catalog.json> ],
+        [ rdfs:label "Item that does not have a collection (not recommended, but allowed by the spec)" ;
+            dct:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <file:///github/workspace/collectionless-item.json> ] ;
     stac:version "1.1.0" .
 

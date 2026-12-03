@@ -17,11 +17,11 @@
 [] a geojson:Feature,
         serialization:Item,
         serialization:Object ;
-    rdfs:seeAlso _:N1081e6831a0f4c059abe834d4aa92e21,
-        _:N1c4165a5635a4e2994898900027f7d1a,
-        _:N60000dd65f4c4e619dbdfe6fe228ce7b,
-        _:N682ce05220294ac28011a6b4aa6772a8,
-        _:Nd654f79c10c84a67a1a6bbd7cd232ba6 ;
+    rdfs:seeAlso _:N549fab28be4f4b5bbc563a63eb41c33a,
+        _:N7f9aea83173847018c1962df5b2017be,
+        _:N8a14c72ab985477bb0916396abaa35f7,
+        _:Nb1e8413ced2c482e95aa7f0262971580,
+        _:Nc13c4fc513834574a9083b01cb30e98a ;
     geojson:bbox ( -126.4 22.6 -62.5 54.2 ) ;
     geojson:geometry [ a geojson:Polygon,
                 serialization:Object ;
@@ -32,14 +32,39 @@
                                     serialization:items ( -62.5 22.6 ) ] [ a serialization:Array ;
                                     serialization:items ( -126.4 22.6 ) ] [ a serialization:Array ;
                                     serialization:items ( -126.4 54.2 ) ] ) ] ) ;
-            serialization:field [ serialization:key "coordinates" ;
-                    serialization:kind "array" ;
-                    serialization:predicate geojson:coordinates ],
-                [ serialization:key "type" ;
+            serialization:field [ serialization:key "type" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns1:type ] ;
+                    serialization:predicate ns1:type ],
+                [ serialization:key "coordinates" ;
+                    serialization:kind "array" ;
+                    serialization:predicate geojson:coordinates ] ;
             ns1:type "Polygon" ] ;
     stac:hasAsset [ a serialization:Object ;
+            dct:description "Source code to define the U-Net model." ;
+            dct:format "text/x-python" ;
+            dct:title "Model implementation." ;
+            stac:hasAssetroles "code",
+                "metadata",
+                "mlm:source_code" ;
+            serialization:field [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns1:href ],
+                [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:items ( "mlm:source_code" "code" "metadata" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ] ;
+            serialization:mapKey "model" ;
+            ns1:href "https://raw.githubusercontent.com/robbiewatt1/ClimateDiffuse/refs/heads/main/src/Network.py" ],
+        [ a serialization:Object ;
             dct:format "application/octet-stream; application=pytorch" ;
             dct:title "U-Net Pytorch weights checkpoint" ;
             stac:hasAssetroles "mlm:model",
@@ -52,46 +77,21 @@
                 [ serialization:key "file:size" ;
                     serialization:kind "value" ;
                     serialization:predicate file:size ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ],
                 [ serialization:items ( "mlm:model" "mlm:weights" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
                     serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ] ;
-            serialization:mapKey "weights" ;
-            ns1:href "https://github.com/robbiewatt1/ClimateDiffuse/raw/refs/heads/main/Model_chpt/unet.pt" ],
-        [ a serialization:Object ;
-            dct:description "Source code to define the U-Net model." ;
-            dct:format "text/x-python" ;
-            dct:title "Model implementation." ;
-            stac:hasAssetroles "code",
-                "metadata",
-                "mlm:source_code" ;
-            serialization:field [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
                 [ serialization:key "href" ;
                     serialization:kind "value" ;
                     serialization:predicate ns1:href ],
                 [ serialization:key "title" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:title ],
-                [ serialization:items ( "mlm:source_code" "code" "metadata" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ] ;
-            serialization:mapKey "model" ;
-            ns1:href "https://raw.githubusercontent.com/robbiewatt1/ClimateDiffuse/refs/heads/main/src/Network.py" ],
+                [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ] ;
+            serialization:mapKey "weights" ;
+            ns1:href "https://github.com/robbiewatt1/ClimateDiffuse/raw/refs/heads/main/Model_chpt/unet.pt" ],
         [ a serialization:Object ;
             dct:description "Script to run training of the model." ;
             dct:format "text/x-python" ;
@@ -99,22 +99,22 @@
             stac:hasAssetroles "code",
                 "metadata",
                 "mlm:training" ;
-            serialization:field [ serialization:items ( "mlm:training" "code" "metadata" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ],
-                [ serialization:key "href" ;
+            serialization:field [ serialization:key "href" ;
                     serialization:kind "value" ;
                     serialization:predicate ns1:href ],
                 [ serialization:key "description" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:description ] ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
+                [ serialization:items ( "mlm:training" "code" "metadata" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ],
+                [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ] ;
             serialization:mapKey "train-script" ;
             ns1:href "https://raw.githubusercontent.com/robbiewatt1/ClimateDiffuse/refs/heads/main/src/TrainUnet.py" ] ;
     stac:hasExtension "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
@@ -122,44 +122,44 @@
         "https://stac-extensions.github.io/mlm/v1.6.0/schema.json",
         "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" ;
     stac:version "1.0.0" ;
-    serialization:field [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/datacube/v2.3.0/schema.json" "https://stac-extensions.github.io/file/v2.1.0/schema.json" "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" ) ;
-            serialization:key "stac_extensions" ;
-            serialization:kind "set" ;
-            serialization:predicate stac:hasExtension ],
-        [ serialization:key "inference-script" ;
+    serialization:field [ serialization:key "$comment" ;
             serialization:kind "value" ;
-            serialization:predicate ns1:inference-script ],
-        [ serialization:key "assets" ;
-            serialization:kind "map" ;
-            serialization:predicate stac:hasAsset ],
-        [ serialization:key "id" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:id ],
-        [ serialization:key "stac_version" ;
-            serialization:kind "value" ;
-            serialization:predicate stac:version ],
-        [ serialization:items ( _:Nd654f79c10c84a67a1a6bbd7cd232ba6 _:N1c4165a5635a4e2994898900027f7d1a _:N1081e6831a0f4c059abe834d4aa92e21 _:N682ce05220294ac28011a6b4aa6772a8 _:N60000dd65f4c4e619dbdfe6fe228ce7b ) ;
-            serialization:key "links" ;
-            serialization:kind "set" ;
-            serialization:predicate rdfs:seeAlso ],
+            serialization:predicate ns3:24comment ],
         [ serialization:key "geometry" ;
             serialization:kind "value" ;
             serialization:predicate geojson:geometry ],
-        [ serialization:key "$comment" ;
+        [ serialization:key "id" ;
             serialization:kind "value" ;
-            serialization:predicate ns3:24comment ],
-        [ serialization:key "type" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:type ],
+            serialization:predicate ns1:id ],
         [ serialization:key "collection" ;
             serialization:kind "value" ;
             serialization:predicate ns1:collection ],
+        [ serialization:key "bbox" ;
+            serialization:kind "array" ;
+            serialization:predicate geojson:bbox ],
+        [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/datacube/v2.3.0/schema.json" "https://stac-extensions.github.io/file/v2.1.0/schema.json" "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" ) ;
+            serialization:key "stac_extensions" ;
+            serialization:kind "set" ;
+            serialization:predicate stac:hasExtension ],
         [ serialization:key "properties" ;
             serialization:kind "value" ;
             serialization:predicate ns1:properties ],
-        [ serialization:key "bbox" ;
-            serialization:kind "array" ;
-            serialization:predicate geojson:bbox ] ;
+        [ serialization:key "type" ;
+            serialization:kind "value" ;
+            serialization:predicate ns1:type ],
+        [ serialization:key "assets" ;
+            serialization:kind "map" ;
+            serialization:predicate stac:hasAsset ],
+        [ serialization:key "inference-script" ;
+            serialization:kind "value" ;
+            serialization:predicate ns1:inference-script ],
+        [ serialization:items ( _:N549fab28be4f4b5bbc563a63eb41c33a _:N7f9aea83173847018c1962df5b2017be _:N8a14c72ab985477bb0916396abaa35f7 _:Nc13c4fc513834574a9083b01cb30e98a _:Nb1e8413ced2c482e95aa7f0262971580 ) ;
+            serialization:key "links" ;
+            serialization:kind "set" ;
+            serialization:predicate rdfs:seeAlso ],
+        [ serialization:key "stac_version" ;
+            serialization:kind "value" ;
+            serialization:predicate stac:version ] ;
     ns3:24comment "Demonstrate the use of MLM and DataCube variables description to characterize its inputs and outputs." ;
     ns1:collection "ml-model-examples" ;
     ns1:id "UNet_ClimateDiffuse_ERA5_Downscaling" ;
@@ -170,18 +170,18 @@
             serialization:field [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate ns1:type ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate oa:hasTarget ],
                 [ serialization:key "roles" ;
                     serialization:kind "array" ;
                     serialization:predicate ns1:roles ],
                 [ serialization:key "title" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:title ] ;
+                    serialization:predicate dct:title ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate oa:hasTarget ] ;
             ns1:roles ( "mlm:inference" "code" "metadata" ) ;
             ns1:type "text/x-python" ] ;
     ns1:properties [ a serialization:Object ;
@@ -193,15 +193,15 @@
                     cube:extent ( 233.6 297.5 ) ;
                     cube:type "spatial" ;
                     mlm:datacube_dimension_name "lon" ;
-                    serialization:field [ serialization:key "axis" ;
+                    serialization:field [ serialization:key "type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:axis ],
+                            serialization:predicate cube:type ],
                         [ serialization:key "extent" ;
                             serialization:kind "array" ;
                             serialization:predicate cube:extent ],
-                        [ serialization:key "type" ;
+                        [ serialization:key "axis" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:type ] ;
+                            serialization:predicate cube:axis ] ;
                     serialization:mapKey "lon" ],
                 [ a serialization:Object ;
                     cube:axis "y" ;
@@ -211,27 +211,27 @@
                     serialization:field [ serialization:key "axis" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:axis ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
                         [ serialization:key "extent" ;
                             serialization:kind "array" ;
-                            serialization:predicate cube:extent ] ;
+                            serialization:predicate cube:extent ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
                     serialization:mapKey "lat" ],
                 [ a serialization:Object ;
                     cube:extent ( "1940-01-01T00:00:00Z" "2100-12-31T23:59:59Z" ) ;
                     cube:step "P1H" ;
                     cube:type "temporal" ;
                     mlm:datacube_dimension_name "time" ;
-                    serialization:field [ serialization:key "extent" ;
-                            serialization:kind "array" ;
-                            serialization:predicate cube:extent ],
-                        [ serialization:key "step" ;
+                    serialization:field [ serialization:key "step" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:step ],
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:type ] ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "extent" ;
+                            serialization:kind "array" ;
+                            serialization:predicate cube:extent ] ;
                     serialization:mapKey "time" ] ;
             cube:variables [ a serialization:Object ;
                     cube:data_type "float32" ;
@@ -241,28 +241,28 @@
                     cube:type "data" ;
                     cube:unit "m² s-2" ;
                     mlm:datacube_variable_name "geopotential" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "shortname" ;
+                    serialization:field [ serialization:key "shortname" ;
                             serialization:kind "value" ;
                             serialization:predicate ns1:shortname ],
-                        [ serialization:key "unit" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:unit ],
                         [ serialization:items ( "lat" "lon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "definition" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:definition ],
                         [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
-                        [ serialization:key "definition" ;
+                        [ serialization:key "unit" ;
                             serialization:kind "value" ;
-                            serialization:predicate ns1:definition ] ;
+                            serialization:predicate cube:unit ] ;
                     serialization:mapKey "geopotential" ;
                     ns1:definition "https://codes.ecmwf.int/grib/param-db/129" ;
                     ns1:shortname "z" ],
@@ -275,31 +275,65 @@
                     cube:type "data" ;
                     cube:unit "m s-1" ;
                     mlm:datacube_variable_name "10m_v_component_of_wind" ;
-                    serialization:field [ serialization:key "type" ;
+                    serialization:field [ serialization:key "data_type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "shortname" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "unit" ;
                             serialization:kind "value" ;
-                            serialization:predicate ns1:shortname ],
+                            serialization:predicate cube:unit ],
                         [ serialization:items ( "time" "lat" "lon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ],
-                        [ serialization:key "unit" ;
+                        [ serialization:key "type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:unit ],
+                            serialization:predicate cube:type ],
                         [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
                         [ serialization:key "definition" ;
                             serialization:kind "value" ;
                             serialization:predicate ns1:definition ],
-                        [ serialization:key "data_type" ;
+                        [ serialization:key "shortname" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
+                            serialization:predicate ns1:shortname ] ;
                     serialization:mapKey "10m_v_component_of_wind" ;
                     ns1:definition "https://codes.ecmwf.int/grib/param-db/166" ;
                     ns1:shortname "10v" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "This parameter is the eastward component of the 10m wind. It is the horizontal speed of air moving towards the east, at a height of ten metres above the surface of the Earth, in metres per second." ;
+                    cube:dimensions "lat",
+                        "lon",
+                        "time" ;
+                    cube:type "data" ;
+                    cube:unit "m s-1" ;
+                    mlm:datacube_variable_name "10m_u_component_of_wind" ;
+                    serialization:field [ serialization:key "definition" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:definition ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "unit" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:unit ],
+                        [ serialization:items ( "time" "lat" "lon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "shortname" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:shortname ] ;
+                    serialization:mapKey "10m_u_component_of_wind" ;
+                    ns1:definition "https://codes.ecmwf.int/grib/param-db/165" ;
+                    ns1:shortname "10u" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "This parameter is the temperature of air at 2m above the surface of land, sea or in-land waters." ;
@@ -309,28 +343,28 @@
                     cube:type "data" ;
                     cube:unit "K" ;
                     mlm:datacube_variable_name "2m_temperature" ;
-                    serialization:field [ serialization:key "unit" ;
+                    serialization:field [ serialization:key "data_type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:unit ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "definition" ;
-                            serialization:kind "value" ;
-                            serialization:predicate ns1:definition ],
-                        [ serialization:key "shortname" ;
-                            serialization:kind "value" ;
-                            serialization:predicate ns1:shortname ],
+                            serialization:predicate cube:data_type ],
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
+                        [ serialization:key "unit" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
+                            serialization:predicate cube:unit ],
                         [ serialization:items ( "time" "lat" "lon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ] ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "shortname" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:shortname ],
+                        [ serialization:key "definition" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:definition ] ;
                     serialization:mapKey "2m_temperature" ;
                     ns1:definition "https://codes.ecmwf.int/grib/param-db/167" ;
                     ns1:shortname "2t" ],
@@ -342,65 +376,31 @@
                     cube:extent ( 0 1 ) ;
                     cube:type "data" ;
                     mlm:datacube_variable_name "land_sea_mask" ;
-                    serialization:field [ serialization:key "type" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "shortname" ;
+                            serialization:kind "value" ;
+                            serialization:predicate ns1:shortname ],
+                        [ serialization:key "extent" ;
+                            serialization:kind "array" ;
+                            serialization:predicate cube:extent ],
                         [ serialization:items ( "lat" "lon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ],
-                        [ serialization:key "shortname" ;
-                            serialization:kind "value" ;
-                            serialization:predicate ns1:shortname ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "extent" ;
-                            serialization:kind "array" ;
-                            serialization:predicate cube:extent ],
                         [ serialization:key "definition" ;
                             serialization:kind "value" ;
-                            serialization:predicate ns1:definition ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
+                            serialization:predicate ns1:definition ] ;
                     serialization:mapKey "land_sea_mask" ;
                     ns1:definition "https://codes.ecmwf.int/grib/param-db/172" ;
-                    ns1:shortname "lsm" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "This parameter is the eastward component of the 10m wind. It is the horizontal speed of air moving towards the east, at a height of ten metres above the surface of the Earth, in metres per second." ;
-                    cube:dimensions "lat",
-                        "lon",
-                        "time" ;
-                    cube:type "data" ;
-                    cube:unit "m s-1" ;
-                    mlm:datacube_variable_name "10m_u_component_of_wind" ;
-                    serialization:field [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "shortname" ;
-                            serialization:kind "value" ;
-                            serialization:predicate ns1:shortname ],
-                        [ serialization:items ( "time" "lat" "lon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "definition" ;
-                            serialization:kind "value" ;
-                            serialization:predicate ns1:definition ],
-                        [ serialization:key "unit" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:unit ] ;
-                    serialization:mapKey "10m_u_component_of_wind" ;
-                    ns1:definition "https://codes.ecmwf.int/grib/param-db/165" ;
-                    ns1:shortname "10u" ] ;
+                    ns1:shortname "lsm" ] ;
             mlm:accelerator mlm:cuda ;
             mlm:accelerator_constrained false ;
             mlm:architecture "U-Net" ;
@@ -412,24 +412,27 @@
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
                                 mlm:dim_order ( "time" "variables" "lat" "lon" ) ;
-                                serialization:field [ serialization:key "dim_order" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:dim_order ],
-                                    [ serialization:key "shape" ;
+                                serialization:field [ serialization:key "shape" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:shape ],
                                     [ serialization:key "data_type" ;
                                         serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ] ;
+                                        serialization:predicate mlm:data_type ],
+                                    [ serialization:key "dim_order" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:dim_order ] ;
                                 mlm:shape ( -1 5 128 256 ) ] ;
                         mlm:io_name "Coarse climate variables employed by the model downscaling regression. This model takes 2 'constant/spatial' variables and 3 'spatio-temporal' variables provided by ERA5 datacube." ;
                         mlm:pre_processing_function "{\"description\": \"Script that performs the relevant normalization and concatenation of variables for model input.\", \"format\": \"uri\", \"expression\": {\"href\": \"https://raw.githubusercontent.com/robbiewatt1/ClimateDiffuse/refs/heads/main/src/DatasetUS.py\", \"type\": \"text/x-python\"}}"^^rdf:JSON ;
-                        serialization:field [ serialization:key "input" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:input_structure ],
-                            [ serialization:key "name" ;
+                        serialization:field [ serialization:key "name" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:io_name ],
+                            [ serialization:key "input" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:input_structure ],
+                            [ serialization:key "norm_by_channel" ;
+                                serialization:kind "value" ;
+                                serialization:predicate ns1:norm_by_channel ],
                             [ serialization:key "variables" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:variables ],
@@ -438,10 +441,7 @@
                                 serialization:predicate mlm:resize_type ],
                             [ serialization:key "pre_processing_function" ;
                                 serialization:kind "json" ;
-                                serialization:predicate mlm:pre_processing_function ],
-                            [ serialization:key "norm_by_channel" ;
-                                serialization:kind "value" ;
-                                serialization:predicate ns1:norm_by_channel ] ;
+                                serialization:predicate mlm:pre_processing_function ] ;
                         ns1:norm_by_channel false ;
                         mlm:variables ( "land_sea_mask" "geopotential" "2m_temperature" "10m_u_component_of_wind" "10m_v_component_of_wind" ) ] ) ;
             mlm:name "UNet ClimateDiffuse ERA5 Downscaling" ;
@@ -452,179 +452,179 @@
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
                                 mlm:dim_order ( "time" "variables" "lat" "lon" ) ;
-                                serialization:field [ serialization:key "dim_order" ;
+                                serialization:field [ serialization:key "shape" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:shape ],
+                                    [ serialization:key "dim_order" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:dim_order ],
                                     [ serialization:key "data_type" ;
                                         serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ],
-                                    [ serialization:key "shape" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:shape ] ;
+                                        serialization:predicate mlm:data_type ] ;
                                 mlm:shape ( -1 3 128 256 ) ] ;
                         serialization:field [ serialization:key "name" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:io_name ],
-                            [ serialization:key "result" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:result ],
+                            [ serialization:key "variables" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:variables ],
                             [ serialization:key "tasks" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:tasks ],
-                            [ serialization:key "variables" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:variables ] ;
+                            [ serialization:key "result" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:result ] ;
                         mlm:tasks ( mlm:regression mlm:downscaling ) ;
                         mlm:variables ( "2m_temperature" "10m_u_component_of_wind" "10m_v_component_of_wind" ) ] ) ;
-            serialization:field [ serialization:key "cube:dimensions" ;
-                    serialization:kind "map" ;
-                    serialization:predicate cube:dimensions ],
-                [ serialization:key "end_datetime" ;
-                    serialization:kind "value" ;
-                    serialization:predicate stac:end_datetime ],
+            serialization:field [ serialization:key "datetime" ;
+                    serialization:kind "null" ;
+                    serialization:predicate dct:date ],
                 [ serialization:key "start_datetime" ;
                     serialization:kind "value" ;
                     serialization:predicate stac:start_datetime ],
-                [ serialization:key "description" ;
+                [ serialization:key "end_datetime" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:description ],
-                [ serialization:key "cube:variables" ;
-                    serialization:kind "map" ;
-                    serialization:predicate cube:variables ],
-                [ serialization:key "mlm:accelerator" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator ],
-                [ serialization:key "mlm:name" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:name ],
-                [ serialization:key "sci:publications" ;
-                    serialization:kind "json" ;
-                    serialization:predicate sci:publications ],
+                    serialization:predicate stac:end_datetime ],
                 [ serialization:key "mlm:architecture" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:architecture ],
-                [ serialization:key "mlm:framework" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:framework ],
-                [ serialization:key "datetime" ;
-                    serialization:kind "null" ;
-                    serialization:predicate dct:date ],
-                [ serialization:key "mlm:accelerator_constrained" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator_constrained ],
-                [ serialization:key "mlm:framework_version" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:framework_version ],
-                [ serialization:key "mlm:input" ;
+                [ serialization:key "cube:dimensions" ;
+                    serialization:kind "map" ;
+                    serialization:predicate cube:dimensions ],
+                [ serialization:key "mlm:output" ;
                     serialization:kind "array" ;
-                    serialization:predicate mlm:input ],
+                    serialization:predicate mlm:output ],
+                [ serialization:key "cube:variables" ;
+                    serialization:kind "map" ;
+                    serialization:predicate cube:variables ],
                 [ serialization:key "mlm:tasks" ;
                     serialization:kind "array" ;
                     serialization:predicate mlm:tasks ],
-                [ serialization:key "mlm:output" ;
+                [ serialization:key "mlm:framework_version" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:framework_version ],
+                [ serialization:key "sci:publications" ;
+                    serialization:kind "json" ;
+                    serialization:predicate sci:publications ],
+                [ serialization:key "mlm:accelerator" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:accelerator ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "mlm:accelerator_constrained" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:accelerator_constrained ],
+                [ serialization:key "mlm:framework" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:framework ],
+                [ serialization:key "mlm:name" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:name ],
+                [ serialization:key "mlm:input" ;
                     serialization:kind "array" ;
-                    serialization:predicate mlm:output ] ;
+                    serialization:predicate mlm:input ] ;
             mlm:tasks ( mlm:regression mlm:downscaling ) ;
             sci:publications "[{\"doi\": \"10.48550/arXiv.2404.17752\", \"citation\": \"Robbie A. Watt, Laura A. Mansfield, Generative Diffusion-based Downscaling for Climate\"}]"^^rdf:JSON ] ;
     ns1:type "Feature" .
 
-_:N02c3237afcc0469b9d3532c2fc4a1a25 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N34cad8abebe3424a842328140643ed78 serialization:key "href" ;
+_:N15c738a80fdd410a9086281052e661c2 serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:N38c10ae9f42e4106b9c050db4d9fa0d6 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N4a65a0402087446587a945c46253d20e serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N5cbc6d3c9f544eaebc38adb72e8582cb serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N866713b3a2f9466ca18d0264550ff044 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N8ca80031d5a545d0b25e19ff3a1f0c40 serialization:key "rel" ;
+_:N16538822d4724945badc51177203d09a serialization:key "rel" ;
     serialization:kind "value" ;
     serialization:predicate ns2:relation .
 
-_:N8cffde8f239640578343c9e869669feb serialization:key "type" ;
+_:N1b7c6429159145d6956738405e670c1a serialization:key "type" ;
     serialization:kind "value" ;
     serialization:predicate dct:type .
 
-_:Na46fb1b29f0249fdbec67d8be1dc5ed9 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:Na9594e7771ea48e7b42840895523c481 serialization:key "type" ;
+_:N1c958812651647dca1bb0703f44780a1 serialization:key "type" ;
     serialization:kind "value" ;
     serialization:predicate dct:type .
 
-_:Nb8132a9bc88640c997ad196e104f91ba serialization:key "href" ;
+_:N3f9da13d42d947bc9d6f9c8ef328d208 serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:Nce474a54e49f437abba739473b381100 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Nd8d7e8c538ce43ee8554d71f49329d29 serialization:key "rel" ;
+_:N406b80b4d3fc49f4b60c2dbed4de1161 serialization:key "rel" ;
     serialization:kind "value" ;
     serialization:predicate ns2:relation .
 
-_:Nd9551d77709e47e59befc0c40341ff52 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Nf90ff0463fff4588bc574b3210f44764 serialization:key "rel" ;
+_:N427b47909df74bbeaf15ee864f78bf88 serialization:key "rel" ;
     serialization:kind "value" ;
     serialization:predicate ns2:relation .
 
-_:N1081e6831a0f4c059abe834d4aa92e21 a serialization:Object ;
-    dct:type "text/html" ;
-    ns2:relation "via" ;
-    oa:hasTarget "https://github.com/robbiewatt1/ClimateDiffuse" ;
-    serialization:field _:N02c3237afcc0469b9d3532c2fc4a1a25,
-        _:N8cffde8f239640578343c9e869669feb,
-        _:Nb8132a9bc88640c997ad196e104f91ba .
+_:N5267c93debdf40e99f879befe14e94ae serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
 
-_:N1c4165a5635a4e2994898900027f7d1a a serialization:Object ;
-    dct:type "application/geo+json" ;
-    ns2:relation "self" ;
-    oa:hasTarget "./item_datacube_variables.json" ;
-    serialization:field _:N38c10ae9f42e4106b9c050db4d9fa0d6,
-        _:N4a65a0402087446587a945c46253d20e,
-        _:Na46fb1b29f0249fdbec67d8be1dc5ed9 .
+_:N6867a8ba39f647fc839be3283b0230e1 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
 
-_:N60000dd65f4c4e619dbdfe6fe228ce7b a serialization:Object ;
-    dct:type "text/html" ;
-    ns2:relation "code" ;
-    oa:hasTarget "https://github.com/robbiewatt1/ClimateDiffuse" ;
-    serialization:field _:N34cad8abebe3424a842328140643ed78,
-        _:N5cbc6d3c9f544eaebc38adb72e8582cb,
-        _:Nf90ff0463fff4588bc574b3210f44764 .
+_:N99f800525ffe46bfbd3f392d1d743643 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
 
-_:N682ce05220294ac28011a6b4aa6772a8 a serialization:Object ;
-    dct:type "text/html" ;
-    ns2:relation "cite-as" ;
-    oa:hasTarget "https://doi.org/10.48550/arXiv.2404.17752" ;
-    serialization:field _:N8ca80031d5a545d0b25e19ff3a1f0c40,
-        _:Na9594e7771ea48e7b42840895523c481,
-        _:Nd9551d77709e47e59befc0c40341ff52 .
+_:Nb551fc8b290d44639b869ff3118f3e5e serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
 
-_:Nd654f79c10c84a67a1a6bbd7cd232ba6 a serialization:Object ;
+_:Nbc6921d920a9487c88aa8548f0232bb3 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:Ncc6f86378f8c49bd8314f5de87011a6f serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
+
+_:Nda9875ed136943caad295915cadc1b14 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:Ne8ae047cf06a4dc7a6b6e894e4c9cb5a serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N549fab28be4f4b5bbc563a63eb41c33a a serialization:Object ;
     dct:type "application/json" ;
     ns2:relation "collection" ;
     oa:hasTarget "./collection.json" ;
-    serialization:field _:N866713b3a2f9466ca18d0264550ff044,
-        _:Nce474a54e49f437abba739473b381100,
-        _:Nd8d7e8c538ce43ee8554d71f49329d29 .
+    serialization:field _:N16538822d4724945badc51177203d09a,
+        _:N1c958812651647dca1bb0703f44780a1,
+        _:Ne8ae047cf06a4dc7a6b6e894e4c9cb5a .
+
+_:N7f9aea83173847018c1962df5b2017be a serialization:Object ;
+    dct:type "application/geo+json" ;
+    ns2:relation "self" ;
+    oa:hasTarget "./item_datacube_variables.json" ;
+    serialization:field _:N3f9da13d42d947bc9d6f9c8ef328d208,
+        _:N5267c93debdf40e99f879befe14e94ae,
+        _:Ncc6f86378f8c49bd8314f5de87011a6f .
+
+_:N8a14c72ab985477bb0916396abaa35f7 a serialization:Object ;
+    dct:type "text/html" ;
+    ns2:relation "via" ;
+    oa:hasTarget "https://github.com/robbiewatt1/ClimateDiffuse" ;
+    serialization:field _:N427b47909df74bbeaf15ee864f78bf88,
+        _:Nb551fc8b290d44639b869ff3118f3e5e,
+        _:Nbc6921d920a9487c88aa8548f0232bb3 .
+
+_:Nb1e8413ced2c482e95aa7f0262971580 a serialization:Object ;
+    dct:type "text/html" ;
+    ns2:relation "code" ;
+    oa:hasTarget "https://github.com/robbiewatt1/ClimateDiffuse" ;
+    serialization:field _:N6867a8ba39f647fc839be3283b0230e1,
+        _:N99f800525ffe46bfbd3f392d1d743643,
+        _:Nda9875ed136943caad295915cadc1b14 .
+
+_:Nc13c4fc513834574a9083b01cb30e98a a serialization:Object ;
+    dct:type "text/html" ;
+    ns2:relation "cite-as" ;
+    oa:hasTarget "https://doi.org/10.48550/arXiv.2404.17752" ;
+    serialization:field _:N15c738a80fdd410a9086281052e661c2,
+        _:N1b7c6429159145d6956738405e670c1a,
+        _:N406b80b4d3fc49f4b60c2dbed4de1161 .
 

@@ -118,17 +118,7 @@ Ref to STAC example from current version (1.1.0)
 <https://example.com/stac/example1/examples> a stac:Catalog ;
     dcterms:description "This catalog is a simple demonstration of an example catalog that is used to organize a hierarchy of collections and their items." ;
     dcterms:title "Example Catalog" ;
-    rdfs:seeAlso [ dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/root> ;
-            oa:hasTarget <https://example.com/stac/example1/catalog.json> ],
-        [ dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/self> ;
-            oa:hasTarget <https://raw.githubusercontent.com/radiantearth/stac-spec/v1.1.0/examples/catalog.json> ],
-        [ rdfs:label "Item that does not have a collection (not recommended, but allowed by the spec)" ;
-            dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <https://example.com/stac/example1/collectionless-item.json> ],
-        [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
+    rdfs:seeAlso [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
             oa:hasTarget <https://example.com/stac/example1/collection-only/collection-with-schemas.json> ],
@@ -136,6 +126,16 @@ Ref to STAC example from current version (1.1.0)
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
             oa:hasTarget <https://example.com/stac/example1/extensions-collection/collection.json> ],
+        [ rdfs:label "Item that does not have a collection (not recommended, but allowed by the spec)" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <https://example.com/stac/example1/collectionless-item.json> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            oa:hasTarget <https://raw.githubusercontent.com/radiantearth/stac-spec/v1.1.0/examples/catalog.json> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <https://example.com/stac/example1/catalog.json> ],
         [ rdfs:label "Collection with no items (standalone)" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
@@ -255,9 +255,10 @@ Ref to STAC example using version (1.0.0)
 <https://example.com/stac/example1/examples> a stac:Catalog ;
     dcterms:description "This catalog is a simple demonstration of an example catalog that is used to organize a hierarchy of collections and their items." ;
     dcterms:title "Example Catalog" ;
-    rdfs:seeAlso [ dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/root> ;
-            oa:hasTarget <https://example.com/stac/example1/catalog.json> ],
+    rdfs:seeAlso [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/child> ;
+            oa:hasTarget <https://example.com/stac/example1/collection-only/collection-with-schemas.json> ],
         [ rdfs:label "Collection with no items (standalone)" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/item> ;
@@ -266,17 +267,16 @@ Ref to STAC example using version (1.0.0)
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
             oa:hasTarget <https://example.com/stac/example1/extensions-collection/collection.json> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            oa:hasTarget <https://raw.githubusercontent.com/radiantearth/stac-spec/v1.0.0/examples/catalog.json> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <https://example.com/stac/example1/catalog.json> ],
         [ rdfs:label "Collection with no items (standalone)" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
-            oa:hasTarget <https://example.com/stac/example1/collection-only/collection.json> ],
-        [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
-            dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/child> ;
-            oa:hasTarget <https://example.com/stac/example1/collection-only/collection-with-schemas.json> ],
-        [ dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/self> ;
-            oa:hasTarget <https://raw.githubusercontent.com/radiantearth/stac-spec/v1.0.0/examples/catalog.json> ] ;
+            oa:hasTarget <https://example.com/stac/example1/collection-only/collection.json> ] ;
     stac:version "1.0.0" .
 
 
@@ -291,7 +291,7 @@ description: This object represents Catalogs in a SpatioTemporal Asset Catalog (
   from official specs)
 allOf:
 - $ref: '#/definitions/catalog'
-- $ref: https://raw.githubusercontent.com/radiantearth/stac-spec/master/item-spec/json-schema/common.json
+- $ref: https://schemas.stacspec.org/v1.1.0/item-spec/json-schema/common.json
 definitions:
   catalog:
     title: STAC Catalog
@@ -342,7 +342,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.contrib.stac.catalog
   register: https://ogcincubator.github.io/bblocks-stac/build/register.json
   version: 1.1.0
-  dateOfLastChange: '2026-11-23'
+  dateOfLastChange: '2026-11-26'
 
 ```
 

@@ -118,7 +118,15 @@ Ref to STAC example using version (1.0.0)
 <https://example.com/stac/example1/examples> a stac:Catalog ;
     dcterms:description "This catalog is a simple demonstration of an example catalog that is used to organize a hierarchy of collections and their items." ;
     dcterms:title "Example Catalog" ;
-    rdfs:seeAlso [ rdfs:label "Collection Demonstrating STAC Extensions" ;
+    rdfs:seeAlso [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/child> ;
+            oa:hasTarget <https://example.com/stac/example1/collection-only/collection-with-schemas.json> ],
+        [ rdfs:label "Collection with no items (standalone)" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <https://example.com/stac/example1/collectionless-item.json> ],
+        [ rdfs:label "Collection Demonstrating STAC Extensions" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;
             oa:hasTarget <https://example.com/stac/example1/extensions-collection/collection.json> ],
@@ -128,14 +136,6 @@ Ref to STAC example using version (1.0.0)
         [ dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/root> ;
             oa:hasTarget <https://example.com/stac/example1/catalog.json> ],
-        [ rdfs:label "Collection with no items (standalone with JSON Schemas)" ;
-            dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/child> ;
-            oa:hasTarget <https://example.com/stac/example1/collection-only/collection-with-schemas.json> ],
-        [ rdfs:label "Collection with no items (standalone)" ;
-            dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <https://example.com/stac/example1/collectionless-item.json> ],
         [ rdfs:label "Collection with no items (standalone)" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/child> ;

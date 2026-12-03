@@ -2,7 +2,6 @@
   "title": "Validation report for ogc.contrib.stac.extensions.classification-ontology - STAC Classification Extension Ontology",
   "bblockName": "STAC Classification Extension Ontology",
   "bblockId": "ogc.contrib.stac.extensions.classification-ontology",
-  "generated": "2026-11-30T16:42:11.533082+00:00",
   "result": true,
   "items": [
     {
@@ -54,6 +53,12 @@
             {
               "shaclFile": "_sources/extensions/classification-ontology/shapes.shacl",
               "focusNodes": {
+                "classification:BitFieldShape": {
+                  "nodes": []
+                },
+                "classification:BitfieldsUsageShape": {
+                  "nodes": []
+                },
                 "classification:ClassShape": {
                   "nodes": [
                     "ex:resnet18-eurosat/classification:classes",
@@ -68,20 +73,14 @@
                     "ex:resnet18-eurosat/classification:classes"
                   ]
                 },
-                "classification:BitFieldShape": {
-                  "nodes": []
-                },
                 "classification:ClassesUsageShape": {
                   "nodes": [
                     "ex:resnet18-eurosat"
                   ]
-                },
-                "classification:BitfieldsUsageShape": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/classification-ontology/shapes.shacl:\n - Shape classification:ClassShape: ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes\n - Shape classification:BitFieldShape: *none*\n - Shape classification:ClassesUsageShape: ex:resnet18-eurosat\n - Shape classification:BitfieldsUsageShape: *none*\n"
+              "message": "Focus nodes for _sources/extensions/classification-ontology/shapes.shacl:\n - Shape classification:BitFieldShape: *none*\n - Shape classification:BitfieldsUsageShape: *none*\n - Shape classification:ClassShape: ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes,ex:resnet18-eurosat/classification:classes\n - Shape classification:ClassesUsageShape: ex:resnet18-eurosat\n"
             }
           ]
         }
@@ -136,18 +135,7 @@
             {
               "shaclFile": "_sources/extensions/classification-ontology/shapes.shacl",
               "focusNodes": {
-                "classification:ClassShape": {
-                  "nodes": [
-                    "ex:qa-band/classification:bitfields/classification:classes",
-                    "ex:qa-band/classification:bitfields/classification:classes"
-                  ]
-                },
                 "classification:BitFieldShape": {
-                  "nodes": [
-                    "ex:qa-band/classification:bitfields"
-                  ]
-                },
-                "classification:ClassesUsageShape": {
                   "nodes": [
                     "ex:qa-band/classification:bitfields"
                   ]
@@ -156,10 +144,21 @@
                   "nodes": [
                     "ex:qa-band"
                   ]
+                },
+                "classification:ClassShape": {
+                  "nodes": [
+                    "ex:qa-band/classification:bitfields/classification:classes",
+                    "ex:qa-band/classification:bitfields/classification:classes"
+                  ]
+                },
+                "classification:ClassesUsageShape": {
+                  "nodes": [
+                    "ex:qa-band/classification:bitfields"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/extensions/classification-ontology/shapes.shacl:\n - Shape classification:ClassShape: ex:qa-band/classification:bitfields/classification:classes,ex:qa-band/classification:bitfields/classification:classes\n - Shape classification:BitFieldShape: ex:qa-band/classification:bitfields\n - Shape classification:ClassesUsageShape: ex:qa-band/classification:bitfields\n - Shape classification:BitfieldsUsageShape: ex:qa-band\n"
+              "message": "Focus nodes for _sources/extensions/classification-ontology/shapes.shacl:\n - Shape classification:BitFieldShape: ex:qa-band/classification:bitfields\n - Shape classification:BitfieldsUsageShape: ex:qa-band\n - Shape classification:ClassShape: ex:qa-band/classification:bitfields/classification:classes,ex:qa-band/classification:bitfields/classification:classes\n - Shape classification:ClassesUsageShape: ex:qa-band/classification:bitfields\n"
             }
           ]
         }

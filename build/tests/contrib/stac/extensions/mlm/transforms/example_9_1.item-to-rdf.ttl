@@ -4,9 +4,9 @@
 @prefix eo: <https://w3id.org/ogc/stac/eo/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix mlm: <https://w3id.org/ogc/stac/mlm/> .
-@prefix ns1: <https://w3id.org/ogc/stac/mlm/serialization/member/%> .
-@prefix ns2: <https://w3id.org/ogc/stac/mlm/serialization/member/> .
-@prefix ns3: <http://www.iana.org/assignments/> .
+@prefix ns1: <https://w3id.org/ogc/stac/mlm/serialization/member/> .
+@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns3: <https://w3id.org/ogc/stac/mlm/serialization/member/%> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -17,9 +17,9 @@
 [] a geojson:Feature,
         serialization:Item,
         serialization:Object ;
-    rdfs:seeAlso _:N349d6dd0fcaa4638b9a6a9d9bb341d2e,
-        _:Na7a9bd4e68d54e1b92317d154d80d176,
-        _:Nc4a8235d6fbb487084dc962a103b65d4 ;
+    rdfs:seeAlso _:N867d7f599e1948039e01dcc130229746,
+        _:N8e9877fb2c6c4d12b5cbed2e20852d55,
+        _:Ncd98176b926a49498ea835694bf38761 ;
     geojson:bbox ( -7.88 37.13 27.91 58.21 ) ;
     geojson:geometry [ a geojson:Polygon,
                 serialization:Object ;
@@ -35,8 +35,8 @@
                     serialization:predicate geojson:coordinates ],
                 [ serialization:key "type" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns2:type ] ;
-            ns2:type "Polygon" ] ;
+                    serialization:predicate ns1:type ] ;
+            ns1:type "Polygon" ] ;
     stac:hasAsset [ a serialization:Object ;
             dct:description "A U-Net segmentation model with efficientnet-b3 encoder Weights are non-commercial." ;
             dct:format "application/octet-stream; application=pytorch" ;
@@ -44,40 +44,40 @@
             stac:hasAssetroles "data",
                 "mlm:model",
                 "mlm:weights" ;
-            eo:bands _:N446591cffd9d4c1c997b149d32051b39,
-                _:N5114f20319674775ae3b2b4243e1c97a,
-                _:N639eaab5a50c44cc86fe1badd09886ca,
-                _:N805c8573d0bb40acbf8b37ee3e0d4537,
-                _:N8e69db21779f4187a932a5eca12026bf,
-                _:Nb40aabe0b53a4997ab95620f20b09bb9,
-                _:Nbe5a4c6c7dfe4c36977cd6132804c3a6,
-                _:Ncc82a16c311441f398ef3fa76bcba201 ;
+            eo:bands _:N089639b9da2d442aa1276fe143fd43c0,
+                _:N1bb9c7dcf03446bb9318b388c19bd284,
+                _:N44b19c13d5f14a4a93bf80d50a305f0b,
+                _:N4fe86f49a2d545e9ad9211493fee29b8,
+                _:N815251efa310474c9f32bb759748f129,
+                _:N9c34ff7df9514c379de22fee8082b1f1,
+                _:Ndca0c05674a04b05b63b524b7284cf07,
+                _:Ne05612d32716495b97f396f5bbd68be8 ;
             mlm:artifact_type "torch.save" ;
-            serialization:field [ serialization:key "mlm:artifact_type" ;
+            serialization:field [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns1:href ],
+                [ serialization:key "mlm:artifact_type" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:artifact_type ],
                 [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
                 [ serialization:items ( "mlm:model" "mlm:weights" "data" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
                     serialization:predicate stac:hasAssetroles ],
-                [ serialization:items ( _:Nb40aabe0b53a4997ab95620f20b09bb9 _:N805c8573d0bb40acbf8b37ee3e0d4537 _:N8e69db21779f4187a932a5eca12026bf _:N446591cffd9d4c1c997b149d32051b39 _:Nbe5a4c6c7dfe4c36977cd6132804c3a6 _:Ncc82a16c311441f398ef3fa76bcba201 _:N5114f20319674775ae3b2b4243e1c97a _:N639eaab5a50c44cc86fe1badd09886ca ) ;
-                    serialization:key "eo:bands" ;
-                    serialization:kind "set" ;
-                    serialization:predicate eo:bands ],
                 [ serialization:key "title" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:title ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns2:href ] ;
+                [ serialization:items ( _:Ndca0c05674a04b05b63b524b7284cf07 _:N44b19c13d5f14a4a93bf80d50a305f0b _:N815251efa310474c9f32bb759748f129 _:Ne05612d32716495b97f396f5bbd68be8 _:N089639b9da2d442aa1276fe143fd43c0 _:N4fe86f49a2d545e9ad9211493fee29b8 _:N9c34ff7df9514c379de22fee8082b1f1 _:N1bb9c7dcf03446bb9318b388c19bd284 ) ;
+                    serialization:key "eo:bands" ;
+                    serialization:kind "set" ;
+                    serialization:predicate eo:bands ] ;
             serialization:mapKey "model" ;
-            ns2:href "https://huggingface.co/torchgeo/ftw/resolve/d2fdab6ea9d9cd38b491292cc9a5c8642533cef5/noncommercial/2-class/sentinel2_unet_effb3-bf010a31.pth" ],
+            ns1:href "https://huggingface.co/torchgeo/ftw/resolve/d2fdab6ea9d9cd38b491292cc9a5c8642533cef5/noncommercial/2-class/sentinel2_unet_effb3-bf010a31.pth" ],
         [ a serialization:Object ;
             dct:description "GitHub repo of the pytorch model" ;
             dct:format "text/html" ;
@@ -86,69 +86,69 @@
                 "mlm:source_code" ;
             serialization:field [ serialization:key "href" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns2:href ],
+                    serialization:predicate ns1:href ],
                 [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
                 [ serialization:key "description" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:description ],
                 [ serialization:items ( "mlm:source_code" "code" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ] ;
+                    serialization:predicate stac:hasAssetroles ] ;
             serialization:mapKey "source_code" ;
-            ns2:href "https://github.com/qubvel-org/segmentation_models.pytorch" ] ;
+            ns1:href "https://github.com/qubvel-org/segmentation_models.pytorch" ] ;
     stac:hasExtension "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
         "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
         "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" ;
     stac:version "1.0.0" ;
     mlm:entrypoint "segmentation_models_pytorch.decoders.unet.model.Unet" ;
-    serialization:field [ serialization:key "mlm:entrypoint" ;
-            serialization:kind "value" ;
-            serialization:predicate mlm:entrypoint ],
-        [ serialization:items ( _:Na7a9bd4e68d54e1b92317d154d80d176 _:N349d6dd0fcaa4638b9a6a9d9bb341d2e _:Nc4a8235d6fbb487084dc962a103b65d4 ) ;
-            serialization:key "links" ;
-            serialization:kind "set" ;
-            serialization:predicate rdfs:seeAlso ],
-        [ serialization:key "stac_version" ;
-            serialization:kind "value" ;
-            serialization:predicate stac:version ],
-        [ serialization:key "$comment" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:24comment ],
-        [ serialization:key "bbox" ;
+    serialization:field [ serialization:key "bbox" ;
             serialization:kind "array" ;
             serialization:predicate geojson:bbox ],
-        [ serialization:key "assets" ;
-            serialization:kind "map" ;
-            serialization:predicate stac:hasAsset ],
-        [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/eo/v1.1.0/schema.json" "https://stac-extensions.github.io/classification/v2.0.0/schema.json" ) ;
-            serialization:key "stac_extensions" ;
-            serialization:kind "set" ;
-            serialization:predicate stac:hasExtension ],
         [ serialization:key "geometry" ;
             serialization:kind "value" ;
             serialization:predicate geojson:geometry ],
         [ serialization:key "type" ;
             serialization:kind "value" ;
-            serialization:predicate ns2:type ],
+            serialization:predicate ns1:type ],
         [ serialization:key "collection" ;
             serialization:kind "value" ;
-            serialization:predicate ns2:collection ],
+            serialization:predicate ns1:collection ],
         [ serialization:key "properties" ;
             serialization:kind "value" ;
-            serialization:predicate ns2:properties ],
+            serialization:predicate ns1:properties ],
+        [ serialization:key "stac_version" ;
+            serialization:kind "value" ;
+            serialization:predicate stac:version ],
+        [ serialization:key "assets" ;
+            serialization:kind "map" ;
+            serialization:predicate stac:hasAsset ],
+        [ serialization:items ( _:Ncd98176b926a49498ea835694bf38761 _:N867d7f599e1948039e01dcc130229746 _:N8e9877fb2c6c4d12b5cbed2e20852d55 ) ;
+            serialization:key "links" ;
+            serialization:kind "set" ;
+            serialization:predicate rdfs:seeAlso ],
+        [ serialization:key "mlm:entrypoint" ;
+            serialization:kind "value" ;
+            serialization:predicate mlm:entrypoint ],
+        [ serialization:key "$comment" ;
+            serialization:kind "value" ;
+            serialization:predicate ns3:24comment ],
+        [ serialization:items ( "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/eo/v1.1.0/schema.json" "https://stac-extensions.github.io/classification/v2.0.0/schema.json" ) ;
+            serialization:key "stac_extensions" ;
+            serialization:kind "set" ;
+            serialization:predicate stac:hasExtension ],
         [ serialization:key "id" ;
             serialization:kind "value" ;
-            serialization:predicate ns2:id ] ;
-    ns1:24comment "STAC item auto-generated using unet_mlm() in https://raw.githubusercontent.com/stac-extensions/mlm/refs/heads/main/stac_model/examples.py" ;
-    ns2:collection "ml-model-examples" ;
-    ns2:id "pytorch_geo_unet" ;
-    ns2:properties [ a serialization:Object ;
+            serialization:predicate ns1:id ] ;
+    ns3:24comment "STAC item auto-generated using unet_mlm() in https://raw.githubusercontent.com/stac-extensions/mlm/refs/heads/main/stac_model/examples.py" ;
+    ns1:collection "ml-model-examples" ;
+    ns1:id "pytorch_geo_unet" ;
+    ns1:properties [ a serialization:Object ;
             dct:description "STAC item generated using unet_mlm() in stac_model/examples.py example. Specified in https://github.com/fieldsoftheworld/ftw-baselines First 4 S2 bands are for image t1 and last 4 bands are for image t2" ;
             stac:end_datetime "2024-08-27T23:59:59Z" ;
             stac:start_datetime "2015-06-23T00:00:00Z" ;
@@ -162,55 +162,55 @@
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
                                 mlm:dim_order ( "batch" "bands" "height" "width" ) ;
-                                serialization:field [ serialization:key "data_type" ;
-                                        serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ],
+                                serialization:field [ serialization:key "shape" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:shape ],
                                     [ serialization:key "dim_order" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:dim_order ],
-                                    [ serialization:key "shape" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:shape ] ;
+                                    [ serialization:key "data_type" ;
+                                        serialization:kind "value" ;
+                                        serialization:predicate mlm:data_type ] ;
                                 mlm:shape ( -1 8 3 3 ) ] ;
                         mlm:io_name "model_input" ;
-                        serialization:field [ serialization:key "variables" ;
+                        serialization:field [ serialization:key "bands" ;
                                 serialization:kind "array" ;
-                                serialization:predicate mlm:variables ],
+                                serialization:predicate mlm:bands ],
                             [ serialization:key "value_scaling" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:value_scaling ],
-                            [ serialization:key "bands" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:bands ],
                             [ serialization:key "name" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:io_name ],
+                            [ serialization:key "pre_processing_function" ;
+                                serialization:kind "null" ;
+                                serialization:predicate mlm:pre_processing_function ],
                             [ serialization:key "input" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:input_structure ],
-                            [ serialization:key "pre_processing_function" ;
-                                serialization:kind "null" ;
-                                serialization:predicate mlm:pre_processing_function ] ;
+                            [ serialization:key "variables" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:variables ] ;
                         mlm:value_scaling ( [ a mlm:ValueScaling,
                                         serialization:Object ;
                                     mlm:mean 0 ;
                                     mlm:scaling_type mlm:z-score ;
-                                    serialization:field [ serialization:key "type" ;
+                                    serialization:field [ serialization:key "mean" ;
                                             serialization:kind "value" ;
-                                            serialization:predicate mlm:scaling_type ],
+                                            serialization:predicate mlm:mean ],
                                         [ serialization:key "stddev" ;
                                             serialization:kind "value" ;
                                             serialization:predicate mlm:stddev ],
-                                        [ serialization:key "mean" ;
+                                        [ serialization:key "type" ;
                                             serialization:kind "value" ;
-                                            serialization:predicate mlm:mean ] ;
+                                            serialization:predicate mlm:scaling_type ] ;
                                     mlm:stddev 3000 ] ) ;
                         mlm:variables () ] ) ;
             mlm:name "U-Net_efficientnet-b3" ;
             mlm:output ( [ a mlm:ModelOutput,
                             serialization:Object ;
-                        classification:classes _:N18e937507366495f961e7289c3123efc,
-                            _:Nd99f2d95f67941569ea730c93f6037c6 ;
+                        classification:classes _:N7d33ab71150041639e082412068d2702,
+                            _:Ncb3a997a4320470c982c3903929a994c ;
                         mlm:bands () ;
                         mlm:io_name "model_output" ;
                         mlm:result [ a mlm:ResultStructure,
@@ -220,248 +220,248 @@
                                 serialization:field [ serialization:key "data_type" ;
                                         serialization:kind "value" ;
                                         serialization:predicate mlm:data_type ],
-                                    [ serialization:key "shape" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:shape ],
                                     [ serialization:key "dim_order" ;
                                         serialization:kind "array" ;
-                                        serialization:predicate mlm:dim_order ] ;
+                                        serialization:predicate mlm:dim_order ],
+                                    [ serialization:key "shape" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:shape ] ;
                                 mlm:shape ( -1 2 ) ] ;
-                        serialization:field [ serialization:key "name" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_name ],
-                            [ serialization:items ( _:N18e937507366495f961e7289c3123efc _:Nd99f2d95f67941569ea730c93f6037c6 ) ;
-                                serialization:key "classification:classes" ;
-                                serialization:kind "set" ;
-                                serialization:predicate classification:classes ],
-                            [ serialization:key "bands" ;
+                        serialization:field [ serialization:key "bands" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:bands ],
-                            [ serialization:key "result" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:result ],
+                            [ serialization:key "tasks" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:tasks ],
                             [ serialization:key "post_processing_function" ;
                                 serialization:kind "null" ;
                                 serialization:predicate mlm:post_processing_function ],
+                            [ serialization:key "result" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:result ],
                             [ serialization:key "variables" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:variables ],
-                            [ serialization:key "tasks" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:tasks ] ;
+                            [ serialization:items ( _:N7d33ab71150041639e082412068d2702 _:Ncb3a997a4320470c982c3903929a994c ) ;
+                                serialization:key "classification:classes" ;
+                                serialization:kind "set" ;
+                                serialization:predicate classification:classes ],
+                            [ serialization:key "name" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:io_name ] ;
                         mlm:tasks ( mlm:semantic-segmentation ) ;
                         mlm:variables () ] ) ;
             mlm:pretrained true ;
-            serialization:field [ serialization:key "mlm:framework" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:framework ],
-                [ serialization:key "end_datetime" ;
-                    serialization:kind "value" ;
-                    serialization:predicate stac:end_datetime ],
-                [ serialization:key "mlm:name" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:name ],
-                [ serialization:key "mlm:input" ;
+            serialization:field [ serialization:key "mlm:input" ;
                     serialization:kind "array" ;
                     serialization:predicate mlm:input ],
-                [ serialization:key "mlm:total_parameters" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:total_parameters ],
+                [ serialization:key "datetime" ;
+                    serialization:kind "null" ;
+                    serialization:predicate dct:date ],
                 [ serialization:key "mlm:tasks" ;
                     serialization:kind "array" ;
                     serialization:predicate mlm:tasks ],
-                [ serialization:key "start_datetime" ;
+                [ serialization:key "mlm:output" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:output ],
+                [ serialization:key "mlm:framework" ;
                     serialization:kind "value" ;
-                    serialization:predicate stac:start_datetime ],
-                [ serialization:key "description" ;
+                    serialization:predicate mlm:framework ],
+                [ serialization:key "mlm:total_parameters" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:description ],
+                    serialization:predicate mlm:total_parameters ],
+                [ serialization:key "mlm:name" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:name ],
+                [ serialization:key "end_datetime" ;
+                    serialization:kind "value" ;
+                    serialization:predicate stac:end_datetime ],
                 [ serialization:key "mlm:accelerator_constrained" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:accelerator_constrained ],
                 [ serialization:key "mlm:pretrained" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:pretrained ],
-                [ serialization:key "datetime" ;
-                    serialization:kind "null" ;
-                    serialization:predicate dct:date ],
+                [ serialization:key "start_datetime" ;
+                    serialization:kind "value" ;
+                    serialization:predicate stac:start_datetime ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
                 [ serialization:key "mlm:architecture" ;
                     serialization:kind "value" ;
-                    serialization:predicate mlm:architecture ],
-                [ serialization:key "mlm:output" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:output ] ;
+                    serialization:predicate mlm:architecture ] ;
             mlm:tasks ( mlm:semantic-segmentation ) ;
             mlm:total_parameters 13160978 ] ;
-    ns2:type "Feature" .
+    ns1:type "Feature" .
 
-_:N02450f06b1d24226b1bff804119e4f36 serialization:key "name" ;
+_:N08badd77ffa947939656d1ee33dab129 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
+
+_:N127773377bec4099b279ee41fe05925e serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:N0277d7b20edd4fd98b544f7f9ae447e7 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns3:relation .
-
-_:N2fa49bcde75846ac9e3cdb32ec813389 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N38523071f5a04303b6e55713a3e655fc serialization:key "href" ;
+_:N14054dbf562446889a11b2c4db103094 serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:N3a3016f41dd8443cb90bb59bf88318d0 serialization:key "type" ;
+_:N1d4f09363b3b4d15bdc661aa687e6d2b serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate dct:type .
+    serialization:predicate ns2:relation .
 
-_:N3cb4b85a8f9944e2837b91d6f4a0c496 serialization:key "title" ;
+_:N253441868ee44f1582b95afbd7e47505 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate cf:name .
+
+_:N4276497c33ca458a8e633194abe903a6 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:name .
+
+_:N4ff7b44790824b5a9c83f4ef3c011ee7 serialization:key "title" ;
     serialization:kind "value" ;
     serialization:predicate rdfs:label .
 
-_:N43db746c2bee42819aae82511ae349d7 serialization:key "value" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:value .
-
-_:N4510295656e94ff9af3d6808c3bea7d1 serialization:key "name" ;
+_:N548d6058acf74890be086d7bbc3b3892 serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:N512ba98a20ec4e84ac7fd81c168626a2 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:name .
-
-_:N54c37713618e4ddaa2965c31a15ebc16 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N6202b9f6b76c4e5ea6d9816e072a3b8b serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N65a9abc09ac84fda9892f0a3f142a062 serialization:key "type" ;
+_:N56815aeb24d84313b0ee02dbc46ba3ac serialization:key "type" ;
     serialization:kind "value" ;
     serialization:predicate dct:type .
 
-_:N78f8f237efd84823951b48d311e2d6a9 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:description .
-
-_:N92279fb2d02943319913c610f73e6aa7 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:description .
-
-_:N99485ffc9dae41d39039132472dd7c40 serialization:key "name" ;
+_:N66580d6d559045c2896b04cd2d3eb1bf serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:N9c11aa1079c64c6aaeb0429bc0e0d25e serialization:key "name" ;
+_:N6df1bec7efb547198dd38a15a5a06a8e serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:Nad2b535f33e4491e81a5f3abb3d2c563 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate classification:name .
-
-_:Naf2d19fddd9941ef939f5508f61e77f4 serialization:key "value" ;
+_:N7091e2f3fb164fc79721e590e23f330d serialization:key "value" ;
     serialization:kind "value" ;
     serialization:predicate classification:value .
 
-_:Nb39ec89ac0ca470f911b9da11536b1f6 serialization:key "rel" ;
+_:N7a107b00017843ee9808c75bf6003ff1 serialization:key "description" ;
     serialization:kind "value" ;
-    serialization:predicate ns3:relation .
+    serialization:predicate classification:description .
 
-_:Nb692ef8f49b24337b4dd1dab7b0e143d serialization:key "name" ;
+_:N7c16270c4ea344daad9fae0e36a7320f serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N7c40fa1790824e67a751637b5df2d6af serialization:key "name" ;
     serialization:kind "value" ;
     serialization:predicate cf:name .
 
-_:Nc17909b35cd046efbdc028a40dea62b6 serialization:key "type" ;
+_:N82777dd07c27431187dfadb00036eee7 serialization:key "type" ;
     serialization:kind "value" ;
     serialization:predicate dct:type .
 
-_:Nea20065772ff4343b11fc52866a5b2b5 serialization:key "href" ;
+_:N8fa30cb2b1934f3596c007829887d45d serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:Nf512dd5632b44c44a04248e04e33f711 serialization:key "href" ;
+_:N90316d55ab2f4621a48cc565a5df4382 serialization:key "name" ;
     serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
+    serialization:predicate cf:name .
 
-_:Nfc930d1dff6d41339b93a51dc5878c36 serialization:key "rel" ;
+_:N9078d85153674a9eb8e8c5c7a661693d serialization:key "description" ;
     serialization:kind "value" ;
-    serialization:predicate ns3:relation .
+    serialization:predicate classification:description .
 
-_:N18e937507366495f961e7289c3123efc a serialization:Object ;
+_:N97c1efcaa1814317b48e6076f22524e5 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:relation .
+
+_:Nabab1e121ae7468b8ac97dbb1b6f9930 serialization:key "value" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:value .
+
+_:Nb984488fb558459090ba33924b31cd89 serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate classification:name .
+
+_:Nd96633f1461c413eaf33cf55a85314de serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate cf:name .
+
+_:Ndec2cb4538ce4693a546be028b734f3a serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N089639b9da2d442aa1276fe143fd43c0 a serialization:Object ;
+    cf:name "B4" ;
+    serialization:field _:N6df1bec7efb547198dd38a15a5a06a8e .
+
+_:N1bb9c7dcf03446bb9318b388c19bd284 a serialization:Object ;
+    cf:name "B8" ;
+    serialization:field _:N253441868ee44f1582b95afbd7e47505 .
+
+_:N44b19c13d5f14a4a93bf80d50a305f0b a serialization:Object ;
+    cf:name "B3" ;
+    serialization:field _:N548d6058acf74890be086d7bbc3b3892 .
+
+_:N4fe86f49a2d545e9ad9211493fee29b8 a serialization:Object ;
+    cf:name "B3" ;
+    serialization:field _:N127773377bec4099b279ee41fe05925e .
+
+_:N7d33ab71150041639e082412068d2702 a serialization:Object ;
     classification:description "Auto-generated class 0" ;
     classification:name "class_0" ;
     classification:value 0 ;
-    serialization:field _:N43db746c2bee42819aae82511ae349d7,
-        _:N92279fb2d02943319913c610f73e6aa7,
-        _:Nad2b535f33e4491e81a5f3abb3d2c563 .
+    serialization:field _:N7a107b00017843ee9808c75bf6003ff1,
+        _:Nabab1e121ae7468b8ac97dbb1b6f9930,
+        _:Nb984488fb558459090ba33924b31cd89 .
 
-_:N349d6dd0fcaa4638b9a6a9d9bb341d2e a serialization:Object ;
+_:N815251efa310474c9f32bb759748f129 a serialization:Object ;
+    cf:name "B2" ;
+    serialization:field _:N7c40fa1790824e67a751637b5df2d6af .
+
+_:N867d7f599e1948039e01dcc130229746 a serialization:Object ;
     dct:type "application/geo+json" ;
-    ns3:relation "self" ;
+    ns2:relation "self" ;
     oa:hasTarget "./item_pytorch_geo_unet.json" ;
-    serialization:field _:N0277d7b20edd4fd98b544f7f9ae447e7,
-        _:N38523071f5a04303b6e55713a3e655fc,
-        _:N3a3016f41dd8443cb90bb59bf88318d0 .
+    serialization:field _:N08badd77ffa947939656d1ee33dab129,
+        _:N7c16270c4ea344daad9fae0e36a7320f,
+        _:Ndec2cb4538ce4693a546be028b734f3a .
 
-_:N446591cffd9d4c1c997b149d32051b39 a serialization:Object ;
-    cf:name "B8" ;
-    serialization:field _:N6202b9f6b76c4e5ea6d9816e072a3b8b .
-
-_:N5114f20319674775ae3b2b4243e1c97a a serialization:Object ;
-    cf:name "B2" ;
-    serialization:field _:N2fa49bcde75846ac9e3cdb32ec813389 .
-
-_:N639eaab5a50c44cc86fe1badd09886ca a serialization:Object ;
-    cf:name "B8" ;
-    serialization:field _:N54c37713618e4ddaa2965c31a15ebc16 .
-
-_:N805c8573d0bb40acbf8b37ee3e0d4537 a serialization:Object ;
-    cf:name "B3" ;
-    serialization:field _:N9c11aa1079c64c6aaeb0429bc0e0d25e .
-
-_:N8e69db21779f4187a932a5eca12026bf a serialization:Object ;
-    cf:name "B2" ;
-    serialization:field _:N99485ffc9dae41d39039132472dd7c40 .
-
-_:Na7a9bd4e68d54e1b92317d154d80d176 a serialization:Object ;
-    rdfs:label "Publication for the training dataset of the model" ;
-    dct:type "text/html" ;
-    ns3:relation "cite-as" ;
-    oa:hasTarget "https://arxiv.org/abs/2409.16252" ;
-    serialization:field _:N3cb4b85a8f9944e2837b91d6f4a0c496,
-        _:Nc17909b35cd046efbdc028a40dea62b6,
-        _:Nf512dd5632b44c44a04248e04e33f711,
-        _:Nfc930d1dff6d41339b93a51dc5878c36 .
-
-_:Nb40aabe0b53a4997ab95620f20b09bb9 a serialization:Object ;
-    cf:name "B4" ;
-    serialization:field _:Nb692ef8f49b24337b4dd1dab7b0e143d .
-
-_:Nbe5a4c6c7dfe4c36977cd6132804c3a6 a serialization:Object ;
-    cf:name "B4" ;
-    serialization:field _:N4510295656e94ff9af3d6808c3bea7d1 .
-
-_:Nc4a8235d6fbb487084dc962a103b65d4 a serialization:Object ;
+_:N8e9877fb2c6c4d12b5cbed2e20852d55 a serialization:Object ;
     dct:type "application/json" ;
-    ns3:relation "collection" ;
+    ns2:relation "collection" ;
     oa:hasTarget "./collection.json" ;
-    serialization:field _:N65a9abc09ac84fda9892f0a3f142a062,
-        _:Nb39ec89ac0ca470f911b9da11536b1f6,
-        _:Nea20065772ff4343b11fc52866a5b2b5 .
+    serialization:field _:N1d4f09363b3b4d15bdc661aa687e6d2b,
+        _:N82777dd07c27431187dfadb00036eee7,
+        _:N8fa30cb2b1934f3596c007829887d45d .
 
-_:Ncc82a16c311441f398ef3fa76bcba201 a serialization:Object ;
-    cf:name "B3" ;
-    serialization:field _:N02450f06b1d24226b1bff804119e4f36 .
+_:N9c34ff7df9514c379de22fee8082b1f1 a serialization:Object ;
+    cf:name "B2" ;
+    serialization:field _:N66580d6d559045c2896b04cd2d3eb1bf .
 
-_:Nd99f2d95f67941569ea730c93f6037c6 a serialization:Object ;
+_:Ncb3a997a4320470c982c3903929a994c a serialization:Object ;
     classification:description "Auto-generated class 1" ;
     classification:name "class_1" ;
     classification:value 1 ;
-    serialization:field _:N512ba98a20ec4e84ac7fd81c168626a2,
-        _:N78f8f237efd84823951b48d311e2d6a9,
-        _:Naf2d19fddd9941ef939f5508f61e77f4 .
+    serialization:field _:N4276497c33ca458a8e633194abe903a6,
+        _:N7091e2f3fb164fc79721e590e23f330d,
+        _:N9078d85153674a9eb8e8c5c7a661693d .
+
+_:Ncd98176b926a49498ea835694bf38761 a serialization:Object ;
+    rdfs:label "Publication for the training dataset of the model" ;
+    dct:type "text/html" ;
+    ns2:relation "cite-as" ;
+    oa:hasTarget "https://arxiv.org/abs/2409.16252" ;
+    serialization:field _:N14054dbf562446889a11b2c4db103094,
+        _:N4ff7b44790824b5a9c83f4ef3c011ee7,
+        _:N56815aeb24d84313b0ee02dbc46ba3ac,
+        _:N97c1efcaa1814317b48e6076f22524e5 .
+
+_:Ndca0c05674a04b05b63b524b7284cf07 a serialization:Object ;
+    cf:name "B4" ;
+    serialization:field _:Nd96633f1461c413eaf33cf55a85314de .
+
+_:Ne05612d32716495b97f396f5bbd68be8 a serialization:Object ;
+    cf:name "B8" ;
+    serialization:field _:N90316d55ab2f4621a48cc565a5df4382 .
 

@@ -7,8 +7,8 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix ml-aoi: <https://w3id.org/ogc/stac/ml-aoi/> .
 @prefix mlm: <https://w3id.org/ogc/stac/mlm/> .
-@prefix ns1: <https://w3id.org/ogc/stac/mlm/serialization/member/> .
-@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/mlm/serialization/member/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -22,19 +22,19 @@
 [] a geojson:Feature,
         serialization:Item,
         serialization:Object ;
-    rdfs:seeAlso _:N0a3ea22e7be446b6bc69896c04173023,
-        _:N29c2f98ceee74aca8d587a51c65c9b2e,
-        _:N384901f0fcf94e00a7b4487236a8968d,
-        _:N41b163bcce564dd788ba3a94fb0a2d20,
-        _:N665e4ee629a8464aaf1f9c635934501b,
-        _:N87f905c2adfa43fe89afe92f11442157,
-        _:N8d274d7abc1041b98422351ec28a6552,
-        _:Nb699db4062ab4b759a635a02709c86c8,
-        _:Ncb561d8284524429aad239002e929e2f,
-        _:Nd24e7e68d30648b5ad9724750b85ae58,
-        _:Ndc33180e90064ca494fb0dbe699028de,
-        _:Ne5fb1ea90ea34d46baa859917ac9cb45,
-        _:Neb3e7feaf58345ba946966276ad14bad ;
+    rdfs:seeAlso _:N02d5e3bb32bb4b60b53269c3498497fc,
+        _:N08895cb14f9e4dc0a3581bcc170e0952,
+        _:N11fc4fbb1f4544e4891e37124023f12b,
+        _:N15c8f0d4c50f466998a884c823a6118c,
+        _:N3e86fed7cab5491b93653494a8030ea8,
+        _:N60945636217545e0b2843747f5168554,
+        _:N60ed7535e43f423e9374df5ff2f014ae,
+        _:N696669a460cb43518f58dd45bb9fa211,
+        _:N6be400954451415f8011b00649b7caee,
+        _:N8a349c958ee841c090fae97f794b1824,
+        _:Nb116323cb06d4bfa8d38cfbc8a8c4063,
+        _:Ne530d51ffe8b43dbab86c8406f3ce99e,
+        _:Nf838c5c8690d4f869a2d06c50b6fba01 ;
     geojson:bbox ( -86.45 37.52 -64.16 53.25 ) ;
     geojson:geometry [ a geojson:Polygon,
                 serialization:Object ;
@@ -45,44 +45,49 @@
                                     serialization:items ( -64.16 53.25 ) ] [ a serialization:Array ;
                                     serialization:items ( -64.16 37.52 ) ] [ a serialization:Array ;
                                     serialization:items ( -86.45 37.52 ) ] ) ] ) ;
-            serialization:field [ serialization:key "coordinates" ;
+            serialization:field [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns2:type ],
+                [ serialization:key "coordinates" ;
                     serialization:kind "array" ;
-                    serialization:predicate geojson:coordinates ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:type ] ;
-            ns1:type "Polygon" ] ;
+                    serialization:predicate geojson:coordinates ] ;
+            ns2:type "Polygon" ] ;
     stac:hasAsset [ a serialization:Object ;
-            dct:description "Citation File Format metadata for resoterre." ;
-            dct:format "text/yaml" ;
-            dct:title "Citation metadata" ;
-            stac:hasAssetroles "metadata" ;
-            file:checksum "1220ffe80cd84de27fed65be4cd5289bcf00defe4553f2fc7086465228bec4d28476" ;
-            file:size 945 ;
-            serialization:field [ serialization:key "file:size" ;
+            dct:description "Generic Dockerfile used to build the inference container image." ;
+            dct:format "text/x-dockerfile" ;
+            dct:title "Inference container definition" ;
+            application:languages "Dockerfile" ;
+            stac:hasAssetroles "container" ;
+            file:checksum "12201afe4cb941fb434e8fac2bd83a4ddf3a701993bd050a3bae82584e94b3b0824b" ;
+            file:size 1626 ;
+            serialization:field [ serialization:key "description" ;
                     serialization:kind "value" ;
-                    serialization:predicate file:size ],
-                [ serialization:items ( "metadata" ) ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns2:href ],
+                [ serialization:items ( "container" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
                     serialization:predicate stac:hasAssetroles ],
                 [ serialization:key "file:checksum" ;
                     serialization:kind "value" ;
                     serialization:predicate file:checksum ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
+                [ serialization:items ( "Dockerfile" ) ;
+                    serialization:key "application:languages" ;
+                    serialization:kind "set" ;
+                    serialization:predicate application:languages ],
                 [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ],
+                [ serialization:key "file:size" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:size ],
                 [ serialization:key "title" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ] ;
-            serialization:mapKey "citation" ;
-            ns1:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/CITATION.cff" ],
+                    serialization:predicate dct:title ] ;
+            serialization:mapKey "container" ;
+            ns2:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/docker/Dockerfile.inference" ],
         [ a serialization:Object ;
             dct:description "Executable Snakemake workflow that preprocesses RDPS data and runs downscaling inference." ;
             dct:format "text/x-snakemake" ;
@@ -94,100 +99,127 @@
             file:checksum "1220fbfe7b7f39796c9e378dc2522a82581ec9024781222327a5d75ba59dc3b32046" ;
             file:size 1700 ;
             mlm:entrypoint "snakemake -s scripts/meta_workflows/downscaling/rdps_to_hrdps.smk --config config_yaml=/app/configs/downscaling/downscaling_rdps_to_hrdps_cwl.yaml -j1 --directory=/app" ;
-            serialization:field [ serialization:key "application:entrypoint" ;
-                    serialization:kind "value" ;
-                    serialization:predicate application:entrypoint ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ],
-                [ serialization:items ( "mlm:source_code" "code" ) ;
+            serialization:field [ serialization:items ( "mlm:source_code" "code" ) ;
                     serialization:key "roles" ;
                     serialization:kind "set" ;
                     serialization:predicate stac:hasAssetroles ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns2:href ],
+                [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ],
+                [ serialization:key "file:size" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:size ],
                 [ serialization:key "description" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:description ],
-                [ serialization:key "title" ;
+                [ serialization:key "application:entrypoint" ;
                     serialization:kind "value" ;
-                    serialization:predicate dct:title ],
+                    serialization:predicate application:entrypoint ],
                 [ serialization:items ( "Python" ) ;
                     serialization:key "application:languages" ;
                     serialization:kind "set" ;
                     serialization:predicate application:languages ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
                 [ serialization:key "mlm:entrypoint" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:entrypoint ],
-                [ serialization:key "file:size" ;
+                [ serialization:key "title" ;
                     serialization:kind "value" ;
-                    serialization:predicate file:size ],
+                    serialization:predicate dct:title ],
                 [ serialization:key "file:checksum" ;
                     serialization:kind "value" ;
                     serialization:predicate file:checksum ] ;
             serialization:mapKey "source_code" ;
-            ns1:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/scripts/meta_workflows/downscaling/rdps_to_hrdps.smk" ],
+            ns2:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/scripts/meta_workflows/downscaling/rdps_to_hrdps.smk" ],
+        [ a serialization:Object ;
+            dct:description "Citation File Format metadata for resoterre." ;
+            dct:format "text/yaml" ;
+            dct:title "Citation metadata" ;
+            stac:hasAssetroles "metadata" ;
+            file:checksum "1220ffe80cd84de27fed65be4cd5289bcf00defe4553f2fc7086465228bec4d28476" ;
+            file:size 945 ;
+            serialization:field [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns2:href ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "file:checksum" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:checksum ],
+                [ serialization:items ( "metadata" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ],
+                [ serialization:key "file:size" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:size ] ;
+            serialization:mapKey "citation" ;
+            ns2:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/CITATION.cff" ],
+        [ a serialization:Object ;
+            dct:description "Configuration consumed by the Snakemake workflow." ;
+            dct:format "application/yaml" ;
+            dct:title "Training and inference configuration" ;
+            stac:hasAssetroles "configuration",
+                "metadata" ;
+            file:checksum "1220386fc766bf6ab79ef6a9dd6f0ac3f706669bf09a037be02b87991b159af44136" ;
+            file:size 3606 ;
+            serialization:field [ serialization:key "file:checksum" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:checksum ],
+                [ serialization:key "type" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:format ],
+                [ serialization:key "href" ;
+                    serialization:kind "value" ;
+                    serialization:predicate ns2:href ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "file:size" ;
+                    serialization:kind "value" ;
+                    serialization:predicate file:size ],
+                [ serialization:items ( "configuration" "metadata" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ] ;
+            serialization:mapKey "configuration" ;
+            ns2:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/configs/downscaling/downscaling_rdps_to_hrdps_cwl.yaml" ],
         [ a serialization:Object ;
             dct:description "Versioned OCI container that packages PyTorch, Snakemake, the workflow, and model dependencies." ;
             dct:format "application/vnd.oci.image.index.v1+json" ;
             dct:title "resoterre inference container 0.1.3.dev9" ;
             stac:hasAssetroles "mlm:inference-runtime",
                 "runtime" ;
-            serialization:field [ serialization:items ( "mlm:inference-runtime" "runtime" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "description" ;
+            serialization:field [ serialization:key "description" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:description ],
                 [ serialization:key "href" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
+                    serialization:predicate ns2:href ],
                 [ serialization:key "title" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:title ],
+                [ serialization:items ( "mlm:inference-runtime" "runtime" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ],
                 [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ] ;
             serialization:mapKey "runtime" ;
-            ns1:href "docker://resoterre-inference:0.1.3.dev9" ],
-        [ a serialization:Object ;
-            dct:description "Generic Dockerfile used to build the inference container image." ;
-            dct:format "text/x-dockerfile" ;
-            dct:title "Inference container definition" ;
-            application:languages "Dockerfile" ;
-            stac:hasAssetroles "container" ;
-            file:checksum "12201afe4cb941fb434e8fac2bd83a4ddf3a701993bd050a3bae82584e94b3b0824b" ;
-            file:size 1626 ;
-            serialization:field [ serialization:items ( "Dockerfile" ) ;
-                    serialization:key "application:languages" ;
-                    serialization:kind "set" ;
-                    serialization:predicate application:languages ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
-                [ serialization:key "file:checksum" ;
-                    serialization:kind "value" ;
-                    serialization:predicate file:checksum ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ],
-                [ serialization:items ( "container" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "file:size" ;
-                    serialization:kind "value" ;
-                    serialization:predicate file:size ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ] ;
-            serialization:mapKey "container" ;
-            ns1:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/docker/Dockerfile.inference" ],
+            ns2:href "docker://resoterre-inference:0.1.3.dev9" ],
         [ a serialization:Object ;
             dct:description "SafeTensors weights loaded by the resoterre U-Net implementation." ;
             dct:format "application/octet-stream; framework=pytorch" ;
@@ -201,68 +233,36 @@
             file:checksum "122090e4bbd8583de97cea555072b98479920d1c2c6949daa3254f3c771571cebf6b" ;
             file:size 39526256 ;
             mlm:artifact_type "safetensors.torch.save_file" ;
-            serialization:field [ serialization:key "type" ;
+            serialization:field [ serialization:items ( "mlm:model" "mlm:weights" "model" "weights" "data" ) ;
+                    serialization:key "roles" ;
+                    serialization:kind "set" ;
+                    serialization:predicate stac:hasAssetroles ],
+                [ serialization:key "application:entrypoint" ;
+                    serialization:kind "value" ;
+                    serialization:predicate application:entrypoint ],
+                [ serialization:key "description" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:description ],
+                [ serialization:key "type" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:format ],
+                [ serialization:key "title" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dct:title ],
                 [ serialization:key "file:size" ;
                     serialization:kind "value" ;
                     serialization:predicate file:size ],
-                [ serialization:key "href" ;
-                    serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
                 [ serialization:key "file:checksum" ;
                     serialization:kind "value" ;
                     serialization:predicate file:checksum ],
                 [ serialization:key "mlm:artifact_type" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:artifact_type ],
-                [ serialization:items ( "mlm:model" "mlm:weights" "model" "weights" "data" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
-                [ serialization:key "application:entrypoint" ;
-                    serialization:kind "value" ;
-                    serialization:predicate application:entrypoint ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ] ;
-            serialization:mapKey "model" ;
-            ns1:href "https://huggingface.co/bstdenis/unet-rdps-to-hrdps-downscaling/blob/main/unet_epoch_mebojo_018.safetensors" ],
-        [ a serialization:Object ;
-            dct:description "Configuration consumed by the Snakemake workflow." ;
-            dct:format "application/yaml" ;
-            dct:title "Training and inference configuration" ;
-            stac:hasAssetroles "configuration",
-                "metadata" ;
-            file:checksum "1220386fc766bf6ab79ef6a9dd6f0ac3f706669bf09a037be02b87991b159af44136" ;
-            file:size 3606 ;
-            serialization:field [ serialization:key "file:size" ;
-                    serialization:kind "value" ;
-                    serialization:predicate file:size ],
-                [ serialization:key "title" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:title ],
-                [ serialization:key "description" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:description ],
-                [ serialization:key "file:checksum" ;
-                    serialization:kind "value" ;
-                    serialization:predicate file:checksum ],
                 [ serialization:key "href" ;
                     serialization:kind "value" ;
-                    serialization:predicate ns1:href ],
-                [ serialization:items ( "configuration" "metadata" ) ;
-                    serialization:key "roles" ;
-                    serialization:kind "set" ;
-                    serialization:predicate stac:hasAssetroles ],
-                [ serialization:key "type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate dct:format ] ;
-            serialization:mapKey "configuration" ;
-            ns1:href "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/configs/downscaling/downscaling_rdps_to_hrdps_cwl.yaml" ] ;
+                    serialization:predicate ns2:href ] ;
+            serialization:mapKey "model" ;
+            ns2:href "https://huggingface.co/bstdenis/unet-rdps-to-hrdps-downscaling/blob/main/unet_epoch_mebojo_018.safetensors" ] ;
     stac:hasExtension "https://stac-extensions.github.io/application/v0.1.0/schema.json",
         "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
         "https://stac-extensions.github.io/file/v2.1.0/schema.json",
@@ -275,82 +275,82 @@
     serialization:field [ serialization:key "geometry" ;
             serialization:kind "value" ;
             serialization:predicate geojson:geometry ],
-        [ serialization:key "bbox" ;
-            serialization:kind "array" ;
-            serialization:predicate geojson:bbox ],
+        [ serialization:key "properties" ;
+            serialization:kind "value" ;
+            serialization:predicate ns2:properties ],
+        [ serialization:key "stac_version" ;
+            serialization:kind "value" ;
+            serialization:predicate stac:version ],
         [ serialization:items ( "https://stac-extensions.github.io/version/v1.2.0/schema.json" "https://stac-extensions.github.io/scientific/v1.0.0/schema.json" "https://stac-extensions.github.io/mlm/v1.6.0/schema.json" "https://stac-extensions.github.io/file/v2.1.0/schema.json" "https://stac-extensions.github.io/datacube/v2.3.0/schema.json" "https://stac-extensions.github.io/ml-aoi/v0.2.0/schema.json" "https://stac-extensions.github.io/application/v0.1.0/schema.json" "https://stac-extensions.github.io/vcs/v0.1.0/schema.json" ) ;
             serialization:key "stac_extensions" ;
             serialization:kind "set" ;
             serialization:predicate stac:hasExtension ],
-        [ serialization:key "assets" ;
-            serialization:kind "map" ;
-            serialization:predicate stac:hasAsset ],
-        [ serialization:key "stac_version" ;
-            serialization:kind "value" ;
-            serialization:predicate stac:version ],
-        [ serialization:key "id" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:id ],
-        [ serialization:key "type" ;
-            serialization:kind "value" ;
-            serialization:predicate ns1:type ],
-        [ serialization:items ( _:Neb3e7feaf58345ba946966276ad14bad _:Ndc33180e90064ca494fb0dbe699028de _:N87f905c2adfa43fe89afe92f11442157 _:Ne5fb1ea90ea34d46baa859917ac9cb45 _:N8d274d7abc1041b98422351ec28a6552 _:N29c2f98ceee74aca8d587a51c65c9b2e _:N41b163bcce564dd788ba3a94fb0a2d20 _:Ncb561d8284524429aad239002e929e2f _:N0a3ea22e7be446b6bc69896c04173023 _:Nb699db4062ab4b759a635a02709c86c8 _:Nd24e7e68d30648b5ad9724750b85ae58 _:N665e4ee629a8464aaf1f9c635934501b _:N384901f0fcf94e00a7b4487236a8968d ) ;
+        [ serialization:items ( _:N08895cb14f9e4dc0a3581bcc170e0952 _:N8a349c958ee841c090fae97f794b1824 _:N60ed7535e43f423e9374df5ff2f014ae _:N60945636217545e0b2843747f5168554 _:N15c8f0d4c50f466998a884c823a6118c _:Nf838c5c8690d4f869a2d06c50b6fba01 _:N3e86fed7cab5491b93653494a8030ea8 _:N11fc4fbb1f4544e4891e37124023f12b _:Ne530d51ffe8b43dbab86c8406f3ce99e _:N696669a460cb43518f58dd45bb9fa211 _:N02d5e3bb32bb4b60b53269c3498497fc _:Nb116323cb06d4bfa8d38cfbc8a8c4063 _:N6be400954451415f8011b00649b7caee ) ;
             serialization:key "links" ;
             serialization:kind "set" ;
             serialization:predicate rdfs:seeAlso ],
-        [ serialization:key "properties" ;
+        [ serialization:key "id" ;
             serialization:kind "value" ;
-            serialization:predicate ns1:properties ] ;
-    ns1:id "unet_rdps_to_hrdps" ;
-    ns1:properties [ a serialization:Object ;
+            serialization:predicate ns2:id ],
+        [ serialization:key "bbox" ;
+            serialization:kind "array" ;
+            serialization:predicate geojson:bbox ],
+        [ serialization:key "type" ;
+            serialization:kind "value" ;
+            serialization:predicate ns2:type ],
+        [ serialization:key "assets" ;
+            serialization:kind "map" ;
+            serialization:predicate stac:hasAsset ] ;
+    ns2:id "unet_rdps_to_hrdps" ;
+    ns2:properties [ a serialization:Object ;
             dct:description "U-Net trained to downscale RDPS meteorological data to HRDPS resolution." ;
             dcat:license "Apache-2.0" ;
             stac:end_datetime "2100-12-31T23:59:59Z" ;
-            stac:hasProvider _:N416e354311d341a99fba7f304c8351db,
-                _:N57bb32f3ada74e7dbbb842294c3308ec ;
+            stac:hasProvider _:N0f6ba696a5554f9eb8d8b400d6e2dc10,
+                _:N7b0747a9ad1e4d0e83c72dfc0fa2272b ;
             stac:start_datetime "2017-05-22T07:00:00Z" ;
             cube:dimensions [ a serialization:Object ;
+                    cube:description "Valid time associated with each independently processed model sample." ;
+                    cube:extent ( "2017-05-22T07:00:00Z" "2100-12-31T23:59:59Z" ) ;
+                    cube:type "temporal" ;
+                    cube:unit "s" ;
+                    mlm:datacube_dimension_name "time" ;
+                    serialization:field [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "unit" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:unit ],
+                        [ serialization:key "extent" ;
+                            serialization:kind "array" ;
+                            serialization:predicate cube:extent ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ] ;
+                    serialization:mapKey "time" ],
+                [ a serialization:Object ;
                     cube:axis "y" ;
                     cube:description "Row coordinate of the 512x512 HRDPS target array in its rotated-pole grid. The geographic positions are provided by the two-dimensional lat/lon auxiliary coordinates." ;
                     cube:extent ( 0 511 ) ;
                     cube:type "spatial" ;
                     cube:unit "index" ;
                     mlm:datacube_dimension_name "rlat" ;
-                    serialization:field [ serialization:key "description" ;
+                    serialization:field [ serialization:key "unit" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "extent" ;
-                            serialization:kind "array" ;
-                            serialization:predicate cube:extent ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
+                            serialization:predicate cube:unit ],
                         [ serialization:key "axis" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:axis ],
-                        [ serialization:key "unit" ;
+                        [ serialization:key "description" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:unit ] ;
-                    serialization:mapKey "rlat" ],
-                [ a serialization:Object ;
-                    cube:description "Valid time associated with each independently processed model sample." ;
-                    cube:extent ( "2017-05-22T07:00:00Z" "2100-12-31T23:59:59Z" ) ;
-                    cube:type "temporal" ;
-                    cube:unit "s" ;
-                    mlm:datacube_dimension_name "time" ;
-                    serialization:field [ serialization:key "extent" ;
-                            serialization:kind "array" ;
-                            serialization:predicate cube:extent ],
+                            serialization:predicate cube:description ],
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
-                        [ serialization:key "unit" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:unit ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
-                    serialization:mapKey "time" ],
+                        [ serialization:key "extent" ;
+                            serialization:kind "array" ;
+                            serialization:predicate cube:extent ] ;
+                    serialization:mapKey "rlat" ],
                 [ a serialization:Object ;
                     cube:axis "x" ;
                     cube:description "Column coordinate of the 512x512 HRDPS target array in its rotated-pole grid. The geographic positions are provided by the two-dimensional lat/lon auxiliary coordinates." ;
@@ -358,110 +358,66 @@
                     cube:type "spatial" ;
                     cube:unit "index" ;
                     mlm:datacube_dimension_name "rlon" ;
-                    serialization:field [ serialization:key "type" ;
+                    serialization:field [ serialization:key "description" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:type ],
+                            serialization:predicate cube:description ],
+                        [ serialization:key "unit" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:unit ],
                         [ serialization:key "axis" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:axis ],
-                        [ serialization:key "description" ;
+                        [ serialization:key "type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:description ],
+                            serialization:predicate cube:type ],
                         [ serialization:key "extent" ;
                             serialization:kind "array" ;
-                            serialization:predicate cube:extent ],
-                        [ serialization:key "unit" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:unit ] ;
+                            serialization:predicate cube:extent ] ;
                     serialization:mapKey "rlon" ] ;
             cube:variables [ a serialization:Object ;
                     cube:data_type "float32" ;
-                    cube:description "RDPS precipitation rate at the surface, normalized before inference." ;
+                    cube:description "HRDPS air temperature at 10 m, reconstructed on the target grid." ;
                     cube:dimensions "rlat",
                         "rlon",
                         "time" ;
                     cube:type "data" ;
-                    mlm:datacube_variable_name "PR" ;
-                    serialization:field [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ] ;
-                    serialization:mapKey "PR" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS northward wind component at 850 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "VV850" ;
-                    serialization:field [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
+                    mlm:datacube_variable_name "HRDPS_P_TT_10000" ;
+                    serialization:field [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
                         [ serialization:items ( "time" "rlat" "rlon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
                         [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ] ;
-                    serialization:mapKey "VV850" ],
+                    serialization:mapKey "HRDPS_P_TT_10000" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
-                    cube:description "RDPS convective precipitation at the surface, normalized before inference." ;
+                    cube:description "RDPS air temperature at 850 hPa, normalized before inference." ;
                     cube:dimensions "rlat",
                         "rlon",
                         "time" ;
                     cube:type "data" ;
-                    mlm:datacube_variable_name "PC" ;
-                    serialization:field [ serialization:key "description" ;
+                    mlm:datacube_variable_name "TT850" ;
+                    serialization:field [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
                         [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
                         [ serialization:items ( "time" "rlat" "rlon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ] ;
-                    serialization:mapKey "PC" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS eastward wind component at 850 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "UU850" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
-                    serialization:mapKey "UU850" ],
+                    serialization:mapKey "TT850" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "Static HRDPS land-fraction field on the target rotated grid, aligned to the output patch." ;
@@ -469,133 +425,20 @@
                         "rlon" ;
                     cube:type "data" ;
                     mlm:datacube_variable_name "sftlf" ;
-                    serialization:field [ serialization:key "description" ;
+                    serialization:field [ serialization:items ( "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:items ( "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ] ;
+                            serialization:predicate cube:type ] ;
                     serialization:mapKey "sftlf" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS eastward wind component on model levels, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "UU_model_levels" ;
-                    serialization:field [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
-                    serialization:mapKey "UU_model_levels" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS geopotential height at 850 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "GZ850" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
-                    serialization:mapKey "GZ850" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "Geographic longitude auxiliary coordinate for the rotated grid." ;
-                    cube:dimensions "rlat",
-                        "rlon" ;
-                    cube:type "auxiliary" ;
-                    cube:unit "degree_east" ;
-                    mlm:datacube_variable_name "lon" ;
-                    serialization:field [ serialization:key "unit" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:unit ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:items ( "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
-                    serialization:mapKey "lon" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "HRDPS precipitation rate at the surface, reconstructed on the target grid." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "HRDPS_P_PR_SFC" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ] ;
-                    serialization:mapKey "HRDPS_P_PR_SFC" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS geopotential height at 500 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "GZ500" ;
-                    serialization:field [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
-                    serialization:mapKey "GZ500" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "Geographic latitude auxiliary coordinate for the rotated grid." ;
@@ -611,16 +454,82 @@
                         [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
                         [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
                         [ serialization:key "unit" ;
                             serialization:kind "value" ;
-                            serialization:predicate cube:unit ] ;
+                            serialization:predicate cube:unit ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
                     serialization:mapKey "lat" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS convective precipitation at the surface, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "PC" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
+                    serialization:mapKey "PC" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS air temperature on model levels, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "TT_model_levels" ;
+                    serialization:field [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
+                    serialization:mapKey "TT_model_levels" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS northward wind component at 850 hPa, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "VV850" ;
+                    serialization:field [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ] ;
+                    serialization:mapKey "VV850" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "HRDPS northward wind component at 10 m, reconstructed on the target grid." ;
@@ -629,28 +538,28 @@
                         "time" ;
                     cube:type "data" ;
                     mlm:datacube_variable_name "HRDPS_P_VVC_10000" ;
-                    serialization:field [ serialization:key "type" ;
+                    serialization:field [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
                         [ serialization:items ( "time" "rlat" "rlon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
+                            serialization:predicate cube:dimensions ] ;
                     serialization:mapKey "HRDPS_P_VVC_10000" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
-                    cube:description "HRDPS eastward wind component at 10 m, reconstructed on the target grid." ;
+                    cube:description "RDPS pressure at the surface, normalized before inference." ;
                     cube:dimensions "rlat",
                         "rlon",
                         "time" ;
                     cube:type "data" ;
-                    mlm:datacube_variable_name "HRDPS_P_UUC_10000" ;
+                    mlm:datacube_variable_name "PN" ;
                     serialization:field [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
@@ -664,7 +573,7 @@
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ] ;
-                    serialization:mapKey "HRDPS_P_UUC_10000" ],
+                    serialization:mapKey "PN" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "RDPS dew-point temperature, normalized before inference." ;
@@ -677,28 +586,6 @@
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
                             serialization:predicate cube:dimensions ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
-                    serialization:mapKey "TD" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS air temperature at 850 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "TT850" ;
-                    serialization:field [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
                         [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
@@ -708,19 +595,60 @@
                         [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ] ;
-                    serialization:mapKey "TT850" ],
+                    serialization:mapKey "TD" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
-                    cube:description "RDPS air temperature on model levels, normalized before inference." ;
+                    cube:description "HRDPS precipitation rate at the surface, reconstructed on the target grid." ;
                     cube:dimensions "rlat",
                         "rlon",
                         "time" ;
                     cube:type "data" ;
-                    mlm:datacube_variable_name "TT_model_levels" ;
-                    serialization:field [ serialization:key "description" ;
+                    mlm:datacube_variable_name "HRDPS_P_PR_SFC" ;
+                    serialization:field [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ] ;
+                    serialization:mapKey "HRDPS_P_PR_SFC" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS northward wind component on model levels, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "VV_model_levels" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
                         [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ] ;
+                    serialization:mapKey "VV_model_levels" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS geopotential height at 850 hPa, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "GZ850" ;
+                    serialization:field [ serialization:key "type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:type ],
                         [ serialization:items ( "time" "rlat" "rlon" ) ;
@@ -729,8 +657,99 @@
                             serialization:predicate cube:dimensions ],
                         [ serialization:key "data_type" ;
                             serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ] ;
+                    serialization:mapKey "GZ850" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS relative humidity at 850 hPa, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "HU850" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
+                    serialization:mapKey "HU850" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS eastward wind component on model levels, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "UU_model_levels" ;
+                    serialization:field [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
                             serialization:predicate cube:data_type ] ;
-                    serialization:mapKey "TT_model_levels" ],
+                    serialization:mapKey "UU_model_levels" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS geopotential height at 500 hPa, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "GZ500" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ] ;
+                    serialization:mapKey "GZ500" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS eastward wind component at 850 hPa, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "UU850" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
+                    serialization:mapKey "UU850" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
                     cube:description "Static HRDPS orography on the target rotated grid, aligned to the output patch." ;
@@ -741,16 +760,16 @@
                     serialization:field [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
                         [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
                         [ serialization:items ( "rlat" "rlon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ] ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ] ;
                     serialization:mapKey "orog" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
@@ -760,28 +779,75 @@
                         "time" ;
                     cube:type "data" ;
                     mlm:datacube_variable_name "HU700" ;
-                    serialization:field [ serialization:key "description" ;
+                    serialization:field [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ],
                         [ serialization:items ( "time" "rlat" "rlon" ) ;
                             serialization:key "dimensions" ;
                             serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ] ;
+                            serialization:predicate cube:dimensions ] ;
                     serialization:mapKey "HU700" ],
                 [ a serialization:Object ;
                     cube:data_type "float32" ;
-                    cube:description "RDPS pressure at the surface, normalized before inference." ;
+                    cube:description "Geographic longitude auxiliary coordinate for the rotated grid." ;
+                    cube:dimensions "rlat",
+                        "rlon" ;
+                    cube:type "auxiliary" ;
+                    cube:unit "degree_east" ;
+                    mlm:datacube_variable_name "lon" ;
+                    serialization:field [ serialization:key "unit" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:unit ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:items ( "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ],
+                        [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ] ;
+                    serialization:mapKey "lon" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "HRDPS eastward wind component at 10 m, reconstructed on the target grid." ;
                     cube:dimensions "rlat",
                         "rlon",
                         "time" ;
                     cube:type "data" ;
-                    mlm:datacube_variable_name "PN" ;
+                    mlm:datacube_variable_name "HRDPS_P_UUC_10000" ;
+                    serialization:field [ serialization:key "data_type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:data_type ],
+                        [ serialization:key "description" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:description ],
+                        [ serialization:key "type" ;
+                            serialization:kind "value" ;
+                            serialization:predicate cube:type ],
+                        [ serialization:items ( "time" "rlat" "rlon" ) ;
+                            serialization:key "dimensions" ;
+                            serialization:kind "set" ;
+                            serialization:predicate cube:dimensions ] ;
+                    serialization:mapKey "HRDPS_P_UUC_10000" ],
+                [ a serialization:Object ;
+                    cube:data_type "float32" ;
+                    cube:description "RDPS precipitation rate at the surface, normalized before inference." ;
+                    cube:dimensions "rlat",
+                        "rlon",
+                        "time" ;
+                    cube:type "data" ;
+                    mlm:datacube_variable_name "PR" ;
                     serialization:field [ serialization:key "data_type" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:data_type ],
@@ -795,73 +861,7 @@
                         [ serialization:key "description" ;
                             serialization:kind "value" ;
                             serialization:predicate cube:description ] ;
-                    serialization:mapKey "PN" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS northward wind component on model levels, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "VV_model_levels" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ] ;
-                    serialization:mapKey "VV_model_levels" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "HRDPS air temperature at 10 m, reconstructed on the target grid." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "HRDPS_P_TT_10000" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ] ;
-                    serialization:mapKey "HRDPS_P_TT_10000" ],
-                [ a serialization:Object ;
-                    cube:data_type "float32" ;
-                    cube:description "RDPS relative humidity at 850 hPa, normalized before inference." ;
-                    cube:dimensions "rlat",
-                        "rlon",
-                        "time" ;
-                    cube:type "data" ;
-                    mlm:datacube_variable_name "HU850" ;
-                    serialization:field [ serialization:key "type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:type ],
-                        [ serialization:key "data_type" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:data_type ],
-                        [ serialization:items ( "time" "rlat" "rlon" ) ;
-                            serialization:key "dimensions" ;
-                            serialization:kind "set" ;
-                            serialization:predicate cube:dimensions ],
-                        [ serialization:key "description" ;
-                            serialization:kind "value" ;
-                            serialization:predicate cube:description ] ;
-                    serialization:mapKey "HU850" ] ;
+                    serialization:mapKey "PR" ] ;
             mlm:accelerator mlm:cuda ;
             mlm:accelerator_constrained false ;
             mlm:architecture "U-Net" ;
@@ -869,6 +869,43 @@
             mlm:framework_version "2.14.0+cu130" ;
             mlm:hyperparameters "{\"coarsen_factor\": 4, \"kernel_size\": 3, \"initial_nb_of_hidden_channels\": 144, \"depth\": 2, \"reduction_ratio\": 4, \"learning_rate\": 0.002, \"weight_decay\": 1e-05, \"mse_loss_weight\": 0.5, \"mae_loss_weight\": 0.0, \"mass_loss_weight\": 0.0, \"ssim_loss_weight\": 0.5, \"num_workers\": 8, \"num_threads\": 16, \"device\": \"cpu\", \"training_batch_size\": 64, \"global_start_datetime\": \"2017-05-22 07:00:00\", \"global_end_datetime\": \"2024-09-01 12:00:00\", \"validation_period_start\": \"2023-01-10 00:00:00\", \"test_period_start\": \"2023-06-01 00:00:00\", \"nb_of_epochs\": 18, \"optimizer\": \"Adam\", \"ssim_kernel_size\": 11, \"ssim_sigma\": 1.5, \"ssim_k1\": 0.01, \"ssim_k2\": 0.03}"^^rdf:JSON ;
             mlm:input ( [ a mlm:ModelInput,
+                            serialization:Object ;
+                        mlm:bands () ;
+                        mlm:input_structure [ a mlm:InputStructure,
+                                    serialization:Object ;
+                                mlm:data_type "float32" ;
+                                mlm:dim_order ( "batch" "variables" "rlat" "rlon" ) ;
+                                serialization:field [ serialization:key "data_type" ;
+                                        serialization:kind "value" ;
+                                        serialization:predicate mlm:data_type ],
+                                    [ serialization:key "shape" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:shape ],
+                                    [ serialization:key "dim_order" ;
+                                        serialization:kind "array" ;
+                                        serialization:predicate mlm:dim_order ] ;
+                                mlm:shape ( -1 14 128 128 ) ] ;
+                        mlm:io_description "Fourteen normalized RDPS meteorological channels on the 128x128 coarse rotated grid. Each flexible batch element represents one independently selected valid time. The time identifies samples in the surrounding dataset but is not a tensor axis because the U-Net does not jointly process a temporal sequence." ;
+                        mlm:io_name "rdps_inputs" ;
+                        serialization:field [ serialization:key "description" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:io_description ],
+                            [ serialization:key "name" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:io_name ],
+                            [ serialization:key "input" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:input_structure ],
+                            [ serialization:key "variables" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:variables ],
+                            [ serialization:key "bands" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:bands ],
+                            [ serialization:key "pre_processing_function" ;
+                                serialization:kind "null" ;
+                                serialization:predicate mlm:pre_processing_function ] ;
+                        mlm:variables ( "TT_model_levels" "PR" "UU_model_levels" "VV_model_levels" "PC" "PN" "TT850" "GZ500" "GZ850" "HU850" "HU700" "TD" "UU850" "VV850" ) ] [ a mlm:ModelInput,
                             serialization:Object ;
                         mlm:bands () ;
                         mlm:input_structure [ a mlm:InputStructure,
@@ -884,61 +921,24 @@
                                     [ serialization:key "data_type" ;
                                         serialization:kind "value" ;
                                         serialization:predicate mlm:data_type ] ;
-                                mlm:shape ( -1 14 128 128 ) ] ;
-                        mlm:io_description "Fourteen normalized RDPS meteorological channels on the 128x128 coarse rotated grid. Each flexible batch element represents one independently selected valid time. The time identifies samples in the surrounding dataset but is not a tensor axis because the U-Net does not jointly process a temporal sequence." ;
-                        mlm:io_name "rdps_inputs" ;
-                        serialization:field [ serialization:key "pre_processing_function" ;
-                                serialization:kind "null" ;
-                                serialization:predicate mlm:pre_processing_function ],
-                            [ serialization:key "name" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_name ],
-                            [ serialization:key "variables" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:variables ],
-                            [ serialization:key "input" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:input_structure ],
-                            [ serialization:key "bands" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:bands ],
-                            [ serialization:key "description" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_description ] ;
-                        mlm:variables ( "TT_model_levels" "PR" "UU_model_levels" "VV_model_levels" "PC" "PN" "TT850" "GZ500" "GZ850" "HU850" "HU700" "TD" "UU850" "VV850" ) ] [ a mlm:ModelInput,
-                            serialization:Object ;
-                        mlm:bands () ;
-                        mlm:input_structure [ a mlm:InputStructure,
-                                    serialization:Object ;
-                                mlm:data_type "float32" ;
-                                mlm:dim_order ( "batch" "variables" "rlat" "rlon" ) ;
-                                serialization:field [ serialization:key "data_type" ;
-                                        serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ],
-                                    [ serialization:key "dim_order" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:dim_order ],
-                                    [ serialization:key "shape" ;
-                                        serialization:kind "array" ;
-                                        serialization:predicate mlm:shape ] ;
                                 mlm:shape ( -1 2 512 512 ) ] ;
                         mlm:io_description "Static orography and land-fraction channels on the 512x512 target grid. The geographic lat/lon are auxiliary coordinates over rlat/rlon." ;
                         mlm:io_name "hrdps_geophysical_inputs" ;
-                        serialization:field [ serialization:key "description" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_description ],
-                            [ serialization:key "pre_processing_function" ;
-                                serialization:kind "null" ;
-                                serialization:predicate mlm:pre_processing_function ],
-                            [ serialization:key "name" ;
+                        serialization:field [ serialization:key "name" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:io_name ],
+                            [ serialization:key "description" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:io_description ],
                             [ serialization:key "bands" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:bands ],
                             [ serialization:key "input" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:input_structure ],
+                            [ serialization:key "pre_processing_function" ;
+                                serialization:kind "null" ;
+                                serialization:predicate mlm:pre_processing_function ],
                             [ serialization:key "variables" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:variables ] ;
@@ -953,119 +953,119 @@
                                     serialization:Object ;
                                 mlm:data_type "float32" ;
                                 mlm:dim_order ( "batch" "variables" "rlat" "rlon" ) ;
-                                serialization:field [ serialization:key "data_type" ;
-                                        serialization:kind "value" ;
-                                        serialization:predicate mlm:data_type ],
-                                    [ serialization:key "shape" ;
+                                serialization:field [ serialization:key "shape" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:shape ],
+                                    [ serialization:key "data_type" ;
+                                        serialization:kind "value" ;
+                                        serialization:predicate mlm:data_type ],
                                     [ serialization:key "dim_order" ;
                                         serialization:kind "array" ;
                                         serialization:predicate mlm:dim_order ] ;
                                 mlm:shape ( -1 4 512 512 ) ] ;
-                        serialization:field [ serialization:key "description" ;
-                                serialization:kind "value" ;
-                                serialization:predicate mlm:io_description ],
-                            [ serialization:key "variables" ;
+                        serialization:field [ serialization:key "variables" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:variables ],
-                            [ serialization:key "bands" ;
-                                serialization:kind "array" ;
-                                serialization:predicate mlm:bands ],
-                            [ serialization:key "result" ;
+                            [ serialization:key "description" ;
                                 serialization:kind "value" ;
-                                serialization:predicate mlm:result ],
+                                serialization:predicate mlm:io_description ],
                             [ serialization:key "name" ;
                                 serialization:kind "value" ;
                                 serialization:predicate mlm:io_name ],
+                            [ serialization:key "result" ;
+                                serialization:kind "value" ;
+                                serialization:predicate mlm:result ],
+                            [ serialization:key "post_processing_function" ;
+                                serialization:kind "null" ;
+                                serialization:predicate mlm:post_processing_function ],
                             [ serialization:key "tasks" ;
                                 serialization:kind "array" ;
                                 serialization:predicate mlm:tasks ],
-                            [ serialization:key "post_processing_function" ;
-                                serialization:kind "null" ;
-                                serialization:predicate mlm:post_processing_function ] ;
+                            [ serialization:key "bands" ;
+                                serialization:kind "array" ;
+                                serialization:predicate mlm:bands ] ;
                         mlm:tasks ( mlm:downscaling mlm:super-resolution ) ;
                         mlm:variables ( "HRDPS_P_TT_10000" "HRDPS_P_PR_SFC" "HRDPS_P_UUC_10000" "HRDPS_P_VVC_10000" ) ] ) ;
             mlm:pretrained false ;
-            serialization:field [ serialization:key "mlm:accelerator" ;
+            serialization:field [ serialization:key "experimental" ;
                     serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator ],
-                [ serialization:key "vcs:revision" ;
+                    serialization:predicate ver:experimental ],
+                [ serialization:key "datetime" ;
+                    serialization:kind "null" ;
+                    serialization:predicate dct:date ],
+                [ serialization:key "mlm:framework_version" ;
                     serialization:kind "value" ;
-                    serialization:predicate vcs:revision ],
-                [ serialization:key "version" ;
+                    serialization:predicate mlm:framework_version ],
+                [ serialization:key "mlm:architecture" ;
                     serialization:kind "value" ;
-                    serialization:predicate ver:version ],
-                [ serialization:key "sci:citation" ;
-                    serialization:kind "value" ;
-                    serialization:predicate sci:citation ],
+                    serialization:predicate mlm:architecture ],
                 [ serialization:key "mlm:name" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:name ],
-                [ serialization:key "cube:variables" ;
-                    serialization:kind "map" ;
-                    serialization:predicate cube:variables ],
+                [ serialization:key "mlm:pretrained" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:pretrained ],
+                [ serialization:key "mlm:hyperparameters" ;
+                    serialization:kind "json" ;
+                    serialization:predicate mlm:hyperparameters ],
+                [ serialization:key "mlm:input" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:input ],
+                [ serialization:key "license" ;
+                    serialization:kind "value" ;
+                    serialization:predicate dcat:license ],
+                [ serialization:key "mlm:output" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:output ],
+                [ serialization:key "mlm:accelerator_constrained" ;
+                    serialization:kind "value" ;
+                    serialization:predicate mlm:accelerator_constrained ],
                 [ serialization:key "vcs:branch" ;
                     serialization:kind "value" ;
                     serialization:predicate vcs:branch ],
+                [ serialization:key "sci:citation" ;
+                    serialization:kind "value" ;
+                    serialization:predicate sci:citation ],
                 [ serialization:key "mlm:framework" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:framework ],
-                [ serialization:items ( _:N57bb32f3ada74e7dbbb842294c3308ec _:N416e354311d341a99fba7f304c8351db ) ;
+                [ serialization:key "end_datetime" ;
+                    serialization:kind "value" ;
+                    serialization:predicate stac:end_datetime ],
+                [ serialization:key "mlm:tasks" ;
+                    serialization:kind "array" ;
+                    serialization:predicate mlm:tasks ],
+                [ serialization:items ( _:N0f6ba696a5554f9eb8d8b400d6e2dc10 _:N7b0747a9ad1e4d0e83c72dfc0fa2272b ) ;
                     serialization:key "providers" ;
                     serialization:kind "set" ;
                     serialization:predicate stac:hasProvider ],
                 [ serialization:key "start_datetime" ;
                     serialization:kind "value" ;
                     serialization:predicate stac:start_datetime ],
-                [ serialization:key "mlm:accelerator_constrained" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:accelerator_constrained ],
-                [ serialization:key "mlm:architecture" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:architecture ],
-                [ serialization:key "mlm:pretrained" ;
-                    serialization:kind "value" ;
-                    serialization:predicate mlm:pretrained ],
-                [ serialization:key "mlm:input" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:input ],
                 [ serialization:key "mlm:total_parameters" ;
                     serialization:kind "value" ;
                     serialization:predicate mlm:total_parameters ],
                 [ serialization:key "cube:dimensions" ;
                     serialization:kind "map" ;
                     serialization:predicate cube:dimensions ],
-                [ serialization:key "license" ;
+                [ serialization:key "version" ;
                     serialization:kind "value" ;
-                    serialization:predicate dcat:license ],
-                [ serialization:key "end_datetime" ;
+                    serialization:predicate ver:version ],
+                [ serialization:key "vcs:revision" ;
                     serialization:kind "value" ;
-                    serialization:predicate stac:end_datetime ],
-                [ serialization:key "vcs:type" ;
-                    serialization:kind "value" ;
-                    serialization:predicate vcs:type ],
+                    serialization:predicate vcs:revision ],
+                [ serialization:key "cube:variables" ;
+                    serialization:kind "map" ;
+                    serialization:predicate cube:variables ],
                 [ serialization:key "description" ;
                     serialization:kind "value" ;
                     serialization:predicate dct:description ],
-                [ serialization:key "mlm:tasks" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:tasks ],
-                [ serialization:key "mlm:framework_version" ;
+                [ serialization:key "mlm:accelerator" ;
                     serialization:kind "value" ;
-                    serialization:predicate mlm:framework_version ],
-                [ serialization:key "mlm:hyperparameters" ;
-                    serialization:kind "json" ;
-                    serialization:predicate mlm:hyperparameters ],
-                [ serialization:key "experimental" ;
+                    serialization:predicate mlm:accelerator ],
+                [ serialization:key "vcs:type" ;
                     serialization:kind "value" ;
-                    serialization:predicate ver:experimental ],
-                [ serialization:key "datetime" ;
-                    serialization:kind "null" ;
-                    serialization:predicate dct:date ],
-                [ serialization:key "mlm:output" ;
-                    serialization:kind "array" ;
-                    serialization:predicate mlm:output ] ;
+                    serialization:predicate vcs:type ] ;
             mlm:tasks ( mlm:downscaling mlm:super-resolution ) ;
             mlm:total_parameters 9871888 ;
             sci:citation "Gauvin St-Denis, B., and Smith, T. J. resoterre (version 0.1.3.dev9). Ouranos." ;
@@ -1074,663 +1074,657 @@
             vcs:type "git" ;
             ver:experimental true ;
             ver:version "0.1.3.dev9" ] ;
-    ns1:type "Feature" .
+    ns2:type "Feature" .
 
-_:N02635641890d4f7884d8566bb59c1772 serialization:key "rel" ;
+_:N01405ec5e9984e4b9f62c15716585928 serialization:key "name" ;
     serialization:kind "value" ;
-    serialization:predicate ns2:relation .
+    serialization:predicate cf:name .
 
-_:N02b111385c75448d8391f3fda85cbada serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N04890415f975420ca44422d65e86bff6 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N04e344edbd9448f2842ccc768fe0f303 serialization:key "ml-aoi:role" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:role .
-
-_:N05333a0ca00a4b5eb4c9686a0f0566d1 serialization:key "roles" ;
-    serialization:kind "array" ;
-    serialization:predicate ns1:roles .
-
-_:N06afd55cc33549fb8b6037f2cbcf62cb serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N07edb6482a9a4612929209eaaa3d501b serialization:key "url" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:url .
-
-_:N0fc76ad5d0894db99d762229fe408152 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N16235c382152478397cd82fc84d9c81a serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N1640012fcac548eba36101f66c09bdd2 serialization:key "roles" ;
-    serialization:kind "array" ;
-    serialization:predicate ns1:roles .
-
-_:N1ac9886dbe3c4fd080ec897881a27fc0 serialization:key "vcs:type" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:type .
-
-_:N1e10c9ecd55b42bfa3d8fc6137eeee99 serialization:key "file:size" ;
+_:N018b9a8c476d44f7870e88b059292c5a serialization:key "file:size" ;
     serialization:kind "value" ;
     serialization:predicate file:size .
 
-_:N1f1b751b46584bcdaa9fa83e1b009c72 serialization:key "vcs:type" ;
+_:N075ddf7a7a4143b28d8de1931037f411 serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate vcs:type .
+    serialization:predicate ns1:relation .
 
-_:N21845345ec7e4e42adea6f1e1edba32b serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N24792b62d7604b2f9eac23e3c0a755a4 serialization:key "ml-aoi:role" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:role .
-
-_:N24c28221514846e8adb68914073d0099 serialization:key "href" ;
+_:N08a41463d6054572be97b99c8ad5d5fa serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:N253ca8bf3b1c4426a9602250bb14f38a serialization:key "ml-aoi:split" ;
+_:N0ef0b06f329a4703b3c0a408899d89f4 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:N105e099912724c5489c7570ac6b02242 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N116d7f34a4c844eaa7f1236fcb6f9bfe serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:N1653ebfd3b2a4d03b5edd3fbc7053cd1 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:N172a159fd9364cb492cffc873858188a serialization:key "ml-aoi:split" ;
     serialization:kind "value" ;
     serialization:predicate ml-aoi:split .
 
-_:N26bc9a83a1a145ef872fc2363cab5ca1 serialization:key "title" ;
+_:N17557f30d5ca4ec4bde135c6c97c4403 serialization:key "ml-aoi:split" ;
     serialization:kind "value" ;
-    serialization:predicate rdfs:label .
+    serialization:predicate ml-aoi:split .
 
-_:N28dd7c18194e4ec38a4c9dea043687a2 serialization:key "title" ;
+_:N19bd6f20d38344538a72142476988220 serialization:key "vcs:branch" ;
     serialization:kind "value" ;
-    serialization:predicate rdfs:label .
+    serialization:predicate vcs:branch .
 
-_:N294aea825b6b4b178a55895e49d6ef29 serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N2a2da3e05a3b423e85738cb3894d5a1a serialization:key "name" ;
-    serialization:kind "value" ;
-    serialization:predicate cf:name .
-
-_:N2b6da8e5d1fb4122a864bf1d791e1dd3 rdf:first "Common Workflow Language" ;
+_:N1d85bc602a734f86a00cc045dfee671f rdf:first "Common Workflow Language" ;
     rdf:rest () .
 
-_:N32172074570e41acb0601b0d682fe4a4 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N32cb6923bf5c495d81c804393f6f0d25 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N33a196e7e7ab467eba4d5d4eec3bc8a2 serialization:key "title" ;
+_:N2155379d60d44cb3bf3c76e2f61b2b11 serialization:key "title" ;
     serialization:kind "value" ;
     serialization:predicate rdfs:label .
 
-_:N37ca32b4877a41d9a66bf4dd13f8607e serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N380327f8fd5d404ab3cafee55b98f7b5 serialization:key "href" ;
+_:N2257fc697e2847e59defd684f537ee28 serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:N3e2ec8500a1d47b7b2867f8d15e8e94d serialization:key "file:checksum" ;
-    serialization:kind "value" ;
-    serialization:predicate file:checksum .
-
-_:N4225b0e5c7434d9b9e33b676aa0ca4c4 rdf:first "processor" ;
-    rdf:rest () .
-
-_:N4401f3988c07422593a4f03a77be0a2d serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N452e8f374c0348549080d9b88e83f001 serialization:key "href" ;
+_:N2841dc02791945b5a321b5c345632eb0 serialization:key "href" ;
     serialization:kind "value" ;
     serialization:predicate oa:hasTarget .
 
-_:N4711b189f1f84feaaad083d37aad2486 serialization:key "type" ;
+_:N284dbad58ae5414585d6045ec9bfa261 serialization:key "href" ;
     serialization:kind "value" ;
-    serialization:predicate dct:type .
+    serialization:predicate oa:hasTarget .
 
-_:N4aa21a7fc635453180c89a53baa315e5 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N4ad4e5d81bdb40d69a0f5542c56bba07 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N4ba796031d254ffc8e3eab6531114de2 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N4ce130d5e3234c7d96812a1323066ed0 serialization:key "file:checksum" ;
-    serialization:kind "value" ;
-    serialization:predicate file:checksum .
-
-_:N4e4d0a3b87344f8b958423aea2599293 serialization:key "vcs:type" ;
+_:N2996aeb202c8433ebb5cc56c1d9fcc2c serialization:key "vcs:type" ;
     serialization:kind "value" ;
     serialization:predicate vcs:type .
 
-_:N4f988e4d051f4304a4e69402f7ec4d4e rdf:first "Common Workflow Language" ;
-    rdf:rest () .
-
-_:N5053ef0e00784bb39c2651bf408f088f serialization:key "href" ;
+_:N2b6bff243df3468fa21e189a620b1548 serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
+    serialization:predicate ns1:relation .
 
-_:N53dc1f3926734f8eac4ddd63ed7a0b1c serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N569e56a06bc74c2fa5d90dc05e0eb57e serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N5a17e0aa6b9e479db1ef1126964ae6a7 serialization:items _:N2b6da8e5d1fb4122a864bf1d791e1dd3 ;
-    serialization:key "application:languages" ;
-    serialization:kind "set" ;
-    serialization:predicate application:languages .
-
-_:N5a547041441a47fa981d1b856308a7e9 serialization:key "file:size" ;
+_:N2f3a96d44be94608a962c8638f6504e9 serialization:key "file:size" ;
     serialization:kind "value" ;
     serialization:predicate file:size .
 
-_:N5c825cdddffa40789ab149982851102a serialization:key "vcs:type" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:type .
-
-_:N5ee0c7f5de964408b456597970b07c47 serialization:key "vcs:revision" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:revision .
-
-_:N5f319568f18e4aa0b1a21f3db8249d81 serialization:key "vcs:branch" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:branch .
-
-_:N61f26f265544413d8dfe52acba3b41f6 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N634cd56e570441e5b9660d655b8ec686 serialization:key "ml-aoi:role" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:role .
-
-_:N6679c6af0e79409ea2ff75df66edae59 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N66a9a4df4e134f1084dfe7a7381f6e0f serialization:key "ml-aoi:role" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:role .
-
-_:N6a63b998001f4926a943ed0f12a951b2 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N6f2e3e825fe142b0b92b10ce5b305009 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N707a61da2b2b47c6afaf16e6302acd0b serialization:key "title" ;
+_:N3302dbc5d271489196d9d4d1d50de1c8 serialization:key "title" ;
     serialization:kind "value" ;
     serialization:predicate rdfs:label .
 
-_:N71df9ed0b7d74d71a7172b1a7c4f6b71 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
+_:N34d15aaca0364f2a813ebfc9bd99e8dd serialization:key "roles" ;
+    serialization:kind "array" ;
+    serialization:predicate ns2:roles .
 
-_:N736101da11bf48099b694d6f8c15df1a serialization:key "vcs:revision" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:revision .
+_:N34f8e407fd6048a0b181e1de500f2a9b rdf:first "Common Workflow Language" ;
+    rdf:rest () .
 
-_:N7384ff7e3b3c414ab430fa34fd38ba82 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N742070149036492facb38b4b4698131b serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N763a5f1579014b469f3fcbf64d19c24e serialization:key "vcs:branch" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:branch .
-
-_:N7a0bea6a42f9422d90645c63b76480a3 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N7da1e5e3bd964680bf97853fa604e763 serialization:key "vcs:type" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:type .
-
-_:N7e1f143b17fe4ad3a370cf4b8439d497 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:N7f6ef61854e74705a60e9b0284e4ad64 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N810763f274704738bbbcfebe030c8092 serialization:key "url" ;
-    serialization:kind "value" ;
-    serialization:predicate ns1:url .
-
-_:N83134ff38fb14f02a9a33cbe4f1d8a88 serialization:key "vcs:revision" ;
+_:N3abbd0a67b554f4cbfcac0ce4e8334b7 serialization:key "vcs:revision" ;
     serialization:kind "value" ;
     serialization:predicate vcs:revision .
 
-_:N8516090138af4d86aee8e60f44d9dfe5 rdf:first "producer" ;
+_:N3cbb7d8f6a46427e8b9f718c759ad423 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N40569b3c9e1f42d8aae5a56cdfee7f7b serialization:key "roles" ;
+    serialization:kind "array" ;
+    serialization:predicate ns2:roles .
+
+_:N41f74baf3a9b4a5f93e83b9e8407e92f serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N47288b3eb6b4459fbea883259c41ec9d rdf:first "producer" ;
     rdf:rest ( "licensor" ) .
 
-_:N8630204c6e284f5bbf0c22ac2ac15cda serialization:items ( "Common Workflow Language" ) ;
-    serialization:key "application:languages" ;
-    serialization:kind "set" ;
-    serialization:predicate application:languages .
-
-_:N89831cb8d9fa4cebbc2646415e7ce857 serialization:key "vcs:branch" ;
+_:N47dcf2f5f9e6411688d76ff3402849fa serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate vcs:branch .
+    serialization:predicate ns1:relation .
 
-_:N8a5834cb52fa4280bce58c8c7305e7b2 rdf:first "host" ;
-    rdf:rest _:N4225b0e5c7434d9b9e33b676aa0ca4c4 .
-
-_:N8acd4b28ae384548850d65b5d2177339 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N8b36ed37dbee4d39bde949bef05d53a6 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N8ba344cab56e4601bb7f4899794ec578 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:N8c135f870e86478dbcd6269c21d45465 serialization:key "file:checksum" ;
-    serialization:kind "value" ;
-    serialization:predicate file:checksum .
-
-_:N8f48c7be01dd45cb81d7da741d7b9e51 serialization:key "ml-aoi:split" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:split .
-
-_:N903e75b6dbcd443e9363d3ec283009b9 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:N9443895917ec433c9658c6e8675a3c2a serialization:key "vcs:branch" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:branch .
-
-_:N98a82061accd4f37916da688fc3f5c79 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:N99a20aba1aac412f83a2ca173524f128 serialization:key "ml-aoi:split" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:split .
-
-_:N99e1eb70b42a4092b7f16c8765dd5db7 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:N9f972399dc1d4c13a0229c97ad026e07 serialization:key "title" ;
+_:N537325656ba44383b3ffb8d20bcdb936 serialization:key "title" ;
     serialization:kind "value" ;
     serialization:predicate rdfs:label .
 
-_:Na2a4906d11dd46948c5d773ff7fbf92c serialization:key "rel" ;
+_:N54cfc1de7a634daeb770222454129cc1 serialization:key "href" ;
     serialization:kind "value" ;
-    serialization:predicate ns2:relation .
+    serialization:predicate oa:hasTarget .
 
-_:Na2a8d98406e246f090d83ba966820920 serialization:key "ml-aoi:split" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:split .
-
-_:Na2fdde7a93c646fc8bb9f545592a053c serialization:key "ml-aoi:split" ;
+_:N5512852b2fe54d4ab93a4a99db26f1c7 serialization:key "ml-aoi:split" ;
     serialization:kind "value" ;
     serialization:predicate ml-aoi:split .
 
-_:Nac01afe3f6b94d7096bf064275307f99 serialization:key "type" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:type .
-
-_:Nafed4ab1622849b6acf629035ecb2a20 serialization:key "title" ;
-    serialization:kind "value" ;
-    serialization:predicate rdfs:label .
-
-_:Nb123e29a4fb045eea902f82ea98f2cff rdf:first "Common Workflow Language" ;
-    rdf:rest () .
-
-_:Nb3ce8371002d4c779d4dfe46c32c940b serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:Nb4d75fbe729e4ddc96545b086e49eda6 serialization:key "vcs:revision" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:revision .
-
-_:Nbc568ec74d06470f9b25a67654124f4f serialization:items _:N4f988e4d051f4304a4e69402f7ec4d4e ;
-    serialization:key "application:languages" ;
-    serialization:kind "set" ;
-    serialization:predicate application:languages .
-
-_:Nbfc6af95a75f400cb7210378b9b32c2e serialization:key "description" ;
+_:N553577aa9dc548ecbd2ea6dc3078a6d8 serialization:key "description" ;
     serialization:kind "value" ;
     serialization:predicate dct:description .
 
-_:Nbfd5ce3c1eb24915993680533cd6ea9d serialization:key "type" ;
+_:N55488c3767f545a9811620a5fc19a586 serialization:key "rel" ;
     serialization:kind "value" ;
-    serialization:predicate dct:type .
+    serialization:predicate ns1:relation .
 
-_:Nc480eb61d85b42d2a8e14d4aa5cad523 serialization:key "vcs:branch" ;
-    serialization:kind "value" ;
-    serialization:predicate vcs:branch .
-
-_:Nd9bbc1e04e43477690ac84974ae7e049 serialization:items _:Nb123e29a4fb045eea902f82ea98f2cff ;
-    serialization:key "application:languages" ;
-    serialization:kind "set" ;
-    serialization:predicate application:languages .
-
-_:Nd9c6fceab7fb4e888cfc82693e2a2459 serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:Ne1b7bc6b0da94431b83a777b4364d713 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:Ne2352eeaf6bb4975a1ce8e2197520a9d serialization:key "file:checksum" ;
+_:N55e4b27cbc2c418490a85f3c82662408 serialization:key "file:checksum" ;
     serialization:kind "value" ;
     serialization:predicate file:checksum .
 
-_:Ne347b7126a994269b68de5b1898ddd54 serialization:key "ml-aoi:split" ;
-    serialization:kind "value" ;
-    serialization:predicate ml-aoi:split .
+_:N56bab8a6658a488696cb4376f896cc25 serialization:items ( "Common Workflow Language" ) ;
+    serialization:key "application:languages" ;
+    serialization:kind "set" ;
+    serialization:predicate application:languages .
 
-_:Ne3dfa15f70c04b03a8ecbdf0c9b1f6e6 serialization:key "rel" ;
+_:N5b2e3848ac1e4b8a88d90936f8a2931c serialization:key "href" ;
     serialization:kind "value" ;
-    serialization:predicate ns2:relation .
+    serialization:predicate oa:hasTarget .
 
-_:Ne76c4337195a49b085f6ac0620584900 serialization:key "ml-aoi:role" ;
+_:N5ca40cf45dba45acae9053207694c4b8 serialization:key "vcs:branch" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:branch .
+
+_:N5e2dc28c8ead466f84028dcd68db1203 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:N653ca7f3cdaa4badae5032cbe17bef15 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N6846cd50ce564d84abe2ebba01dd67f9 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N6c6bebd8ade3416c9d1e5823f1888c3d serialization:key "ml-aoi:role" ;
     serialization:kind "value" ;
     serialization:predicate ml-aoi:role .
 
-_:Nedc64cfd794844d8a42c35269a20b9a1 serialization:key "ml-aoi:role" ;
+_:N6d8b543431874335a333ac51978431fe serialization:key "file:checksum" ;
     serialization:kind "value" ;
-    serialization:predicate ml-aoi:role .
+    serialization:predicate file:checksum .
 
-_:Nf1ff2ed449dc4aacb9ad6ec1efe2beef serialization:key "description" ;
-    serialization:kind "value" ;
-    serialization:predicate dct:description .
-
-_:Nf2069e12df6e4dce8e8b27f551981cbf serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Nf4cda01be3ea4c95b83fc7a2e967a259 serialization:key "rel" ;
-    serialization:kind "value" ;
-    serialization:predicate ns2:relation .
-
-_:Nf5c59da5d0864c49bcf791a0d9aea002 serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Nf73b5c18bd864ee794658b838b7ef8dd serialization:key "href" ;
-    serialization:kind "value" ;
-    serialization:predicate oa:hasTarget .
-
-_:Nf817682095754ed09b4f6e9a43fe33ed serialization:key "file:size" ;
-    serialization:kind "value" ;
-    serialization:predicate file:size .
-
-_:Nfb8c8e7b951c45b9a21fed373c2d278c serialization:key "vcs:revision" ;
+_:N6eaa91abad3d4900949ca6e88cd2ba0a serialization:key "vcs:revision" ;
     serialization:kind "value" ;
     serialization:predicate vcs:revision .
 
-_:Nff6914dc3da5411c9a54aaa9db20e58e serialization:key "file:size" ;
+_:N7012b66dbac04a58ba524a25dee35895 serialization:key "file:size" ;
     serialization:kind "value" ;
     serialization:predicate file:size .
 
-_:N0a3ea22e7be446b6bc69896c04173023 a serialization:Object ;
-    rdfs:label "RDPS file listing CWL tool" ;
-    dct:description "CWL CommandLineTool listing the RDPS files required for a requested datetime range." ;
-    dct:type "application/cwl+yaml" ;
-    ns2:relation "application" ;
-    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_generate_file_list.cwl" ;
-    application:languages "Common Workflow Language" ;
-    file:checksum "1220b41206d6ae38ceedfb499c179851d670555a73bfe7a70819ba47b511c1f78f01" ;
-    file:size 2284 ;
-    serialization:field _:N06afd55cc33549fb8b6037f2cbcf62cb,
-        _:N1e10c9ecd55b42bfa3d8fc6137eeee99,
-        _:N4aa21a7fc635453180c89a53baa315e5,
-        _:N4e4d0a3b87344f8b958423aea2599293,
-        _:N5ee0c7f5de964408b456597970b07c47,
-        _:N6a63b998001f4926a943ed0f12a951b2,
-        _:N6f2e3e825fe142b0b92b10ce5b305009,
-        _:N8c135f870e86478dbcd6269c21d45465,
-        _:N98a82061accd4f37916da688fc3f5c79,
-        _:Nbc568ec74d06470f9b25a67654124f4f,
-        _:Nc480eb61d85b42d2a8e14d4aa5cad523 ;
-    vcs:branch "main" ;
-    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
-    vcs:type "git" .
+_:N71309ce48abd442e96052be101db756c serialization:key "ml-aoi:split" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:split .
 
-_:N29c2f98ceee74aca8d587a51c65c9b2e a serialization:Object ;
-    rdfs:label "HRDPS test samples" ;
-    dct:description "HRDPS test-split target samples used as labels and predicted downscaling results." ;
-    ns2:relation "derived_from" ;
-    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
-    ml-aoi:role "label" ;
-    ml-aoi:split "test" ;
-    serialization:field _:N253ca8bf3b1c4426a9602250bb14f38a,
-        _:N380327f8fd5d404ab3cafee55b98f7b5,
-        _:N66a9a4df4e134f1084dfe7a7381f6e0f,
-        _:N7e1f143b17fe4ad3a370cf4b8439d497,
-        _:N8acd4b28ae384548850d65b5d2177339,
-        _:Nbfc6af95a75f400cb7210378b9b32c2e .
+_:N715b4bc5951f4f48b56eccacb5cb13a3 serialization:key "vcs:type" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:type .
 
-_:N384901f0fcf94e00a7b4487236a8968d a serialization:Object ;
-    dct:type "application/geo+json" ;
-    ns2:relation "self" ;
-    oa:hasTarget "unet_rdps_to_hrdps.json" ;
-    serialization:field _:N02b111385c75448d8391f3fda85cbada,
-        _:N6679c6af0e79409ea2ff75df66edae59,
-        _:N903e75b6dbcd443e9363d3ec283009b9 .
+_:N72d138db63744ec9995d8de42ead3444 rdf:first "host" ;
+    rdf:rest ( "processor" ) .
 
-_:N416e354311d341a99fba7f304c8351db a serialization:Object ;
-    dct:description "Deployment host and inference-container processor." ;
-    cf:name "CRIM" ;
-    serialization:field _:N05333a0ca00a4b5eb4c9686a0f0566d1,
-        _:N2a2da3e05a3b423e85738cb3894d5a1a,
-        _:N810763f274704738bbbcfebe030c8092,
-        _:N8b36ed37dbee4d39bde949bef05d53a6 ;
-    ns1:roles _:N8a5834cb52fa4280bce58c8c7305e7b2 ;
-    ns1:url "https://www.crim.ca/" .
+_:N75ed93abff8e49199e1d2f90dc7eb823 serialization:key "ml-aoi:role" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:role .
 
-_:N41b163bcce564dd788ba3a94fb0a2d20 a serialization:Object ;
-    rdfs:label "resoterre citation metadata" ;
-    dct:type "text/yaml" ;
-    ns2:relation "cite-as" ;
-    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/CITATION.cff" ;
-    serialization:field _:N61f26f265544413d8dfe52acba3b41f6,
-        _:N7a0bea6a42f9422d90645c63b76480a3,
-        _:N9f972399dc1d4c13a0229c97ad026e07,
-        _:Ne3dfa15f70c04b03a8ecbdf0c9b1f6e6 .
+_:N766f2b424a23437fa6af562a990c1bd2 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
 
-_:N57bb32f3ada74e7dbbb842294c3308ec a serialization:Object ;
-    dct:description "Producer and licensor of the model." ;
-    cf:name "Ouranos" ;
-    serialization:field _:N07edb6482a9a4612929209eaaa3d501b,
-        _:N1640012fcac548eba36101f66c09bdd2,
-        _:N294aea825b6b4b178a55895e49d6ef29,
-        _:N53dc1f3926734f8eac4ddd63ed7a0b1c ;
-    ns1:roles _:N8516090138af4d86aee8e60f44d9dfe5 ;
-    ns1:url "https://www.ouranos.ca/" .
+_:N77c785fadcba452ba097fbcc41b9b278 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
 
-_:N665e4ee629a8464aaf1f9c635934501b a serialization:Object ;
-    rdfs:label "resoterre source repository" ;
-    ns2:relation "vcs" ;
-    oa:hasTarget "https://github.com/Ouranosinc/resoterre.git" ;
-    serialization:field _:N02635641890d4f7884d8566bb59c1772,
-        _:N763a5f1579014b469f3fcbf64d19c24e,
-        _:N7da1e5e3bd964680bf97853fa604e763,
-        _:Nafed4ab1622849b6acf629035ecb2a20,
-        _:Nf73b5c18bd864ee794658b838b7ef8dd,
-        _:Nfb8c8e7b951c45b9a21fed373c2d278c ;
-    vcs:branch "main" ;
-    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
-    vcs:type "git" .
+_:N79231551b1fa41efb31847db324f3c63 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
 
-_:N87f905c2adfa43fe89afe92f11442157 a serialization:Object ;
-    rdfs:label "RDPS validate samples" ;
-    dct:description "RDPS validate-split input samples used as machine-learning features." ;
-    ns2:relation "derived_from" ;
-    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/RDPS_CRIM" ;
-    ml-aoi:role "feature" ;
-    ml-aoi:split "validate" ;
-    serialization:field _:N707a61da2b2b47c6afaf16e6302acd0b,
-        _:N7f6ef61854e74705a60e9b0284e4ad64,
-        _:Ne347b7126a994269b68de5b1898ddd54,
-        _:Nedc64cfd794844d8a42c35269a20b9a1,
-        _:Nf1ff2ed449dc4aacb9ad6ec1efe2beef,
-        _:Nf4cda01be3ea4c95b83fc7a2e967a259 .
+_:N7a1f6e42f01e4149b236473e08b2828d serialization:key "vcs:revision" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:revision .
 
-_:N8d274d7abc1041b98422351ec28a6552 a serialization:Object ;
-    rdfs:label "RDPS test samples" ;
-    dct:description "RDPS test-split input samples used as machine-learning features." ;
-    ns2:relation "derived_from" ;
-    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/RDPS_CRIM" ;
-    ml-aoi:role "feature" ;
-    ml-aoi:split "test" ;
-    serialization:field _:N04e344edbd9448f2842ccc768fe0f303,
-        _:N4401f3988c07422593a4f03a77be0a2d,
-        _:N7384ff7e3b3c414ab430fa34fd38ba82,
-        _:N742070149036492facb38b4b4698131b,
-        _:Na2a8d98406e246f090d83ba966820920,
-        _:Nf2069e12df6e4dce8e8b27f551981cbf .
+_:N80fbea73732f4217b665a929b705e1bd serialization:key "ml-aoi:split" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:split .
 
-_:Nb699db4062ab4b759a635a02709c86c8 a serialization:Object ;
-    rdfs:label "RDPS download CWL tool" ;
-    dct:description "CWL CommandLineTool downloading the listed RDPS files into a local directory." ;
-    dct:type "application/cwl+yaml" ;
-    ns2:relation "application" ;
-    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_download_files.cwl" ;
-    application:languages "Common Workflow Language" ;
-    file:checksum "1220cfe6377d576e12763fa6e0f89f1fbc61a587475fbacf29c0d4921cdba758db19" ;
-    file:size 1611 ;
-    serialization:field _:N04890415f975420ca44422d65e86bff6,
-        _:N1ac9886dbe3c4fd080ec897881a27fc0,
-        _:N28dd7c18194e4ec38a4c9dea043687a2,
-        _:N37ca32b4877a41d9a66bf4dd13f8607e,
-        _:N4ce130d5e3234c7d96812a1323066ed0,
-        _:N5a547041441a47fa981d1b856308a7e9,
-        _:N83134ff38fb14f02a9a33cbe4f1d8a88,
-        _:N8630204c6e284f5bbf0c22ac2ac15cda,
-        _:N9443895917ec433c9658c6e8675a3c2a,
-        _:N99e1eb70b42a4092b7f16c8765dd5db7,
-        _:Nac01afe3f6b94d7096bf064275307f99 ;
-    vcs:branch "main" ;
-    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
-    vcs:type "git" .
+_:N8374dcf52e2d4b529c27c8e2f3b0c35d serialization:key "ml-aoi:role" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:role .
 
-_:Ncb561d8284524429aad239002e929e2f a serialization:Object ;
-    rdfs:label "RDPS-to-HRDPS downscaling CWL workflow" ;
-    dct:description "CWL Workflow chaining the file listing, download and U-Net inference steps." ;
-    dct:type "application/cwl+yaml" ;
-    ns2:relation "application" ;
-    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_unet_workflow.cwl" ;
-    application:languages "Common Workflow Language" ;
-    file:checksum "122054639a4072d5fb7e2a0039975ca8446e9fc3e95e91c91f9f4b37bebd3e798937" ;
-    file:size 2624 ;
-    serialization:field _:N0fc76ad5d0894db99d762229fe408152,
-        _:N1f1b751b46584bcdaa9fa83e1b009c72,
-        _:N5a17e0aa6b9e479db1ef1126964ae6a7,
-        _:N5f319568f18e4aa0b1a21f3db8249d81,
-        _:N71df9ed0b7d74d71a7172b1a7c4f6b71,
-        _:N736101da11bf48099b694d6f8c15df1a,
-        _:Nb3ce8371002d4c779d4dfe46c32c940b,
-        _:Nbfd5ce3c1eb24915993680533cd6ea9d,
-        _:Nd9c6fceab7fb4e888cfc82693e2a2459,
-        _:Ne2352eeaf6bb4975a1ce8e2197520a9d,
-        _:Nf817682095754ed09b4f6e9a43fe33ed ;
-    vcs:branch "main" ;
-    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
-    vcs:type "git" .
+_:N83bd4aab098646f881cca7be8a27c81e serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
 
-_:Nd24e7e68d30648b5ad9724750b85ae58 a serialization:Object ;
+_:N8727faf2afd342b3a959f2d4dec0ef2a serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:N882d7d00a8c142c0ae64ed8aa651d65b serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:N8ab7ed7ad8f84e42ae99840accc3ffac serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:N902362b63313408b806eabd61bfcde41 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:N9151131e855941c7ae16be3f6cbeba17 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:N9265f55862034b6f93992d61c4c7a2c6 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:N92686ae5814f4caf8cfadc8683db0b5c serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:N948b860242774e45bd51b161c89f72d2 serialization:key "vcs:revision" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:revision .
+
+_:N9c9b441b855c48aab7374179e6a75b83 serialization:items ( "Common Workflow Language" ) ;
+    serialization:key "application:languages" ;
+    serialization:kind "set" ;
+    serialization:predicate application:languages .
+
+_:Na083cedee6f149139e9d7cf54c672170 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Na470f9ae8b55451faa3a3c1bc75ad8e7 serialization:key "vcs:branch" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:branch .
+
+_:Na5d541823e1a4590a1f09e3dbd22c4d7 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Na817fc3a03d74d9594f1cf5ebea09f54 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Na82d2da8c4074d31a687adc3cba4d16e serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Nad8b1bfa63474a8a884218e41ad159e2 serialization:key "url" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:url .
+
+_:Naff4d50a013b4e0c87b9ee5b87a22529 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Nb0d9541919c64e00b44f8515af2d34a8 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:Nb2934d67808748af93892a5370216e29 serialization:key "vcs:type" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:type .
+
+_:Nb44ddbe6d3bd4d1085bc1ffc2385d9e9 serialization:key "vcs:revision" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:revision .
+
+_:Nb5f007725a3148659250cc4cce602463 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:Nb86f651a640944389ba699579fce13e7 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:Nb99616e6e14a4eaeb236faabaff4f637 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Nbd4805eb60d44589812600f36990de19 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:Nc0d6017d8df24d92857f2c98d18c89d1 serialization:key "href" ;
+    serialization:kind "value" ;
+    serialization:predicate oa:hasTarget .
+
+_:Nc12e1be442a542708dc162fee95a437c serialization:key "url" ;
+    serialization:kind "value" ;
+    serialization:predicate ns2:url .
+
+_:Nc46f0948982c497d929f65295ff45d2d serialization:key "file:checksum" ;
+    serialization:kind "value" ;
+    serialization:predicate file:checksum .
+
+_:Nc522b79924e94bae984ce17950e41518 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:Nc993fd3f44564bdfaf228d42dbd5518d serialization:key "ml-aoi:role" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:role .
+
+_:Ncb1d6431b4d743508eb63e239c1b846f serialization:key "name" ;
+    serialization:kind "value" ;
+    serialization:predicate cf:name .
+
+_:Nce3b4b141e354047ac04bf015437fe89 serialization:key "file:size" ;
+    serialization:kind "value" ;
+    serialization:predicate file:size .
+
+_:Nd28b1a7db4b44e068c8ffc8b1717f58c serialization:key "vcs:branch" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:branch .
+
+_:Nd2c6706a8490474caf7eb425495bab5e serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:Nd376e3ef774641e3a99ab7a41e5c364f serialization:items _:N34f8e407fd6048a0b181e1de500f2a9b ;
+    serialization:key "application:languages" ;
+    serialization:kind "set" ;
+    serialization:predicate application:languages .
+
+_:Nd3b04c3d01f04c738aaaa50a7166ef90 serialization:key "vcs:branch" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:branch .
+
+_:Nd5b27d07575241ecb3b6198aa16acdb8 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Nd62986632a77470a99dcc222afe5007f serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Nd872c87546ea444bb475951648bbf377 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:Nd8bf726549c04d85b6eba23305fecd8d serialization:key "file:checksum" ;
+    serialization:kind "value" ;
+    serialization:predicate file:checksum .
+
+_:Ne026d325f76e43608aa89ab1e86bcd8f serialization:key "ml-aoi:role" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:role .
+
+_:Ne03d03e955ef4c83881e1d4e2cea5439 serialization:key "ml-aoi:split" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:split .
+
+_:Ne1fabe27a09a4156abc76d6cb9c98bf3 serialization:key "type" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:type .
+
+_:Ne2263d96e03347d0a4964b051f2b039b serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Nec3142ebcea24a5f80926c6efd7a7352 serialization:key "rel" ;
+    serialization:kind "value" ;
+    serialization:predicate ns1:relation .
+
+_:Necc472708221466cb38e60d69c91b978 serialization:key "vcs:type" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:type .
+
+_:Nee54b0e7afd745abb30e58b1ac2d1020 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Nf3c0830e5a594a23971acb5f6f984440 serialization:key "title" ;
+    serialization:kind "value" ;
+    serialization:predicate rdfs:label .
+
+_:Nf4409ce68966494499848c401f5e1a01 serialization:key "ml-aoi:role" ;
+    serialization:kind "value" ;
+    serialization:predicate ml-aoi:role .
+
+_:Nfb3a1e191bb3482689ef454f06a34da3 serialization:key "description" ;
+    serialization:kind "value" ;
+    serialization:predicate dct:description .
+
+_:Nfd471d2a560b4223b502afaf406d9dae serialization:key "vcs:type" ;
+    serialization:kind "value" ;
+    serialization:predicate vcs:type .
+
+_:Nfed8827ea8344265a20a7fe4d2dd9cfe serialization:items _:N1d85bc602a734f86a00cc045dfee671f ;
+    serialization:key "application:languages" ;
+    serialization:kind "set" ;
+    serialization:predicate application:languages .
+
+_:N02d5e3bb32bb4b60b53269c3498497fc a serialization:Object ;
     rdfs:label "U-Net inference CWL tool" ;
     dct:description "CWL CommandLineTool running the U-Net downscaling inference on the downloaded RDPS data." ;
     dct:type "application/cwl+yaml" ;
-    ns2:relation "application" ;
+    ns1:relation "application" ;
     oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_unet.cwl" ;
     application:languages "Common Workflow Language" ;
     file:checksum "122081999f65ffb1cf3256b1a72a3aed25134b4ba446acea1b781b5a783f6ac6b09f" ;
     file:size 2359 ;
-    serialization:field _:N21845345ec7e4e42adea6f1e1edba32b,
-        _:N26bc9a83a1a145ef872fc2363cab5ca1,
-        _:N3e2ec8500a1d47b7b2867f8d15e8e94d,
-        _:N452e8f374c0348549080d9b88e83f001,
-        _:N4711b189f1f84feaaad083d37aad2486,
-        _:N4ad4e5d81bdb40d69a0f5542c56bba07,
-        _:N5c825cdddffa40789ab149982851102a,
-        _:N89831cb8d9fa4cebbc2646415e7ce857,
-        _:Nb4d75fbe729e4ddc96545b086e49eda6,
-        _:Nd9bbc1e04e43477690ac84974ae7e049,
-        _:Nff6914dc3da5411c9a54aaa9db20e58e ;
+    serialization:field _:N2841dc02791945b5a321b5c345632eb0,
+        _:N2f3a96d44be94608a962c8638f6504e9,
+        _:N6d8b543431874335a333ac51978431fe,
+        _:N7a1f6e42f01e4149b236473e08b2828d,
+        _:Na470f9ae8b55451faa3a3c1bc75ad8e7,
+        _:Na5d541823e1a4590a1f09e3dbd22c4d7,
+        _:Na817fc3a03d74d9594f1cf5ebea09f54,
+        _:Nb0d9541919c64e00b44f8515af2d34a8,
+        _:Nd872c87546ea444bb475951648bbf377,
+        _:Nfd471d2a560b4223b502afaf406d9dae,
+        _:Nfed8827ea8344265a20a7fe4d2dd9cfe ;
     vcs:branch "main" ;
     vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
     vcs:type "git" .
 
-_:Ndc33180e90064ca494fb0dbe699028de a serialization:Object ;
-    rdfs:label "HRDPS train samples" ;
-    dct:description "HRDPS train-split target samples used as labels and predicted downscaling results." ;
-    ns2:relation "derived_from" ;
-    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
-    ml-aoi:role "label" ;
-    ml-aoi:split "train" ;
-    serialization:field _:N32172074570e41acb0601b0d682fe4a4,
-        _:N33a196e7e7ab467eba4d5d4eec3bc8a2,
-        _:N634cd56e570441e5b9660d655b8ec686,
-        _:N8f48c7be01dd45cb81d7da741d7b9e51,
-        _:Ne1b7bc6b0da94431b83a777b4364d713,
-        _:Nf5c59da5d0864c49bcf791a0d9aea002 .
-
-_:Ne5fb1ea90ea34d46baa859917ac9cb45 a serialization:Object ;
-    rdfs:label "HRDPS validate samples" ;
-    dct:description "HRDPS validate-split target samples used as labels and predicted downscaling results." ;
-    ns2:relation "derived_from" ;
-    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
-    ml-aoi:role "label" ;
-    ml-aoi:split "validate" ;
-    serialization:field _:N24c28221514846e8adb68914073d0099,
-        _:N32cb6923bf5c495d81c804393f6f0d25,
-        _:N4ba796031d254ffc8e3eab6531114de2,
-        _:Na2a4906d11dd46948c5d773ff7fbf92c,
-        _:Na2fdde7a93c646fc8bb9f545592a053c,
-        _:Ne76c4337195a49b085f6ac0620584900 .
-
-_:Neb3e7feaf58345ba946966276ad14bad a serialization:Object ;
+_:N08895cb14f9e4dc0a3581bcc170e0952 a serialization:Object ;
     rdfs:label "RDPS train samples" ;
     dct:description "RDPS train-split input samples used as machine-learning features." ;
-    ns2:relation "derived_from" ;
+    ns1:relation "derived_from" ;
     oa:hasTarget "https://hirondelle.crim.ca/stac/collections/RDPS_CRIM" ;
     ml-aoi:role "feature" ;
     ml-aoi:split "train" ;
-    serialization:field _:N16235c382152478397cd82fc84d9c81a,
-        _:N24792b62d7604b2f9eac23e3c0a755a4,
-        _:N5053ef0e00784bb39c2651bf408f088f,
-        _:N569e56a06bc74c2fa5d90dc05e0eb57e,
-        _:N8ba344cab56e4601bb7f4899794ec578,
-        _:N99a20aba1aac412f83a2ca173524f128 .
+    serialization:field _:N17557f30d5ca4ec4bde135c6c97c4403,
+        _:N2155379d60d44cb3bf3c76e2f61b2b11,
+        _:N2257fc697e2847e59defd684f537ee28,
+        _:N553577aa9dc548ecbd2ea6dc3078a6d8,
+        _:N902362b63313408b806eabd61bfcde41,
+        _:Nc993fd3f44564bdfaf228d42dbd5518d .
+
+_:N0f6ba696a5554f9eb8d8b400d6e2dc10 a serialization:Object ;
+    dct:description "Producer and licensor of the model." ;
+    cf:name "Ouranos" ;
+    serialization:field _:N01405ec5e9984e4b9f62c15716585928,
+        _:N34d15aaca0364f2a813ebfc9bd99e8dd,
+        _:Nad8b1bfa63474a8a884218e41ad159e2,
+        _:Nfb3a1e191bb3482689ef454f06a34da3 ;
+    ns2:roles _:N47288b3eb6b4459fbea883259c41ec9d ;
+    ns2:url "https://www.ouranos.ca/" .
+
+_:N11fc4fbb1f4544e4891e37124023f12b a serialization:Object ;
+    rdfs:label "RDPS-to-HRDPS downscaling CWL workflow" ;
+    dct:description "CWL Workflow chaining the file listing, download and U-Net inference steps." ;
+    dct:type "application/cwl+yaml" ;
+    ns1:relation "application" ;
+    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_unet_workflow.cwl" ;
+    application:languages "Common Workflow Language" ;
+    file:checksum "122054639a4072d5fb7e2a0039975ca8446e9fc3e95e91c91f9f4b37bebd3e798937" ;
+    file:size 2624 ;
+    serialization:field _:N018b9a8c476d44f7870e88b059292c5a,
+        _:N3abbd0a67b554f4cbfcac0ce4e8334b7,
+        _:N41f74baf3a9b4a5f93e83b9e8407e92f,
+        _:N55e4b27cbc2c418490a85f3c82662408,
+        _:N5e2dc28c8ead466f84028dcd68db1203,
+        _:N77c785fadcba452ba097fbcc41b9b278,
+        _:N9c9b441b855c48aab7374179e6a75b83,
+        _:Nd2c6706a8490474caf7eb425495bab5e,
+        _:Nd3b04c3d01f04c738aaaa50a7166ef90,
+        _:Ne1fabe27a09a4156abc76d6cb9c98bf3,
+        _:Necc472708221466cb38e60d69c91b978 ;
+    vcs:branch "main" ;
+    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
+    vcs:type "git" .
+
+_:N15c8f0d4c50f466998a884c823a6118c a serialization:Object ;
+    rdfs:label "RDPS test samples" ;
+    dct:description "RDPS test-split input samples used as machine-learning features." ;
+    ns1:relation "derived_from" ;
+    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/RDPS_CRIM" ;
+    ml-aoi:role "feature" ;
+    ml-aoi:split "test" ;
+    serialization:field _:N3cbb7d8f6a46427e8b9f718c759ad423,
+        _:N80fbea73732f4217b665a929b705e1bd,
+        _:Na083cedee6f149139e9d7cf54c672170,
+        _:Na82d2da8c4074d31a687adc3cba4d16e,
+        _:Nb5f007725a3148659250cc4cce602463,
+        _:Ne026d325f76e43608aa89ab1e86bcd8f .
+
+_:N3e86fed7cab5491b93653494a8030ea8 a serialization:Object ;
+    rdfs:label "resoterre citation metadata" ;
+    dct:type "text/yaml" ;
+    ns1:relation "cite-as" ;
+    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/CITATION.cff" ;
+    serialization:field _:N08a41463d6054572be97b99c8ad5d5fa,
+        _:N47dcf2f5f9e6411688d76ff3402849fa,
+        _:N653ca7f3cdaa4badae5032cbe17bef15,
+        _:Naff4d50a013b4e0c87b9ee5b87a22529 .
+
+_:N60945636217545e0b2843747f5168554 a serialization:Object ;
+    rdfs:label "HRDPS validate samples" ;
+    dct:description "HRDPS validate-split target samples used as labels and predicted downscaling results." ;
+    ns1:relation "derived_from" ;
+    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
+    ml-aoi:role "label" ;
+    ml-aoi:split "validate" ;
+    serialization:field _:N2b6bff243df3468fa21e189a620b1548,
+        _:N3302dbc5d271489196d9d4d1d50de1c8,
+        _:N54cfc1de7a634daeb770222454129cc1,
+        _:N8374dcf52e2d4b529c27c8e2f3b0c35d,
+        _:N8727faf2afd342b3a959f2d4dec0ef2a,
+        _:Ne03d03e955ef4c83881e1d4e2cea5439 .
+
+_:N60ed7535e43f423e9374df5ff2f014ae a serialization:Object ;
+    rdfs:label "RDPS validate samples" ;
+    dct:description "RDPS validate-split input samples used as machine-learning features." ;
+    ns1:relation "derived_from" ;
+    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/RDPS_CRIM" ;
+    ml-aoi:role "feature" ;
+    ml-aoi:split "validate" ;
+    serialization:field _:N116d7f34a4c844eaa7f1236fcb6f9bfe,
+        _:N172a159fd9364cb492cffc873858188a,
+        _:Nbd4805eb60d44589812600f36990de19,
+        _:Nd62986632a77470a99dcc222afe5007f,
+        _:Nee54b0e7afd745abb30e58b1ac2d1020,
+        _:Nf4409ce68966494499848c401f5e1a01 .
+
+_:N696669a460cb43518f58dd45bb9fa211 a serialization:Object ;
+    rdfs:label "RDPS download CWL tool" ;
+    dct:description "CWL CommandLineTool downloading the listed RDPS files into a local directory." ;
+    dct:type "application/cwl+yaml" ;
+    ns1:relation "application" ;
+    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_download_files.cwl" ;
+    application:languages "Common Workflow Language" ;
+    file:checksum "1220cfe6377d576e12763fa6e0f89f1fbc61a587475fbacf29c0d4921cdba758db19" ;
+    file:size 1611 ;
+    serialization:field _:N105e099912724c5489c7570ac6b02242,
+        _:N19bd6f20d38344538a72142476988220,
+        _:N5b2e3848ac1e4b8a88d90936f8a2931c,
+        _:N6eaa91abad3d4900949ca6e88cd2ba0a,
+        _:N7012b66dbac04a58ba524a25dee35895,
+        _:N715b4bc5951f4f48b56eccacb5cb13a3,
+        _:Nc46f0948982c497d929f65295ff45d2d,
+        _:Nc522b79924e94bae984ce17950e41518,
+        _:Nd376e3ef774641e3a99ab7a41e5c364f,
+        _:Nd5b27d07575241ecb3b6198aa16acdb8,
+        _:Nf3c0830e5a594a23971acb5f6f984440 ;
+    vcs:branch "main" ;
+    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
+    vcs:type "git" .
+
+_:N6be400954451415f8011b00649b7caee a serialization:Object ;
+    dct:type "application/geo+json" ;
+    ns1:relation "self" ;
+    oa:hasTarget "unet_rdps_to_hrdps.json" ;
+    serialization:field _:N075ddf7a7a4143b28d8de1931037f411,
+        _:N9265f55862034b6f93992d61c4c7a2c6,
+        _:N92686ae5814f4caf8cfadc8683db0b5c .
+
+_:N7b0747a9ad1e4d0e83c72dfc0fa2272b a serialization:Object ;
+    dct:description "Deployment host and inference-container processor." ;
+    cf:name "CRIM" ;
+    serialization:field _:N40569b3c9e1f42d8aae5a56cdfee7f7b,
+        _:N79231551b1fa41efb31847db324f3c63,
+        _:Nc12e1be442a542708dc162fee95a437c,
+        _:Ncb1d6431b4d743508eb63e239c1b846f ;
+    ns2:roles _:N72d138db63744ec9995d8de42ead3444 ;
+    ns2:url "https://www.crim.ca/" .
+
+_:N8a349c958ee841c090fae97f794b1824 a serialization:Object ;
+    rdfs:label "HRDPS train samples" ;
+    dct:description "HRDPS train-split target samples used as labels and predicted downscaling results." ;
+    ns1:relation "derived_from" ;
+    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
+    ml-aoi:role "label" ;
+    ml-aoi:split "train" ;
+    serialization:field _:N537325656ba44383b3ffb8d20bcdb936,
+        _:N5512852b2fe54d4ab93a4a99db26f1c7,
+        _:N75ed93abff8e49199e1d2f90dc7eb823,
+        _:N766f2b424a23437fa6af562a990c1bd2,
+        _:Nb86f651a640944389ba699579fce13e7,
+        _:Nb99616e6e14a4eaeb236faabaff4f637 .
+
+_:Nb116323cb06d4bfa8d38cfbc8a8c4063 a serialization:Object ;
+    rdfs:label "resoterre source repository" ;
+    ns1:relation "vcs" ;
+    oa:hasTarget "https://github.com/Ouranosinc/resoterre.git" ;
+    serialization:field _:N55488c3767f545a9811620a5fc19a586,
+        _:N882d7d00a8c142c0ae64ed8aa651d65b,
+        _:N948b860242774e45bd51b161c89f72d2,
+        _:Nb2934d67808748af93892a5370216e29,
+        _:Nc0d6017d8df24d92857f2c98d18c89d1,
+        _:Nd28b1a7db4b44e068c8ffc8b1717f58c ;
+    vcs:branch "main" ;
+    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
+    vcs:type "git" .
+
+_:Ne530d51ffe8b43dbab86c8406f3ce99e a serialization:Object ;
+    rdfs:label "RDPS file listing CWL tool" ;
+    dct:description "CWL CommandLineTool listing the RDPS files required for a requested datetime range." ;
+    dct:type "application/cwl+yaml" ;
+    ns1:relation "application" ;
+    oa:hasTarget "https://raw.githubusercontent.com/Ouranosinc/resoterre/5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8/examples/deploy/downscaling_generate_file_list.cwl" ;
+    application:languages "Common Workflow Language" ;
+    file:checksum "1220b41206d6ae38ceedfb499c179851d670555a73bfe7a70819ba47b511c1f78f01" ;
+    file:size 2284 ;
+    serialization:field _:N1653ebfd3b2a4d03b5edd3fbc7053cd1,
+        _:N284dbad58ae5414585d6045ec9bfa261,
+        _:N2996aeb202c8433ebb5cc56c1d9fcc2c,
+        _:N56bab8a6658a488696cb4376f896cc25,
+        _:N5ca40cf45dba45acae9053207694c4b8,
+        _:N6846cd50ce564d84abe2ebba01dd67f9,
+        _:N8ab7ed7ad8f84e42ae99840accc3ffac,
+        _:N9151131e855941c7ae16be3f6cbeba17,
+        _:Nb44ddbe6d3bd4d1085bc1ffc2385d9e9,
+        _:Nce3b4b141e354047ac04bf015437fe89,
+        _:Nd8bf726549c04d85b6eba23305fecd8d ;
+    vcs:branch "main" ;
+    vcs:revision "5d4d884a775fb84ea9b12404c47aefc5ee8d8fa8" ;
+    vcs:type "git" .
+
+_:Nf838c5c8690d4f869a2d06c50b6fba01 a serialization:Object ;
+    rdfs:label "HRDPS test samples" ;
+    dct:description "HRDPS test-split target samples used as labels and predicted downscaling results." ;
+    ns1:relation "derived_from" ;
+    oa:hasTarget "https://hirondelle.crim.ca/stac/collections/HRDPS_CRIM" ;
+    ml-aoi:role "label" ;
+    ml-aoi:split "test" ;
+    serialization:field _:N0ef0b06f329a4703b3c0a408899d89f4,
+        _:N6c6bebd8ade3416c9d1e5823f1888c3d,
+        _:N71309ce48abd442e96052be101db756c,
+        _:N83bd4aab098646f881cca7be8a27c81e,
+        _:Ne2263d96e03347d0a4964b051f2b039b,
+        _:Nec3142ebcea24a5f80926c6efd7a7352 .
 
